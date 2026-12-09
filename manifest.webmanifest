@@ -1,2 +1,0 @@
-{ "name": "Argo", "short_name": "Argo", "start_url": "./", "display": "standalone", "background_color": "#04060b", "theme_color": "#04060b",
-  "icons": [{ "src": "brand/mark-cut.png", "sizes": "256x256", "type": "image/png" }] }
