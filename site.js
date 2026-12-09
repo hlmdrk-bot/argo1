@@ -70,38 +70,103 @@
 })();
 
 
-// --- Gouttes d'eau réalistes : forme de larme, accélération, ronds dans l'eau
+// --- Gouttes d'eau sur vitre : perles fixes + gouttes qui glissent en laissant une trace
 (function () {
   const hero = document.querySelector('.hero');
   if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.createElement('canvas');
+  cv.className = 'glass';
+  cv.setAttribute('aria-hidden', 'true');
   const scene = hero.querySelector('.scene');
-  const rain = document.createElement('div');
-  rain.className = 'rain';
-  rain.setAttribute('aria-hidden', 'true');
-  hero.prepend(rain);
-  const n = innerWidth < 600 ? 12 : 24;
-  const drops = [];
-  for (let i = 0; i < n; i++) {
-    const w = document.createElement('span');
-    w.className = 'dw';
-    const d = document.createElement('i'); d.className = 'rdrop';
-    const r = document.createElement('b'); r.className = 'ripple';
-    const s = 0.7 + Math.random() * 0.7;
-    const dur = (7 + Math.random() * 6).toFixed(1) + 's', del = (-Math.random() * 13).toFixed(1) + 's';
-    w.style.left = (Math.random() * 100).toFixed(2) + '%';
-    w.style.setProperty('--s', s.toFixed(2));
-    [d, r].forEach(el => { el.style.animationDuration = dur; el.style.animationDelay = del; });
-    w.append(d, r); rain.appendChild(w); drops.push(w);
+  if (scene) scene.after(cv); else hero.prepend(cv);
+  const ctx = cv.getContext('2d');
+  const trail = document.createElement('canvas'), tctx = trail.getContext('2d');
+  let W = 0, H = 0, dpr = 1, beads = [], runs = [], sprites = {}, target = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  // Une goutte dessinée une fois puis réutilisée : ombre, corps réfractant, bord, reflet
+  function sprite(r) {
+    const k = Math.max(0.5, Math.round(r * 2) / 2);
+    if (sprites[k]) return sprites[k];
+    const s = Math.ceil(k * 2.8 + 6), c = document.createElement('canvas');
+    c.width = c.height = Math.ceil(s * dpr);
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const cx = s / 2, cy = s / 2, rx = k, ry = k * 1.06;
+    g.beginPath(); g.ellipse(cx + k * 0.12, cy + k * 0.3, rx * 1.02, ry, 0, 0, 7);
+    g.fillStyle = 'rgba(0,0,0,0.38)'; g.fill();
+    const body = g.createLinearGradient(0, cy - ry, 0, cy + ry);
+    body.addColorStop(0, 'rgba(6,12,26,0.75)');
+    body.addColorStop(0.45, 'rgba(40,64,112,0.45)');
+    body.addColorStop(0.85, 'rgba(170,196,245,0.55)');
+    body.addColorStop(1, 'rgba(225,236,255,0.85)');
+    g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.fillStyle = body; g.fill();
+    g.lineWidth = Math.max(0.5, k * 0.13); g.strokeStyle = 'rgba(190,210,250,0.28)'; g.stroke();
+    g.beginPath(); g.ellipse(cx - rx * 0.3, cy - ry * 0.42, rx * 0.3, ry * 0.2, -0.45, 0, 7);
+    g.fillStyle = 'rgba(255,255,255,0.92)'; g.fill();
+    if (k > 2) { g.beginPath(); g.arc(cx + rx * 0.35, cy + ry * 0.45, k * 0.09, 0, 7); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fill(); }
+    return (sprites[k] = { c, s });
   }
-  function place() {
-    const hr = hero.getBoundingClientRect(), sr = scene ? scene.getBoundingClientRect() : null;
-    const top = sr ? sr.top - hr.top : hero.offsetHeight * 0.4, h = sr ? sr.height : hero.offsetHeight * 0.6;
-    drops.forEach(w => {
-      const y = top + h * (0.72 + Math.random() * 0.24);
-      w.style.setProperty('--y', y.toFixed(0) + 'px');
-    });
+  const beadR = () => 0.6 + Math.pow(Math.random(), 2.6) * 5.6;
+  function newBead(fade) { return { x: rnd(0, W), y: rnd(0, H), r: beadR(), a: fade ? 0 : 1 }; }
+  function newRun(top) { return { x: rnd(10, W - 10), y: top ? rnd(-40, -10) : rnd(0, H * 0.5), r: rnd(4, 6.5), v: 0, pause: rnd(0, 2), wob: rnd(0, 6) }; }
+
+  function size() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = hero.clientWidth; H = hero.clientHeight;
+    [cv, trail].forEach(c => { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sprites = {};
+    target = Math.round(W * H / (W < 600 ? 2400 : 1700));
+    beads = Array.from({ length: target }, () => newBead(false));
+    runs = Array.from({ length: W < 600 ? 3 : 6 }, () => newRun(false));
   }
-  place(); addEventListener('resize', place);
+
+  let last = performance.now(), on = true;
+  function frame(t) {
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    // la trace humide s'efface lentement
+    tctx.globalCompositeOperation = 'destination-out';
+    tctx.fillStyle = 'rgba(0,0,0,' + (0.25 * dt).toFixed(4) + ')';
+    tctx.fillRect(0, 0, W, H);
+    tctx.globalCompositeOperation = 'source-over';
+    for (const d of runs) {
+      if (d.pause > 0) { d.pause -= dt; d.v = 0; continue; }
+      d.v = Math.min(70, d.v + 60 * dt);
+      const px = d.x, py = d.y;
+      d.y += d.v * dt * (0.6 + d.r / 10);
+      d.x += Math.sin(d.y * 0.045 + d.wob) * 0.25;
+      tctx.strokeStyle = 'rgba(150,182,240,0.16)'; tctx.lineCap = 'round';
+      tctx.lineWidth = d.r * 0.55; tctx.beginPath(); tctx.moveTo(px, py); tctx.lineTo(d.x, d.y); tctx.stroke();
+      if (Math.random() < dt * 1.6) beads.push({ x: d.x + rnd(-1, 1), y: d.y - d.r * 1.8, r: rnd(0.6, 1.4), a: 1 });
+      for (let i = beads.length - 1; i >= 0; i--) {
+        const b = beads[i], dx = b.x - d.x, dy = b.y - d.y;
+        if (dx * dx + dy * dy < (d.r + b.r) * (d.r + b.r)) { d.r = Math.min(8.5, Math.sqrt(d.r * d.r + b.r * b.r * 0.6)); beads.splice(i, 1); }
+      }
+      if (Math.random() < dt * 0.45) d.pause = rnd(0.4, 2.2);
+      if (d.y > H + 30) Object.assign(d, newRun(true));
+    }
+    while (beads.length < target && Math.random() < 0.5) beads.push(newBead(true));
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(trail, 0, 0, W, H);
+    for (const b of beads) {
+      if (b.a < 1) b.a = Math.min(1, b.a + dt * 0.5);
+      const sp = sprite(b.r);
+      ctx.globalAlpha = b.a;
+      ctx.drawImage(sp.c, b.x - sp.s / 2, b.y - sp.s / 2, sp.s, sp.s);
+    }
+    ctx.globalAlpha = 1;
+    for (const d of runs) {
+      const sp = sprite(d.r), stretch = d.v > 5 ? 1.32 : 1.12;
+      ctx.drawImage(sp.c, d.x - sp.s / 2, d.y - sp.s * stretch / 2, sp.s, sp.s * stretch);
+    }
+    if (on) requestAnimationFrame(frame);
+  }
+  size();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 200); });
+  const start = () => { if (!on) { on = true; last = performance.now(); requestAnimationFrame(frame); } };
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !document.hidden) start(); else on = false; }).observe(hero);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) on = false; else start(); });
+  requestAnimationFrame(frame);
 })();
 
 // --- Animations au défilement : parallaxe, compteurs, retour en haut
