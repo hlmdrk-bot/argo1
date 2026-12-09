@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lancer un projet · Argo</title>
+<meta name="description" content="Préparez le lancement de votre token sur Argo : identité, frais et premier achat, avec aperçu en direct.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{padding-top:clamp(36px,5vw,64px);padding-bottom:28px}
+.launch{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding-bottom:clamp(48px,6vw,88px)}
+@media(max-width:960px){.launch{grid-template-columns:1fr}}
+.step{margin:0 0 14px;min-width:0;border:1px solid var(--line);background:var(--bg1);padding:22px}
+.step>legend{float:left;width:100%;display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:0;font:500 17px var(--sans)}
+.step>legend i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--line2);font:500 13px var(--mono);color:var(--gold)}
+.step>legend small{font-size:13px;color:var(--fg2);font-weight:400}
+.step>legend+*{clear:both}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+label.f{display:block;margin-bottom:14px}label.f>span{display:flex;justify-content:space-between;font-size:13px;color:var(--fg1);margin-bottom:6px}
+input[type=text],input[type=url],input[type=number],textarea{width:100%;min-height:44px;padding:10px 12px;font-size:16px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--r);outline:0;transition:border-color .15s}
+input:focus,textarea:focus{border-color:var(--fg2)}textarea{min-height:90px;resize:vertical}
+input.bad{border-color:var(--down)}
+.hint{font-size:13px;color:var(--fg2);margin:6px 0 0}.err{font-size:13px;color:var(--down);margin:6px 0 0}
+.drop{display:flex;align-items:center;gap:14px;border:1px dashed var(--line2);padding:12px;cursor:pointer;width:100%;background:none;text-align:left}
+.drop.over{border-color:var(--gold)}
+.drop .ph{width:56px;height:56px;flex:none;background:var(--bg3);display:grid;place-items:center;color:var(--fg2);font-size:12px;overflow:hidden}.drop img{width:100%;height:100%;object-fit:cover}
+.links4{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.links4{grid-template-columns:1fr}}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.opt{position:relative;display:block;cursor:pointer}.opt input{position:absolute;opacity:0}
+.opt div{border:1px solid var(--line2);padding:12px;height:100%;transition:border-color .15s,background .15s}
+.opt b{font-weight:500}.opt p{margin:4px 0 0;font-size:13px;color:var(--fg2)}
+.opt input:checked+div{border-color:var(--gold);background:rgba(233,182,74,.06)}.opt input:focus-visible+div{outline:2px solid var(--gold)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line2);width:max-content;max-width:100%}
+.seg label{cursor:pointer;position:relative}.seg input{position:absolute;opacity:0}.seg span{display:grid;place-items:center;min-width:56px;min-height:42px;padding:0 14px;font:500 14px var(--mono);color:var(--fg1);border-left:1px solid var(--line2)}
+.seg label:first-child span{border-left:0}.seg input:checked+span{background:var(--fg);color:var(--bg)}.seg input:focus-visible+span{outline:2px solid var(--gold)}
+.sub{margin:18px 0 8px;font-size:13px;color:var(--fg1)}
+.prev{position:sticky;top:130px;align-self:start;border:1px solid var(--line);background:var(--bg1)}
+@media(max-width:960px){.prev{position:static}}
+.prev .hd{padding:18px;display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line)}
+.av{width:52px;height:52px;flex:none;display:grid;place-items:center;background:var(--bg4);font:500 18px var(--mono);color:var(--gold);overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.prev h3{margin:0;font:400 26px/1.1 var(--serif);overflow-wrap:anywhere}.prev .sy{font:13px var(--mono);color:var(--fg2)}
+.prev dl{margin:0;padding:6px 18px}.prev dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.prev dl div:last-child{border:0}.prev dt{color:var(--fg2)}.prev dd{margin:0;font-family:var(--mono);text-align:right;overflow-wrap:anywhere}
+.check{padding:14px 18px;border-top:1px solid var(--line);background:var(--bg2);font-size:13px}
+.check ul{list-style:none;margin:8px 0 0;padding:0}.check li{padding:2px 0;color:var(--fg2)}.check li::before{content:"○ ";color:var(--fg2)}.check li.ok{color:var(--fg1)}.check li.ok::before{content:"● ";color:var(--up)}
+.prev .go{padding:18px;border-top:1px solid var(--line);display:grid;gap:10px}.prev .go .btn{width:100%}
+.prev .go p{font-size:12px;color:var(--fg2);margin:0;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Argo, accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#e9b64a"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>argo</a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="lancer.html" class="on">Lancer un projet</a><a href="index.html#comment">Comment ça marche</a><a href="index.html#securite">Sécurité</a><a href="index.html#faq">FAQ</a>
+    </nav>
+    <button class="btn" id="wallet" type="button">Connecter le wallet</button>
+  </div>
+  <div class="status"><div class="wrap"><b>En développement</b> · les contrats ne sont pas encore déployés : préparez votre fiche dès maintenant, le lancement on-chain ouvrira après audit.</div></div>
+</header>
+
+<main>
+<section class="wrap top">
+  <h1>Préparez <em>votre lancement</em></h1>
+  <p class="lede">Remplissez la fiche de votre token. Elle est enregistrée dans votre navigateur au fil de la saisie, et vous pouvez la télécharger pour la garder.</p>
+</section>
+
+<div class="wrap launch">
+<form id="form" novalidate>
+  <fieldset class="step">
+    <legend><i>1</i>Identité</legend>
+    <div class="row">
+      <label class="f"><span>Nom <em class="mono dim" id="cName">0/48</em></span><input type="text" id="name" maxlength="48" placeholder="Nom du projet" autocomplete="off"></label>
+      <label class="f"><span>Symbole <em class="mono dim" id="cSym">0/16</em></span><input type="text" id="sym" maxlength="16" placeholder="SYMB" autocomplete="off" aria-describedby="symErr"></label>
+    </div>
+    <p class="err" id="symErr" hidden>Lettres et chiffres uniquement, sans espace.</p>
+    <div class="f" style="margin-bottom:14px"><span style="display:block;font-size:13px;color:var(--fg1);margin-bottom:6px">Image du token</span>
+      <button type="button" class="drop" id="drop"><span class="ph" id="ph">Image</span><span><b style="font-weight:500;display:block">Choisir une image</b><span class="hint" style="display:block;margin:2px 0 0">PNG, JPEG, WebP ou GIF, 2 Mo max. Glissez-la ici ou cliquez.</span></span></button>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+    </div>
+    <label class="f"><span>Description <em class="mono dim" id="cDesc">0/600</em></span><textarea id="desc" maxlength="600" placeholder="Une phrase ou deux sur le projet."></textarea></label>
+    <div class="links4">
+      <input type="url" id="lWeb" placeholder="Site web (https://…)" aria-label="Site web"><input type="url" id="lX" placeholder="X / Twitter" aria-label="X / Twitter">
+      <input type="url" id="lTg" placeholder="Telegram" aria-label="Telegram"><input type="url" id="lDc" placeholder="Discord" aria-label="Discord">
+    </div>
+    <p class="hint">Liens optionnels. Ils doivent commencer par https://</p>
+  </fieldset>
+
+  <fieldset class="step">
+    <legend><i>2</i>Frais</legend>
+    <p class="sub" style="margin-top:0">Qui touche les frais de trading</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="earn" value="Détenteurs" checked><div><b>Détenteurs</b><p>Tous les détenteurs, au prorata</p></div></label>
+      <label class="opt"><input type="radio" name="earn" value="Vous"><div><b>Vous</b><p>Votre wallet, à réclamer</p></div></label>
+      <label class="opt"><input type="radio" name="earn" value="Trésorerie Argo"><div><b>Trésorerie Argo</b><p>Réinvestie à 100 % dans les projets</p></div></label>
+    </div>
+    <p class="sub">Frais par échange</p>
+    <div class="seg" id="fees">
+      <label><input type="radio" name="fee" value="1" checked><span>1 %</span></label>
+      <label><input type="radio" name="fee" value="2"><span>2 %</span></label>
+      <label><input type="radio" name="fee" value="3"><span>3 %</span></label>
+      <label><input type="radio" name="fee" value="5"><span>5 %</span></label>
+    </div>
+    <p class="sub">Offre totale</p>
+    <div class="seg">
+      <label><input type="radio" name="sup" value="1B" checked><span>1B</span></label>
+      <label><input type="radio" name="sup" value="10B"><span>10B</span></label>
+      <label><input type="radio" name="sup" value="100B"><span>100B</span></label>
+      <label><input type="radio" name="sup" value="1T"><span>1T</span></label>
+    </div>
+    <p class="hint">Nombre de tokens créés au lancement (1B = un milliard).</p>
+  </fieldset>
+
+  <fieldset class="step">
+    <legend><i>3</i>Premier achat <small>optionnel</small></legend>
+    <label class="f"><span>Montant <em class="mono dim">ETH</em></span><input type="number" id="buy" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label>
+    <p class="hint">Acheté au prix d'ouverture, dans la même transaction que le lancement.</p>
+  </fieldset>
+  <button type="button" class="btn" id="reset">Effacer la fiche</button>
+</form>
+
+<aside class="prev" aria-label="Aperçu du token">
+  <div class="hd"><div class="av" id="pAv">?</div><div><h3 id="pName">Votre token</h3><div class="sy" id="pSym">SYMBOLE</div></div></div>
+  <dl>
+    <div><dt>Offre</dt><dd id="pSup">1B</dd></div>
+    <div><dt>Frais par échange</dt><dd id="pFee">1 %</dd></div>
+    <div><dt>Frais versés à</dt><dd id="pEarn">Détenteurs</dd></div>
+    <div><dt>Premier achat</dt><dd id="pBuy">Aucun</dd></div>
+    <div><dt>Créateur</dt><dd id="pWal">Wallet non connecté</dd></div>
+  </dl>
+  <div class="check"><span class="dim">Fiche complète</span> <b class="mono" id="pDone">0/5</b>
+    <ul id="checks"></ul>
+  </div>
+  <div class="go">
+    <button class="btn gold" type="button" id="dl">Télécharger la fiche</button>
+    <button class="btn" type="button" disabled title="Disponible après déploiement et audit des contrats">Lancer on-chain · bientôt</button>
+    <p>Le lancement on-chain ouvrira une fois les contrats déployés et audités.</p>
+  </div>
+</aside>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <a class="logo" href="index.html">argo</a>
+    <ul><li><a href="index.html">Accueil</a></li><li><a href="lancer.html">Lancer un projet</a></li><li><a href="index.html#securite">Sécurité</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="https://github.com/hlmdrk-bot/argo1">GitHub</a></li></ul>
+  </div>
+  <div class="legal">© <span id="yr">2026</span> Argo · Crypto-actifs volatils, risque de perte totale. Pas un conseil en investissement.</div>
+</div></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><button class="btn gold" type="button" id="mClose">Compris</button></div></div>
+<script src="wallet.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='argo-fiche-v1';
+const fields=['name','sym','desc','lWeb','lX','lTg','lDc','buy'];
+const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const isUrl=v=>/^https:\/\/[^\s.]+\.[^\s]+$/.test(v);
+let img=null,wal=null;
+
+function data(){
+  const d={};fields.forEach(f=>d[f]=$('#'+f).value.trim());
+  d.sym=d.sym.toUpperCase();d.earn=val('earn');d.fee=+val('fee');d.sup=val('sup');d.img=img;return d;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data()))}catch(e){}}
+function load(){
+  let d;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!d)return;
+  fields.forEach(f=>{if(d[f]!=null)$('#'+f).value=d[f]});
+  ['earn','fee','sup'].forEach(n=>{const el=document.querySelector(`input[name=${n}][value="${d[n]}"]`);if(el)el.checked=true});
+  if(d.img){img=d.img;$('#ph').innerHTML='<img alt="">';$('#ph img').src=img}
+}
+
+function update(){
+  const d=data();
+  $('#cName').textContent=$('#name').value.length+'/48';$('#cSym').textContent=$('#sym').value.length+'/16';$('#cDesc').textContent=$('#desc').value.length+'/600';
+  const symOk=!d.sym||/^[A-Z0-9]+$/.test(d.sym);$('#symErr').hidden=symOk;$('#sym').classList.toggle('bad',!symOk);
+  ['lWeb','lX','lTg','lDc'].forEach(f=>$('#'+f).classList.toggle('bad',!!d[f]&&!isUrl(d[f])));
+  $('#pName').textContent=d.name||'Votre token';$('#pSym').textContent=d.sym||'SYMBOLE';
+  const av=$('#pAv');av.textContent='';if(img){const i=new Image();i.alt='';i.src=img;av.appendChild(i)}else av.textContent=(d.sym||'?').slice(0,2);
+  $('#pSup').textContent=d.sup;$('#pFee').textContent=d.fee+' %';$('#pEarn').textContent=d.earn;
+  const b=parseFloat(d.buy);$('#pBuy').textContent=b>0?b.toLocaleString('fr-FR')+' ETH':'Aucun';
+  $('#pWal').textContent=wal?wal.address.slice(0,6)+'…'+wal.address.slice(-4):'Wallet non connecté';
+  const list=[['Nom',d.name.length>=2],['Symbole valide',d.sym.length>=2&&symOk],['Description',d.desc.length>=20],['Image',!!img],['Au moins un lien',['lWeb','lX','lTg','lDc'].some(f=>isUrl(d[f]))]];
+  $('#checks').innerHTML='';list.forEach(([t,ok])=>{const li=document.createElement('li');li.textContent=t;if(ok)li.className='ok';$('#checks').appendChild(li)});
+  $('#pDone').textContent=list.filter(x=>x[1]).length+'/'+list.length;
+  save();
+}
+
+$('#form').addEventListener('input',update);$('#form').addEventListener('change',update);
+document.addEventListener('argo:wallet',e=>{wal=e.detail.address?e.detail:null;update()});
+
+function takeFile(f){
+  if(!f)return;
+  if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)){argoModal('Format refusé','Choisissez une image PNG, JPEG, WebP ou GIF.');return}
+  if(f.size>2e6){argoModal('Image trop lourde','Choisissez une image de 2 Mo maximum.');return}
+  const r=new FileReader();r.onload=()=>{img=r.result;$('#ph').innerHTML='<img alt="">';$('#ph img').src=img;update()};r.readAsDataURL(f);
+}
+const drop=$('#drop');
+drop.addEventListener('click',()=>$('#file').click());
+$('#file').addEventListener('change',e=>takeFile(e.target.files[0]));
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');takeFile(e.dataTransfer.files[0])});
+
+$('#dl').addEventListener('click',()=>{
+  const d=data();
+  if(!d.name||!d.sym){argoModal('Il manque des infos','Renseignez au moins le nom et le symbole du token.');($('#name').value?$('#sym'):$('#name')).focus();return}
+  const fiche={projet:d.name,symbole:d.sym,description:d.desc,liens:{site:d.lWeb,x:d.lX,telegram:d.lTg,discord:d.lDc},offre:d.sup,frais_pourcent:d.fee,frais_verses_a:d.earn,premier_achat_eth:parseFloat(d.buy)||0,createur:wal?wal.address:null,image:d.img,cree_le:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(fiche,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='argo-'+d.sym.toLowerCase()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$('#reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#form').reset();img=null;$('#ph').textContent='Image';update()});
+
+load();update();
+}
+</script>
+</body>
+</html>
