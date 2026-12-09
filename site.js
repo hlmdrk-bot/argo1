@@ -65,3 +65,28 @@
     els.forEach(el => io.observe(el));
   }
 })();
+
+// --- Gouttes d'eau qui tombent doucement sur l'accueil
+(function () {
+  const hero = document.querySelector('.hero');
+  if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rain = document.createElement('div');
+  rain.className = 'rain';
+  rain.setAttribute('aria-hidden', 'true');
+  const n = innerWidth < 600 ? 14 : 28;
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('span');
+    d.className = 'drop';
+    const len = 14 + Math.random() * 22;
+    d.style.left = (Math.random() * 100).toFixed(2) + '%';
+    d.style.height = len.toFixed(0) + 'px';
+    d.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+    d.style.animationDuration = (7 + Math.random() * 7).toFixed(1) + 's';
+    d.style.animationDelay = (-Math.random() * 14).toFixed(1) + 's';
+    rain.appendChild(d);
+  }
+  hero.prepend(rain);
+  const size = () => rain.style.setProperty('--h', (hero.offsetHeight + 80) + 'px');
+  size();
+  addEventListener('resize', size);
+})();

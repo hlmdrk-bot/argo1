@@ -59,3 +59,9 @@ body.leaving main,body.leaving footer{opacity:0;transform:translateY(-8px)}
 .r{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
 .r.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* Pluie douce sur l'accueil */
+.rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.drop{position:absolute;top:-60px;width:1.5px;border-radius:2px;background:linear-gradient(to bottom,rgba(169,196,255,0),rgba(169,196,255,.55));animation:fall linear infinite}
+.drop::after{content:"";position:absolute;bottom:-2px;left:-1.5px;width:4.5px;height:4.5px;border-radius:50%;background:rgba(200,218,255,.6)}
+@keyframes fall{0%{transform:translateY(0);opacity:0}8%{opacity:1}88%{opacity:.9}100%{transform:translateY(var(--h,700px));opacity:0}}
+@media (prefers-reduced-motion:reduce){.rain{display:none}}
