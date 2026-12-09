@@ -1,5 +1,5 @@
 /* Argo — styles partagés */
-:root{color-scheme:dark;--bg:#050505;--bg1:#0a0a0a;--bg2:#101010;--bg3:#161616;--bg4:#1e1e1e;--line:#1f1f1f;--line2:#2c2c2c;--fg:#f2f2f2;--fg1:#a3a3a3;--fg2:#6b6b6b;--gold:#e9b64a;--gold2:#ffd27a;--gink:#110c02;--up:#3ddc84;--down:#ff5470;--r:2px;--serif:"Instrument Serif",Iowan Old Style,Georgia,serif;--sans:Inter,ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root{color-scheme:dark;--bg:#050505;--bg1:#0a0a0a;--bg2:#101010;--bg3:#161616;--bg4:#1e1e1e;--line:#1f1f1f;--line2:#2c2c2c;--fg:#f2f2f2;--fg1:#a3a3a3;--fg2:#6b6b6b;--gold:#7aa7ff;--gold2:#a9c4ff;--gink:#06101f;--up:#3ddc84;--down:#ff5470;--r:2px;--serif:"Instrument Serif",Iowan Old Style,Georgia,serif;--sans:Inter,ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}button,input,textarea{font:inherit;color:inherit}
