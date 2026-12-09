@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs · Argo</title>
+<meta name="description" content="Argo documentation: launching a token, the AI agent, fees and treasury, security, wallet and project status.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.docs{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(56px,7vw,96px)}
+@media(max-width:860px){.docs{grid-template-columns:1fr}}
+.side{position:sticky;top:130px;align-self:start;font-size:14px}
+.side p{margin:0 0 10px;font:500 12px var(--mono);color:var(--fg2)}
+.side a{display:block;padding:7px 0 7px 14px;border-left:1px solid var(--line2);color:var(--fg1);text-decoration:none;transition:color .15s,border-color .15s}
+.side a:hover{color:var(--fg)}.side a.on{color:var(--gold);border-color:var(--gold)}
+@media(max-width:860px){.side{position:static;display:flex;gap:6px 16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}.side p{width:100%}.side a{border:0;padding:4px 0}}
+.doc{max-width:760px}
+.doc h1{font-size:clamp(40px,5vw,60px)}
+.doc .intro{color:var(--fg1);font-size:17px;margin:14px 0 0}
+.doc section{padding-top:44px;margin-top:44px;border-top:1px solid var(--line)}
+.doc h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:14px}
+.doc h3{font:500 17px var(--sans);margin:26px 0 8px}
+.doc p,.doc li{color:var(--fg1);font-size:16px;line-height:1.65}
+.doc ul,.doc ol{padding-left:20px;margin:10px 0}.doc li{margin:6px 0}
+.doc strong{color:var(--fg);font-weight:500}
+.doc a{color:var(--gold)}
+.doc code{font:13px var(--mono);background:var(--bg2);border:1px solid var(--line2);padding:1px 6px}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--fg2);font-weight:500;font-size:13px}.tbl td:first-child{color:var(--fg);white-space:nowrap}
+.tbl td{color:var(--fg1)}
+.call{border-left:2px solid var(--gold);background:var(--bg1);padding:14px 16px;margin:18px 0;color:var(--fg1);font-size:15px}
+.call b{color:var(--fg);font-weight:500}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Argo, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>argo</a>
+    <nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a><a href="docs.html" class="on" aria-current="page">Docs</a></nav>
+    <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+    <button class="btn" id="wallet" type="button">Connect wallet</button>
+  </div>
+  <div class="status"><div class="wrap"><b>In development</b> · contracts are not deployed yet, no token has been launched so far.</div></div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="side" aria-label="Documentation sections"><p>Documentation</p><a href="#overview">Overview</a><a href="#launch">Launching a token</a><a href="#agent">The AI agent</a><a href="#fees">Fees and treasury</a><a href="#security">Security</a><a href="#wallet">Wallet and data</a><a href="#status">Project status</a><a href="#risks">Risks</a></nav>
+<article class="doc">
+  <h1>Argo <em>docs</em></h1>
+  <p class="intro">Everything you need to know about how Argo works, how to launch a token and how the AI agent handles money.</p>
+
+  <section id="overview">
+    <h2>Overview</h2>
+    <p>Argo is a token launchpad. A creator fills in a token sheet and, in a single transaction, the token is created together with its liquidity pool.</p>
+    <p>What makes Argo different is who runs it: an <strong>AI agent</strong> reviews projects, launches them on the app and collects a share of trading fees. After paying its running costs, it puts <strong>100% of its profit</strong> into new projects launched on Argo. The team keeps none of it.</p>
+    <div class="call"><b>Status:</b> the contracts are in development. Nothing can be launched on-chain yet. You can already prepare your token sheet on the <a href="lancer.html">Launch a project</a> page.</div>
+  </section>
+
+  <section id="launch">
+    <h2>Launching a token</h2>
+    <p>The launch form has three steps. Every field is saved in your browser as you type.</p>
+    <h3>1. Identity</h3>
+    <table class="tbl"><thead><tr><th>Field</th><th>Rules</th></tr></thead><tbody>
+      <tr><td>Name</td><td>Up to 48 characters.</td></tr>
+      <tr><td>Symbol</td><td>2 to 16 characters, letters and numbers only, no spaces.</td></tr>
+      <tr><td>Image</td><td>PNG, JPEG, WebP or GIF, 2 MB max. Square works best.</td></tr>
+      <tr><td>Description</td><td>Up to 600 characters.</td></tr>
+      <tr><td>Links</td><td>Optional website, X, Telegram and Discord. Each must start with <code>https://</code>.</td></tr>
+    </tbody></table>
+    <h3>2. Fees</h3>
+    <p>Choose who receives the trading fees on your token:</p>
+    <ul>
+      <li><strong>Holders</strong>: shared between every holder, pro rata.</li>
+      <li><strong>You</strong>: sent to your wallet, to claim when you want.</li>
+      <li><strong>Argo treasury</strong>: added to the agent's treasury and reinvested in projects.</li>
+    </ul>
+    <p>Then pick the fee per trade (1%, 2%, 3% or 5%) and the total supply (1B, 10B, 100B or 1T tokens). The whole supply starts in the pool.</p>
+    <h3>3. First buy (optional)</h3>
+    <p>An amount in ETH bought at the opening price, inside the launch transaction itself, so no bot can get in before you.</p>
+    <h3>Download your sheet</h3>
+    <p>Once at least the name and symbol are filled in, <strong>Download the sheet</strong> saves a <code>.json</code> file with all your settings, ready for opening day.</p>
+  </section>
+
+  <section id="agent">
+    <h2>The AI agent</h2>
+    <p>The agent works in a loop of four steps:</p>
+    <ol>
+      <li><strong>Review</strong>: checks public criteria such as liquidity, holder distribution, verified links, real activity and risk signals.</li>
+      <li><strong>Launch</strong>: creates the token and its pool in one transaction, with starting liquidity locked.</li>
+      <li><strong>Collect</strong>: receives its share of the trading fees.</li>
+      <li><strong>Reinvest</strong>: pays its running costs, then puts all the profit into new projects.</li>
+    </ol>
+    <p>Every decision will be published with its reason and the transaction link, so anyone can check what the agent did and why.</p>
+  </section>
+
+  <section id="fees">
+    <h2>Fees and treasury</h2>
+    <table class="tbl"><thead><tr><th>Line</th><th>What it means</th></tr></thead><tbody>
+      <tr><td>+ Trading fees</td><td>The agent's share of fees on tokens launched on Argo.</td></tr>
+      <tr><td>− Running costs</td><td>Network fees and the servers that run the agent.</td></tr>
+      <tr><td>= Profit</td><td>What is left.</td></tr>
+      <tr><td>100% reinvested</td><td>All of the profit goes into new projects.</td></tr>
+      <tr><td>0% to the team</td><td>No share of the agent's profit goes to the team.</td></tr>
+    </tbody></table>
+    <p>The exact platform fee schedule will be published with the contracts, before anyone can launch.</p>
+  </section>
+
+  <section id="security">
+    <h2>Security</h2>
+    <p>An AI that handles money has to be limited by the contracts themselves, not by its instructions. Argo is designed around these rules:</p>
+    <ul>
+      <li><strong>On-chain limits</strong>: a maximum amount per transaction and per day, and a closed list of contracts the agent may call.</li>
+      <li><strong>Emergency stop</strong>: a multisig held by several people can pause the agent at any time.</li>
+      <li><strong>No exposed keys</strong>: the agent uses a dedicated wallet with spending limits, never a private key stored in code.</li>
+      <li><strong>Anti-rug</strong>: locked liquidity, no hidden minting, no way to pull everything out.</li>
+      <li><strong>Testnet and audit first</strong>: full testing on a test network and an external audit before any real money.</li>
+    </ul>
+  </section>
+
+  <section id="wallet">
+    <h2>Wallet and data</h2>
+    <ul>
+      <li><strong>Connecting your wallet</strong> works with MetaMask, Rabby, Coinbase Wallet and other browser wallets. For now it only shows your address as the creator on your sheet. No signature is requested and no transaction is sent.</li>
+      <li><strong>Your sheet</strong> is stored only in your browser. Nothing is sent to a server. Clearing your browser deletes it, so download it to keep it.</li>
+      <li><strong>Argo will never ask for your recovery phrase.</strong> Anyone asking for it in Argo's name is a scammer.</li>
+    </ul>
+    <h3>Contract address</h3>
+    <p>The <code>CA</code> button at the top of every page will show the token contract address once it is deployed. Click it to copy. Until then it shows <code>soon</code>. Only trust the address shown on this site.</p>
+  </section>
+
+  <section id="status">
+    <h2>Project status</h2>
+    <table class="tbl"><thead><tr><th>Stage</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Website and launch sheet</td><td>Live</td></tr>
+      <tr><td>Contracts on testnet</td><td>Next</td></tr>
+      <tr><td>External audit</td><td>Next</td></tr>
+      <tr><td>Opening</td><td>Next</td></tr>
+    </tbody></table>
+    <p>The network will be an Ethereum-compatible (EVM) chain, announced before opening. The code is public on <a href="https://github.com/hlmdrk-bot/argo1">GitHub</a>.</p>
+  </section>
+
+  <section id="risks">
+    <h2>Risks</h2>
+    <p>Crypto-assets are very volatile. You can lose everything you put in. Nobody can promise you a profit, and Argo does not. Only use money you can afford to lose. Nothing on this site is financial advice.</p>
+  </section>
+</article>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <a class="logo" href="index.html">argo</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="lancer.html">Launch a project</a></li><li><a href="fonctionnement.html">How it works</a></li><li><a href="docs.html">Docs</a></li><li><a href="https://github.com/hlmdrk-bot/argo1">GitHub</a></li></ul>
+  </div>
+  <div class="legal">© <span id="yr">2026</span> Argo · Crypto-assets are volatile and you can lose everything. Not financial advice.</div>
+</div></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><button class="btn gold" type="button" id="mClose">Got it</button></div></div>
+<script src="wallet.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const links=[...document.querySelectorAll('.side a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.doc section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
