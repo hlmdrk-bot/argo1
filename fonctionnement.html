@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How it works · Argo</title>
-<meta name="description" content="How Argo works: the AI agent's four steps, the guardrails written into the contracts and the project's progress.">
+<title>How it works · Cyclon</title>
+<meta name="description" content="How Cyclon works: the AI agent's four steps, the guardrails written into the contracts and the project's progress.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -29,8 +29,8 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="Argo, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>argo</a>
-    <nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html" class="on" aria-current="page">How it works</a><a href="docs.html">Docs</a></nav>
+    <a class="logo" href="index.html" aria-label="Cyclon, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26.5 12.5A11 11 0 1 0 27 18" fill="none" stroke="#7aa7ff" stroke-width="3" stroke-linecap="round"/><path d="M28.5 6.5l-1.2 7.6-7.4-2.2z" fill="#7aa7ff"/><circle cx="16" cy="16" r="3.2" fill="#f2f2f2"/></svg>cyclon</a>
+    <nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html" class="on" aria-current="page">How it works</a><a href="claim.html">Claim fees</a><a href="docs.html">Docs</a></nav>
     <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
     <button id="wallet" type="button">Connect wallet</button>
   </div>
@@ -39,7 +39,7 @@
 
 <main>
 <section class="wrap top">
-  <h1>How Argo <em>works</em></h1>
+  <h1>How Cyclon <em>works</em></h1>
   <p class="lede">A classic launchpad with one difference: the platform is run by an AI agent that puts everything it earns back into projects.</p>
 </section>
 
@@ -79,25 +79,23 @@
 <footer class="ft"><div class="wrap">
   <div class="ft-top">
     <div class="ft-brand">
-      <a class="logo" href="index.html" aria-label="Argo, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>argo</a>
-      <p>The launchpad where an AI agent puts 100% of its profits back into new projects.</p>
-      <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+      <a class="ft-logo" href="index.html" aria-label="Cyclon, home"><span class="ft-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26.5 12.5A11 11 0 1 0 27 18" fill="none" stroke="#7aa7ff" stroke-width="3" stroke-linecap="round"/><path d="M28.5 6.5l-1.2 7.6-7.4-2.2z" fill="#7aa7ff"/><circle cx="16" cy="16" r="3.2" fill="#f2f2f2"/></svg></span>Cyclon</a>
+      <p>An AI launchpad. Launch a token in one transaction, and the agent puts 100% of its profit back into new projects.</p>
+      <span class="pill"><i></i>Agent · in development</span>
     </div>
-    <nav class="ft-cols" aria-label="Footer">
-      <div><h4>Product</h4><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a></div>
-      <div><h4>Docs</h4><a href="docs.html#launch">Launching a token</a><a href="docs.html#agent">The AI agent</a><a href="docs.html#fees">Fees and treasury</a><a href="docs.html#security">Security</a></div>
-      <div><h4>Project</h4><a href="docs.html#status">Status</a><a href="docs.html#risks">Risks</a><a href="https://github.com/hlmdrk-bot/argo1" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </nav>
+    <nav class="ft-col" aria-label="Product"><h4>Product</h4><a href="lancer.html">Launch a project</a><a href="claim.html">Claim fees</a><a href="index.html#sim">Growth simulator</a><a href="fonctionnement.html">How it works</a></nav>
+    <nav class="ft-col" aria-label="Trust"><h4>Trust</h4><a href="docs.html#security">Security</a><a href="docs.html#risks">Risks</a><a href="docs.html#wallet-data">Wallet and data</a><a href="docs.html#status">Project status</a></nav>
+    <nav class="ft-col" aria-label="Developers"><h4>Developers</h4><a href="docs.html">Docs</a><a href="https://github.com/hlmdrk-bot/argo1" target="_blank" rel="noopener">GitHub</a><a href="docs.html#status">Contracts (soon)</a></nav>
+    <nav class="ft-col" aria-label="Agent"><h4>Agent</h4><a href="docs.html#agent">The AI agent</a><a href="docs.html#fees">Fees and treasury</a><a href="docs.html#launch">Launching a token</a></nav>
   </div>
-  <div class="ft-word" aria-hidden="true">argo</div>
   <div class="ft-bot">
-    <span>© <span id="yr">2026</span> Argo</span>
-    <span>Crypto-assets are volatile and you can lose everything. Not financial advice.</span>
-    <button class="totop" type="button">Back to top ↑</button>
+    <span>© <span id="yr">2026</span> Cyclon</span>
+    <button class="ca ca-txt" type="button" aria-label="Contract address"><b>$CYC CA</b> <span class="v">soon</span></button>
+    <span>Chain · EVM, announced soon &nbsp;·&nbsp; Agent profit · 100% reinvested</span>
   </div>
 </div></footer>
 
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><button class="btn gold" type="button" id="mClose">Got it</button></div></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><div class="mList" id="mL"></div><button class="btn" type="button" id="mClose">Close</button></div></div>
 <script src="wallet.js"></script>
 <script src="site.js"></script>
 </body>

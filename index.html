@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Argo · AI Launchpad</title>
-<meta name="description" content="Argo is a crypto launchpad where an AI agent launches projects and reinvests 100% of its profits into new ones.">
+<title>Cyclon · AI Launchpad</title>
+<meta name="description" content="Cyclon is a crypto launchpad where an AI agent launches projects and reinvests 100% of its profits into new ones.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -54,13 +54,40 @@
 @media(max-width:860px){.go3{grid-template-columns:1fr}.go3 a{min-height:0}}
 .final{background:#0c1a33;border-top:1px solid #1d3360;text-align:center;padding:clamp(56px,7vw,96px) 0}
 .final h2{font-size:clamp(36px,5vw,60px)}.final .lede{margin:16px auto 0;color:#b9c8e6}
+
+.sim{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:36px;align-items:start}
+@media(max-width:900px){.sim{grid-template-columns:1fr}}
+.ctrl{display:grid;gap:18px}
+.ctrl label{display:block;font-size:13px;color:var(--fg1)}
+.ctrl .row2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ctrl output{font:500 14px var(--mono);color:var(--fg)}
+.ctrl input[type=range]{width:100%;accent-color:var(--gold);height:28px;margin:0}
+.seg2{display:flex;flex-wrap:wrap;border:1px solid var(--line2);width:max-content;max-width:100%}
+.seg2 button{min-width:52px;min-height:34px;padding:0 12px;background:none;border:0;border-left:1px solid var(--line2);font:500 13px var(--mono);color:var(--fg1);cursor:pointer}
+.seg2 button:first-child{border-left:0}.seg2 button.on{background:var(--fg);color:var(--bg)}
+.chartbox{border:1px solid var(--line2);background:var(--bg1);padding:18px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:16px}
+.kp div{background:var(--bg1);padding:12px 14px}.kp small{display:block;font-size:12px;color:var(--fg2)}.kp b{display:block;font:500 clamp(15px,1.6vw,19px) var(--mono);margin-top:4px;white-space:nowrap}
+.kp .hl b{color:var(--gold)}
+@media(max-width:600px){.kp{grid-template-columns:1fr 1fr}}
+.fig{position:relative;height:clamp(240px,30vw,320px)}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .tip{position:absolute;top:6px;pointer-events:none;background:var(--bg2);border:1px solid var(--line2);padding:6px 10px;font:12px var(--mono);white-space:nowrap;opacity:0;transition:opacity .15s}
+.note2{font-size:13px;color:var(--fg2);margin:12px 0 0}
+.ln{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linejoin:round}
+.ln2{fill:none;stroke:#a3a3a3;stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+.draw{animation:draw 1.6s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.ar{opacity:0;animation:fadeA 1.4s .3s ease forwards}@keyframes fadeA{to{opacity:1}}
+.dot{fill:var(--gold);stroke:var(--bg);stroke-width:2}
+.pulse{fill:none;stroke:var(--gold);animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(3.2)}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="Argo, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>argo</a>
-    <nav class="links" aria-label="Main navigation"><a href="index.html" class="on" aria-current="page">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a><a href="docs.html">Docs</a></nav>
+    <a class="logo" href="index.html" aria-label="Cyclon, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26.5 12.5A11 11 0 1 0 27 18" fill="none" stroke="#7aa7ff" stroke-width="3" stroke-linecap="round"/><path d="M28.5 6.5l-1.2 7.6-7.4-2.2z" fill="#7aa7ff"/><circle cx="16" cy="16" r="3.2" fill="#f2f2f2"/></svg>cyclon</a>
+    <nav class="links" aria-label="Main navigation"><a href="index.html" class="on" aria-current="page">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a><a href="claim.html">Claim fees</a><a href="docs.html">Docs</a></nav>
     <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
     <button id="wallet" type="button">Connect wallet</button>
   </div>
@@ -74,7 +101,7 @@
     <p class="lede">Launch your token in one transaction. An AI agent takes the helm: it reviews projects, launches them and puts 100% of what it earns into the next ones.</p>
     <div class="cta"><a class="btn gold" href="lancer.html">Prepare a launch</a><a class="btn" href="fonctionnement.html">See how it works</a></div>
   </div>
-  <svg class="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The Argo ship sailing on a sea of market charts under a starry sky">
+  <svg class="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A ship sailing on a sea of market charts under a starry sky">
   <defs>
     <radialGradient id="glow" cx="71%" cy="70%" r="55%"><stop offset="0" stop-color="#7aa7ff" stop-opacity=".28"/><stop offset="1" stop-color="#7aa7ff" stop-opacity="0"/></radialGradient>
     <linearGradient id="sail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ff"/><stop offset="1" stop-color="#7aa7ff" stop-opacity=".55"/></linearGradient>
@@ -106,7 +133,7 @@
 </svg>
 </section>
 
-<section class="wrap" aria-label="Argo in four points"><div class="facts">
+<section class="wrap" aria-label="Cyclon in four points"><div class="facts">
   <div><b>1</b><span>transaction to create the token and its market</span></div>
   <div><b>1</b><span>AI agent that reviews, launches and reinvests</span></div>
   <div><b><em>100%</em></b><span>of the agent's profits put back into projects</span></div>
@@ -116,7 +143,7 @@
 <section class="band" style="border-top:0"><div class="wrap money">
   <div>
     <h2>Nothing <em>stays in port.</em></h2>
-    <p>On most launchpads, fees end up in the platform's pocket. On Argo, they are fuel: the agent pays its running costs, then everything else goes to fund new projects launched here.</p>
+    <p>On most launchpads, fees end up in the platform's pocket. On Cyclon, they are fuel: the agent pays its running costs, then everything else goes to fund new projects launched here.</p>
     <p>The more trading there is, the more the agent can back the next projects.</p>
   </div>
   <div class="ledger" aria-label="Where the agent's money goes">
@@ -126,6 +153,32 @@
     <div class="tot"><span>Profit</span><b>=</b></div>
     <div class="big"><span>Reinvested in new projects</span><b>100%</b></div>
     <div class="zero"><span>Kept by the team</span><b>0%</b></div>
+  </div>
+</div></section>
+
+
+<section class="band" id="sim"><div class="wrap">
+  <h2>Watch the treasury <em>grow</em></h2>
+  <p class="lede">Move the sliders to see how much the agent could reinvest over time. Every dollar of profit goes back into new projects.</p>
+  <div class="sim">
+    <div class="ctrl">
+      <label><span class="row2"><span>Daily trading volume</span><output id="oVol"></output></span><input type="range" id="iVol" min="0" max="100" value="45"></label>
+      <div><label style="margin-bottom:6px">Fee per trade</label><div class="seg2" id="iFee"><button type="button" data-v="1" class="on">1%</button><button type="button" data-v="2">2%</button><button type="button" data-v="3">3%</button><button type="button" data-v="5">5%</button></div></div>
+      <label><span class="row2"><span>Agent's share of fees</span><output id="oShare"></output></span><input type="range" id="iShare" min="5" max="100" step="5" value="30"></label>
+      <label><span class="row2"><span>Running costs per day</span><output id="oCost"></output></span><input type="range" id="iCost" min="0" max="1000" step="10" value="100"></label>
+      <label><span class="row2"><span>Volume growth per month</span><output id="oGrow"></output></span><input type="range" id="iGrow" min="0" max="30" step="1" value="10"></label>
+      <div><label style="margin-bottom:6px">Period</label><div class="seg2" id="iPer"><button type="button" data-v="3">3 mo</button><button type="button" data-v="6">6 mo</button><button type="button" data-v="12" class="on">12 mo</button></div></div>
+    </div>
+    <div class="chartbox">
+      <div class="kp">
+        <div><small>Fees to the agent</small><b id="kFees">$0</b></div>
+        <div><small>Running costs</small><b id="kCost">$0</b></div>
+        <div class="hl"><small>Reinvested (100%)</small><b id="kRe">$0</b></div>
+        <div><small>Kept by the team</small><b>$0</b></div>
+      </div>
+      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Cumulative amount reinvested by the agent over time"></svg><div class="tip" id="tip"></div></div>
+      <p class="note2">Illustrative simulation based on your inputs, not a forecast. Real results depend on actual trading activity.</p>
+    </div>
   </div>
 </div></section>
 
@@ -148,26 +201,74 @@
 <footer class="ft"><div class="wrap">
   <div class="ft-top">
     <div class="ft-brand">
-      <a class="logo" href="index.html" aria-label="Argo, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>argo</a>
-      <p>The launchpad where an AI agent puts 100% of its profits back into new projects.</p>
-      <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+      <a class="ft-logo" href="index.html" aria-label="Cyclon, home"><span class="ft-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26.5 12.5A11 11 0 1 0 27 18" fill="none" stroke="#7aa7ff" stroke-width="3" stroke-linecap="round"/><path d="M28.5 6.5l-1.2 7.6-7.4-2.2z" fill="#7aa7ff"/><circle cx="16" cy="16" r="3.2" fill="#f2f2f2"/></svg></span>Cyclon</a>
+      <p>An AI launchpad. Launch a token in one transaction, and the agent puts 100% of its profit back into new projects.</p>
+      <span class="pill"><i></i>Agent · in development</span>
     </div>
-    <nav class="ft-cols" aria-label="Footer">
-      <div><h4>Product</h4><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a></div>
-      <div><h4>Docs</h4><a href="docs.html#launch">Launching a token</a><a href="docs.html#agent">The AI agent</a><a href="docs.html#fees">Fees and treasury</a><a href="docs.html#security">Security</a></div>
-      <div><h4>Project</h4><a href="docs.html#status">Status</a><a href="docs.html#risks">Risks</a><a href="https://github.com/hlmdrk-bot/argo1" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </nav>
+    <nav class="ft-col" aria-label="Product"><h4>Product</h4><a href="lancer.html">Launch a project</a><a href="claim.html">Claim fees</a><a href="index.html#sim">Growth simulator</a><a href="fonctionnement.html">How it works</a></nav>
+    <nav class="ft-col" aria-label="Trust"><h4>Trust</h4><a href="docs.html#security">Security</a><a href="docs.html#risks">Risks</a><a href="docs.html#wallet-data">Wallet and data</a><a href="docs.html#status">Project status</a></nav>
+    <nav class="ft-col" aria-label="Developers"><h4>Developers</h4><a href="docs.html">Docs</a><a href="https://github.com/hlmdrk-bot/argo1" target="_blank" rel="noopener">GitHub</a><a href="docs.html#status">Contracts (soon)</a></nav>
+    <nav class="ft-col" aria-label="Agent"><h4>Agent</h4><a href="docs.html#agent">The AI agent</a><a href="docs.html#fees">Fees and treasury</a><a href="docs.html#launch">Launching a token</a></nav>
   </div>
-  <div class="ft-word" aria-hidden="true">argo</div>
   <div class="ft-bot">
-    <span>© <span id="yr">2026</span> Argo</span>
-    <span>Crypto-assets are volatile and you can lose everything. Not financial advice.</span>
-    <button class="totop" type="button">Back to top ↑</button>
+    <span>© <span id="yr">2026</span> Cyclon</span>
+    <button class="ca ca-txt" type="button" aria-label="Contract address"><b>$CYC CA</b> <span class="v">soon</span></button>
+    <span>Chain · EVM, announced soon &nbsp;·&nbsp; Agent profit · 100% reinvested</span>
   </div>
 </div></footer>
 
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><button class="btn gold" type="button" id="mClose">Got it</button></div></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><div class="mList" id="mL"></div><button class="btn" type="button" id="mClose">Close</button></div></div>
 <script src="wallet.js"></script>
 <script src="site.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>'$'+(n>=1e6?(n/1e6).toFixed(n>=1e7?1:2)+'M':n>=1e4?Math.round(n/1e3)+'k':Math.round(n).toLocaleString('en-US'));
+const volOf=p=>Math.round(1000*Math.pow(10,p/100*4)/100)*100; // $1k -> $10M (log)
+let fee=1,months=12,drawn=false,pts=[];
+function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(+b.dataset.v);calc(true)})}
+seg('#iFee',v=>fee=v);seg('#iPer',v=>months=v);
+['#iVol','#iShare','#iCost','#iGrow'].forEach(id=>$(id).addEventListener('input',()=>calc(false)));
+['#iVol','#iShare','#iCost','#iGrow'].forEach(id=>$(id).addEventListener('change',()=>calc(true)));
+function calc(anim){
+  const vol=volOf(+$('#iVol').value),share=+$('#iShare').value/100,cost=+$('#iCost').value,g=+$('#iGrow').value/100;
+  $('#oVol').textContent=fmt(vol);$('#oShare').textContent=Math.round(share*100)+'%';$('#oCost').textContent=fmt(cost);$('#oGrow').textContent=Math.round(g*100)+'%';
+  const days=Math.round(months*30.4);let fees=0,costs=0,re=0,v=vol;pts=[{d:0,re:0,fees:0}];
+  for(let d=1;d<=days;d++){v=vol*Math.pow(1+g,d/30.4);const f=v*fee/100*share;fees+=f;costs+=Math.min(cost,f);re+=Math.max(0,f-cost);if(d%3===0||d===days)pts.push({d,re,fees})}
+  $('#kFees').textContent=fmt(fees);$('#kCost').textContent=fmt(costs);$('#kRe').textContent=fmt(re);
+  draw(anim||!drawn);
+}
+const svg=$('#chart'),fig=$('#fig'),tip=$('#tip');
+function draw(anim){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const L=W<520?44:58,R=10,T=14,B=26,iw=W-L-R,ih=H-T-B;
+  const maxY=Math.max(1,...pts.map(p=>p.fees))*1.08,maxD=pts[pts.length-1].d;
+  const x=d=>L+d/maxD*iw,y=v=>T+ih-v/maxY*ih;
+  const line=k=>pts.map((p,i)=>(i?'L':'M')+x(p.d).toFixed(1)+','+y(p[k]).toFixed(1)).join('');
+  const area=line('re')+'L'+x(maxD)+','+(T+ih)+'L'+L+','+(T+ih)+'Z';
+  let grid='';for(let i=0;i<=4;i++){const v=maxY/4*i,yy=y(v);grid+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#1f1f1f"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#6b6b6b" font-size="11" font-family="JetBrains Mono,monospace">${fmt(v)}</text>`}
+  const step=months<=3?1:months<=6?1:2;let xl='';for(let m=0;m<=months;m+=step){xl+=`<text x="${x(m*30.4)}" y="${H-6}" text-anchor="middle" fill="#6b6b6b" font-size="11" font-family="JetBrains Mono,monospace">${m?m+'m':'0'}</text>`}
+  const last=pts[pts.length-1];
+  svg.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa7ff" stop-opacity=".35"/><stop offset="1" stop-color="#7aa7ff" stop-opacity="0"/></linearGradient></defs>${grid}${xl}
+  <path class="${anim?'ar':''}" d="${area}" fill="url(#ga)"/>
+  <path class="ln2" d="${line('fees')}"/>
+  <path id="lnRe" class="ln" d="${line('re')}"/>
+  <circle class="pulse" cx="${x(last.d)}" cy="${y(last.re)}" r="5"/><circle class="dot" cx="${x(last.d)}" cy="${y(last.re)}" r="5"/>
+  <line id="hv" y1="${T}" y2="${T+ih}" stroke="#2c2c2c" opacity="0"/>
+  <text x="${L+8}" y="${T+12}" fill="#a3a3a3" font-size="11" font-family="Inter,sans-serif">— reinvested   ┄ fees collected</text>`;
+  const p=svg.querySelector('#lnRe');
+  if(anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const len=p.getTotalLength();p.style.setProperty('--len',len);p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.classList.add('draw')}
+  drawn=true;
+  svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),mx=e.clientX-r.left;if(mx<L||mx>W-R){tip.style.opacity=0;return}
+    const d=(mx-L)/iw*maxD;let best=pts[0];for(const q of pts)if(Math.abs(q.d-d)<Math.abs(best.d-d))best=q;
+    const hv=svg.querySelector('#hv');hv.setAttribute('x1',x(best.d));hv.setAttribute('x2',x(best.d));hv.setAttribute('opacity',1);
+    tip.textContent='Day '+best.d+' · reinvested '+fmt(best.re);tip.style.opacity=1;tip.style.left=Math.min(W-tip.offsetWidth,Math.max(0,x(best.d)-tip.offsetWidth/2))+'px'};
+  svg.onmouseleave=()=>{tip.style.opacity=0;const hv=svg.querySelector('#hv');if(hv)hv.setAttribute('opacity',0)};
+}
+const ro=new ResizeObserver(()=>draw(false));ro.observe(fig);
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){calc(true);io.disconnect()}},{threshold:.3});io.observe(fig);
+calc(false);
+}
+</script>
 </body>
 </html>

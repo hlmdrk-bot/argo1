@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Docs · Argo</title>
-<meta name="description" content="Argo documentation: launching a token, the AI agent, fees and treasury, security, wallet and project status.">
+<title>Docs · Cyclon</title>
+<meta name="description" content="Cyclon documentation: launching a token, the AI agent, fees and treasury, security, wallet and project status.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -38,8 +38,8 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="Argo, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>argo</a>
-    <nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a><a href="docs.html" class="on" aria-current="page">Docs</a></nav>
+    <a class="logo" href="index.html" aria-label="Cyclon, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26.5 12.5A11 11 0 1 0 27 18" fill="none" stroke="#7aa7ff" stroke-width="3" stroke-linecap="round"/><path d="M28.5 6.5l-1.2 7.6-7.4-2.2z" fill="#7aa7ff"/><circle cx="16" cy="16" r="3.2" fill="#f2f2f2"/></svg>cyclon</a>
+    <nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a><a href="claim.html">Claim fees</a><a href="docs.html" class="on" aria-current="page">Docs</a></nav>
     <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
     <button id="wallet" type="button">Connect wallet</button>
   </div>
@@ -50,13 +50,13 @@
 <div class="wrap docs">
 <nav class="side" aria-label="Documentation sections"><p>Documentation</p><a href="#overview">Overview</a><a href="#launch">Launching a token</a><a href="#agent">The AI agent</a><a href="#fees">Fees and treasury</a><a href="#security">Security</a><a href="#wallet-data">Wallet and data</a><a href="#status">Project status</a><a href="#risks">Risks</a></nav>
 <article class="doc">
-  <h1>Argo <em>docs</em></h1>
-  <p class="intro">Everything you need to know about how Argo works, how to launch a token and how the AI agent handles money.</p>
+  <h1>Cyclon <em>docs</em></h1>
+  <p class="intro">Everything you need to know about how Cyclon works, how to launch a token and how the AI agent handles money.</p>
 
   <section id="overview">
     <h2>Overview</h2>
-    <p>Argo is a token launchpad. A creator fills in a token sheet and, in a single transaction, the token is created together with its liquidity pool.</p>
-    <p>What makes Argo different is who runs it: an <strong>AI agent</strong> reviews projects, launches them on the app and collects a share of trading fees. After paying its running costs, it puts <strong>100% of its profit</strong> into new projects launched on Argo. The team keeps none of it.</p>
+    <p>Cyclon is a token launchpad. A creator fills in a token sheet and, in a single transaction, the token is created together with its liquidity pool.</p>
+    <p>What makes Cyclon different is who runs it: an <strong>AI agent</strong> reviews projects, launches them on the app and collects a share of trading fees. After paying its running costs, it puts <strong>100% of its profit</strong> into new projects launched on Cyclon. The team keeps none of it.</p>
     <div class="call"><b>Status:</b> the contracts are in development. Nothing can be launched on-chain yet. You can already prepare your token sheet on the <a href="lancer.html">Launch a project</a> page.</div>
   </section>
 
@@ -76,7 +76,7 @@
     <ul>
       <li><strong>Holders</strong>: shared between every holder, pro rata.</li>
       <li><strong>You</strong>: sent to your wallet, to claim when you want.</li>
-      <li><strong>Argo treasury</strong>: added to the agent's treasury and reinvested in projects.</li>
+      <li><strong>Cyclon treasury</strong>: added to the agent's treasury and reinvested in projects.</li>
     </ul>
     <p>Then pick the fee per trade (1%, 2%, 3% or 5%) and the total supply (1B, 10B, 100B or 1T tokens). The whole supply starts in the pool.</p>
     <h3>3. First buy (optional)</h3>
@@ -100,7 +100,7 @@
   <section id="fees">
     <h2>Fees and treasury</h2>
     <table class="tbl"><thead><tr><th>Line</th><th>What it means</th></tr></thead><tbody>
-      <tr><td>+ Trading fees</td><td>The agent's share of fees on tokens launched on Argo.</td></tr>
+      <tr><td>+ Trading fees</td><td>The agent's share of fees on tokens launched on Cyclon.</td></tr>
       <tr><td>− Running costs</td><td>Network fees and the servers that run the agent.</td></tr>
       <tr><td>= Profit</td><td>What is left.</td></tr>
       <tr><td>100% reinvested</td><td>All of the profit goes into new projects.</td></tr>
@@ -111,7 +111,7 @@
 
   <section id="security">
     <h2>Security</h2>
-    <p>An AI that handles money has to be limited by the contracts themselves, not by its instructions. Argo is designed around these rules:</p>
+    <p>An AI that handles money has to be limited by the contracts themselves, not by its instructions. Cyclon is designed around these rules:</p>
     <ul>
       <li><strong>On-chain limits</strong>: a maximum amount per transaction and per day, and a closed list of contracts the agent may call.</li>
       <li><strong>Emergency stop</strong>: a multisig held by several people can pause the agent at any time.</li>
@@ -126,7 +126,7 @@
     <ul>
       <li><strong>Connecting your wallet</strong> works with MetaMask, Rabby, Coinbase Wallet and other browser wallets. For now it only shows your address as the creator on your sheet. No signature is requested and no transaction is sent.</li>
       <li><strong>Your sheet</strong> is stored only in your browser. Nothing is sent to a server. Clearing your browser deletes it, so download it to keep it.</li>
-      <li><strong>Argo will never ask for your recovery phrase.</strong> Anyone asking for it in Argo's name is a scammer.</li>
+      <li><strong>Cyclon will never ask for your recovery phrase.</strong> Anyone asking for it in Cyclon's name is a scammer.</li>
     </ul>
     <h3>Contract address</h3>
     <p>The <code>CA</code> button at the top of every page will show the token contract address once it is deployed. Click it to copy. Until then it shows <code>soon</code>. Only trust the address shown on this site.</p>
@@ -145,7 +145,7 @@
 
   <section id="risks">
     <h2>Risks</h2>
-    <p>Crypto-assets are very volatile. You can lose everything you put in. Nobody can promise you a profit, and Argo does not. Only use money you can afford to lose. Nothing on this site is financial advice.</p>
+    <p>Crypto-assets are very volatile. You can lose everything you put in. Nobody can promise you a profit, and Cyclon does not. Only use money you can afford to lose. Nothing on this site is financial advice.</p>
   </section>
 </article>
 </div>
@@ -154,25 +154,23 @@
 <footer class="ft"><div class="wrap">
   <div class="ft-top">
     <div class="ft-brand">
-      <a class="logo" href="index.html" aria-label="Argo, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>argo</a>
-      <p>The launchpad where an AI agent puts 100% of its profits back into new projects.</p>
-      <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+      <a class="ft-logo" href="index.html" aria-label="Cyclon, home"><span class="ft-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26.5 12.5A11 11 0 1 0 27 18" fill="none" stroke="#7aa7ff" stroke-width="3" stroke-linecap="round"/><path d="M28.5 6.5l-1.2 7.6-7.4-2.2z" fill="#7aa7ff"/><circle cx="16" cy="16" r="3.2" fill="#f2f2f2"/></svg></span>Cyclon</a>
+      <p>An AI launchpad. Launch a token in one transaction, and the agent puts 100% of its profit back into new projects.</p>
+      <span class="pill"><i></i>Agent · in development</span>
     </div>
-    <nav class="ft-cols" aria-label="Footer">
-      <div><h4>Product</h4><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a></div>
-      <div><h4>Docs</h4><a href="docs.html#launch">Launching a token</a><a href="docs.html#agent">The AI agent</a><a href="docs.html#fees">Fees and treasury</a><a href="docs.html#security">Security</a></div>
-      <div><h4>Project</h4><a href="docs.html#status">Status</a><a href="docs.html#risks">Risks</a><a href="https://github.com/hlmdrk-bot/argo1" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </nav>
+    <nav class="ft-col" aria-label="Product"><h4>Product</h4><a href="lancer.html">Launch a project</a><a href="claim.html">Claim fees</a><a href="index.html#sim">Growth simulator</a><a href="fonctionnement.html">How it works</a></nav>
+    <nav class="ft-col" aria-label="Trust"><h4>Trust</h4><a href="docs.html#security">Security</a><a href="docs.html#risks">Risks</a><a href="docs.html#wallet-data">Wallet and data</a><a href="docs.html#status">Project status</a></nav>
+    <nav class="ft-col" aria-label="Developers"><h4>Developers</h4><a href="docs.html">Docs</a><a href="https://github.com/hlmdrk-bot/argo1" target="_blank" rel="noopener">GitHub</a><a href="docs.html#status">Contracts (soon)</a></nav>
+    <nav class="ft-col" aria-label="Agent"><h4>Agent</h4><a href="docs.html#agent">The AI agent</a><a href="docs.html#fees">Fees and treasury</a><a href="docs.html#launch">Launching a token</a></nav>
   </div>
-  <div class="ft-word" aria-hidden="true">argo</div>
   <div class="ft-bot">
-    <span>© <span id="yr">2026</span> Argo</span>
-    <span>Crypto-assets are volatile and you can lose everything. Not financial advice.</span>
-    <button class="totop" type="button">Back to top ↑</button>
+    <span>© <span id="yr">2026</span> Cyclon</span>
+    <button class="ca ca-txt" type="button" aria-label="Contract address"><b>$CYC CA</b> <span class="v">soon</span></button>
+    <span>Chain · EVM, announced soon &nbsp;·&nbsp; Agent profit · 100% reinvested</span>
   </div>
 </div></footer>
 
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><button class="btn gold" type="button" id="mClose">Got it</button></div></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><div class="mList" id="mL"></div><button class="btn" type="button" id="mClose">Close</button></div></div>
 <script src="wallet.js"></script>
 <script src="site.js"></script>
 <script>

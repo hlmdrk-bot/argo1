@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claim fees · Cyclon</title>
+<meta name="description" content="Claim the trading fees earned by the token you launched on Cyclon.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
+.cgrid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:36px;align-items:start}
+@media(max-width:880px){.cgrid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line2);background:var(--bg1)}
+.card .hd{padding:18px 20px;border-bottom:1px solid var(--line);font:500 15px var(--sans);display:flex;justify-content:space-between;align-items:center}
+.card dl{margin:0;padding:6px 20px}.card dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.card dl div:last-child{border:0}.card dt{color:var(--fg2)}.card dd{margin:0;font-family:var(--mono);text-align:right}
+.big2{padding:22px 20px;border-top:1px solid var(--line);background:rgba(122,167,255,.05)}
+.big2 small{display:block;font-size:13px;color:var(--fg2)}.big2 b{display:block;font:400 48px/1.1 var(--serif);color:var(--gold);margin-top:4px}
+.card .go{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:10px}.card .go .btn{width:100%;min-height:42px}
+.card .go p{margin:0;font-size:12px;color:var(--fg2);text-align:center}
+.badge{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--line2);color:var(--fg1)}
+.steps3{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps3 li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.steps3 li::before{content:counter(s);font:400 32px/1 var(--serif);color:var(--gold)}
+.steps3 b{display:block;font:500 16px var(--sans);margin-bottom:4px}.steps3 p{margin:0;color:var(--fg1);font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Cyclon, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26.5 12.5A11 11 0 1 0 27 18" fill="none" stroke="#7aa7ff" stroke-width="3" stroke-linecap="round"/><path d="M28.5 6.5l-1.2 7.6-7.4-2.2z" fill="#7aa7ff"/><circle cx="16" cy="16" r="3.2" fill="#f2f2f2"/></svg>cyclon</a>
+    <nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a><a href="claim.html" class="on" aria-current="page">Claim fees</a><a href="docs.html">Docs</a></nav>
+    <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+    <button id="wallet" type="button">Connect wallet</button>
+  </div>
+  <div class="status"><div class="wrap"><b>In development</b> · contracts are not deployed yet, no token has been launched so far.</div></div>
+</header>
+
+<main>
+<section class="wrap top">
+  <h1>Claim <em>your fees</em></h1>
+  <p class="lede">If you set yourself as the fee recipient when you launched your token, the trading fees build up here for you to claim whenever you want.</p>
+  <div class="cgrid">
+    <div class="card">
+      <div class="hd">Your fees <span class="badge" id="cNet">Not connected</span></div>
+      <dl>
+        <div><dt>Wallet</dt><dd id="cWal">—</dd></div>
+        <div><dt>Tokens you launched</dt><dd id="cTok">—</dd></div>
+        <div><dt>Fee recipient</dt><dd>You</dd></div>
+      </dl>
+      <div class="big2"><small>Claimable now</small><b id="cAmt">—</b></div>
+      <div class="go">
+        <button class="btn gold" type="button" id="cBtn">Connect wallet to claim</button>
+        <p id="cNote">Connect the wallet you launched your token with.</p>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:clamp(28px,3.4vw,38px)">How claiming <em>works</em></h2>
+      <ol class="steps3" style="margin-top:20px">
+        <li><div><b>Connect your wallet</b><p>Use the same wallet you launched your token with.</p></div></li>
+        <li><div><b>See what you earned</b><p>Your share of every trade on your token adds up here, in the asset your token is paired with.</p></div></li>
+        <li><div><b>Claim in one transaction</b><p>Click claim, check the amount and network fee in your wallet, and sign. The fees go straight to your wallet.</p></div></li>
+      </ol>
+      <p class="lede" style="font-size:15px">Holders who receive fees get them automatically. Fees sent to the Cyclon treasury are reinvested by the agent.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a class="ft-logo" href="index.html" aria-label="Cyclon, home"><span class="ft-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26.5 12.5A11 11 0 1 0 27 18" fill="none" stroke="#7aa7ff" stroke-width="3" stroke-linecap="round"/><path d="M28.5 6.5l-1.2 7.6-7.4-2.2z" fill="#7aa7ff"/><circle cx="16" cy="16" r="3.2" fill="#f2f2f2"/></svg></span>Cyclon</a>
+      <p>An AI launchpad. Launch a token in one transaction, and the agent puts 100% of its profit back into new projects.</p>
+      <span class="pill"><i></i>Agent · in development</span>
+    </div>
+    <nav class="ft-col" aria-label="Product"><h4>Product</h4><a href="lancer.html">Launch a project</a><a href="claim.html">Claim fees</a><a href="index.html#sim">Growth simulator</a><a href="fonctionnement.html">How it works</a></nav>
+    <nav class="ft-col" aria-label="Trust"><h4>Trust</h4><a href="docs.html#security">Security</a><a href="docs.html#risks">Risks</a><a href="docs.html#wallet-data">Wallet and data</a><a href="docs.html#status">Project status</a></nav>
+    <nav class="ft-col" aria-label="Developers"><h4>Developers</h4><a href="docs.html">Docs</a><a href="https://github.com/hlmdrk-bot/argo1" target="_blank" rel="noopener">GitHub</a><a href="docs.html#status">Contracts (soon)</a></nav>
+    <nav class="ft-col" aria-label="Agent"><h4>Agent</h4><a href="docs.html#agent">The AI agent</a><a href="docs.html#fees">Fees and treasury</a><a href="docs.html#launch">Launching a token</a></nav>
+  </div>
+  <div class="ft-bot">
+    <span>© <span id="yr">2026</span> Cyclon</span>
+    <button class="ca ca-txt" type="button" aria-label="Contract address"><b>$CYC CA</b> <span class="v">soon</span></button>
+    <span>Chain · EVM, announced soon &nbsp;·&nbsp; Agent profit · 100% reinvested</span>
+  </div>
+</div></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><div class="mList" id="mL"></div><button class="btn" type="button" id="mClose">Close</button></div></div>
+<script src="wallet.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);let wal=null;
+function ui(){
+  if(!wal){$('#cWal').textContent='—';$('#cNet').textContent='Not connected';$('#cTok').textContent='—';$('#cAmt').textContent='—';
+    $('#cBtn').textContent='Connect wallet to claim';$('#cBtn').disabled=false;$('#cNote').textContent='Connect the wallet you launched your token with.';return}
+  $('#cWal').textContent=wal.address.slice(0,6)+'…'+wal.address.slice(-4);$('#cNet').textContent=wal.chainName||'Connected';
+  $('#cTok').textContent='0';$('#cAmt').textContent='0.00';
+  $('#cBtn').textContent='Claim fees';$('#cBtn').disabled=true;
+  $('#cNote').textContent='Nothing to claim yet: fee contracts open with the first launches.';
+}
+document.addEventListener('argo:wallet',e=>{wal=e.detail.address?e.detail:null;ui()});
+$('#cBtn').addEventListener('click',()=>{if(!wal)document.getElementById('wallet').click()});
+ui();
+}
+</script>
+</body>
+</html>

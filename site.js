@@ -1,4 +1,4 @@
-// Argo — encoche CA, transitions de page et animations au défilement.
+// Cyclon — encoche CA, transitions de page et animations au défilement.
 (function () {
   // Adresse du contrat du token : à remplir le jour du lancement (ex. '0x1234…').
   // Tant qu'elle est vide, l'encoche affiche « soon ».
@@ -70,7 +70,7 @@
 })();
 
 
-// --- Gouttes d'eau sur vitre : perles fixes + gouttes qui glissent en laissant une trace
+// --- Gouttes d'eau sur vitre : perles fixes + gouttes qui tombent droit, à vitesse constante
 (function () {
   const hero = document.querySelector('.hero');
   if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -80,7 +80,6 @@
   const scene = hero.querySelector('.scene');
   if (scene) scene.after(cv); else hero.prepend(cv);
   const ctx = cv.getContext('2d');
-  const trail = document.createElement('canvas'), tctx = trail.getContext('2d');
   let W = 0, H = 0, dpr = 1, beads = [], runs = [], sprites = {}, target = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -108,13 +107,13 @@
   }
   const beadR = () => 0.6 + Math.pow(Math.random(), 2.6) * 5.6;
   function newBead(fade) { return { x: rnd(0, W), y: rnd(0, H), r: beadR(), a: fade ? 0 : 1 }; }
-  function newRun(top) { return { x: rnd(10, W - 10), y: top ? rnd(-40, -10) : rnd(0, H * 0.5), r: rnd(4, 6.5), v: 0, pause: rnd(0, 2), wob: rnd(0, 6) }; }
+  function newRun(top) { return { x: rnd(10, W - 10), y: top ? rnd(-60, -10) : rnd(0, H), r: rnd(4, 5.5) }; }
 
   function size() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = hero.clientWidth; H = hero.clientHeight;
-    [cv, trail].forEach(c => { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sprites = {};
     target = Math.round(W * H / (W < 600 ? 2400 : 1700));
     beads = Array.from({ length: target }, () => newBead(false));
@@ -124,30 +123,16 @@
   let last = performance.now(), on = true;
   function frame(t) {
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
-    // la trace humide s'efface lentement
-    tctx.globalCompositeOperation = 'destination-out';
-    tctx.fillStyle = 'rgba(0,0,0,' + (0.25 * dt).toFixed(4) + ')';
-    tctx.fillRect(0, 0, W, H);
-    tctx.globalCompositeOperation = 'source-over';
     for (const d of runs) {
-      if (d.pause > 0) { d.pause -= dt; d.v = 0; continue; }
-      d.v = Math.min(70, d.v + 60 * dt);
-      const px = d.x, py = d.y;
-      d.y += d.v * dt * (0.6 + d.r / 10);
-      d.x += Math.sin(d.y * 0.045 + d.wob) * 0.25;
-      tctx.strokeStyle = 'rgba(150,182,240,0.16)'; tctx.lineCap = 'round';
-      tctx.lineWidth = d.r * 0.55; tctx.beginPath(); tctx.moveTo(px, py); tctx.lineTo(d.x, d.y); tctx.stroke();
-      if (Math.random() < dt * 1.6) beads.push({ x: d.x + rnd(-1, 1), y: d.y - d.r * 1.8, r: rnd(0.6, 1.4), a: 1 });
+      d.y += 55 * dt;
       for (let i = beads.length - 1; i >= 0; i--) {
         const b = beads[i], dx = b.x - d.x, dy = b.y - d.y;
-        if (dx * dx + dy * dy < (d.r + b.r) * (d.r + b.r)) { d.r = Math.min(8.5, Math.sqrt(d.r * d.r + b.r * b.r * 0.6)); beads.splice(i, 1); }
+        if (dx * dx + dy * dy < (d.r + b.r) * (d.r + b.r)) { beads.splice(i, 1); }
       }
-      if (Math.random() < dt * 0.45) d.pause = rnd(0.4, 2.2);
       if (d.y > H + 30) Object.assign(d, newRun(true));
     }
     while (beads.length < target && Math.random() < 0.5) beads.push(newBead(true));
     ctx.clearRect(0, 0, W, H);
-    ctx.drawImage(trail, 0, 0, W, H);
     for (const b of beads) {
       if (b.a < 1) b.a = Math.min(1, b.a + dt * 0.5);
       const sp = sprite(b.r);
@@ -156,7 +141,7 @@
     }
     ctx.globalAlpha = 1;
     for (const d of runs) {
-      const sp = sprite(d.r), stretch = d.v > 5 ? 1.32 : 1.12;
+      const sp = sprite(d.r), stretch = 1.25;
       ctx.drawImage(sp.c, d.x - sp.s / 2, d.y - sp.s * stretch / 2, sp.s, sp.s * stretch);
     }
     if (on) requestAnimationFrame(frame);
