@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works · Argo</title>
+<meta name="description" content="How Argo works: the AI agent's four steps, the guardrails written into the contracts and the project's progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(28px,4vw,48px)}
+.tl{list-style:none;margin:0;padding:0;max-width:860px}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl .n{font:400 44px/1 var(--serif);color:var(--gold)}
+.tl h3{margin:0 0 8px;font:400 30px/1.1 var(--serif)}.tl p{margin:0;color:var(--fg1);font-size:16px;max-width:62ch}
+.guards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.guards div{background:var(--bg);padding:24px}.guards b{display:block;font:400 24px/1.15 var(--serif);margin-bottom:8px}.guards p{margin:0;font-size:15px;color:var(--fg1)}
+@media(max-width:860px){.guards{grid-template-columns:1fr 1fr}}@media(max-width:520px){.guards{grid-template-columns:1fr}}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.road div{border:1px solid var(--line2);padding:20px;background:var(--bg1)}
+.road div.done{border-color:var(--gold)}
+.road small{display:block;font:500 12px var(--mono);color:var(--fg2);margin-bottom:10px}.road .done small{color:var(--gold)}
+.road b{display:block;font:400 22px/1.15 var(--serif);margin-bottom:6px}.road p{margin:0;color:var(--fg1);font-size:14px}
+@media(max-width:860px){.road{grid-template-columns:1fr 1fr}}@media(max-width:520px){.road{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Argo, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>argo</a>
+    <nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html" class="on" aria-current="page">How it works</a><a href="faq.html">FAQ</a></nav>
+    <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+    <button class="btn" id="wallet" type="button">Connect wallet</button>
+  </div>
+  <div class="status"><div class="wrap"><b>In development</b> · contracts are not deployed yet, no token has been launched so far.</div></div>
+</header>
+
+<main>
+<section class="wrap top">
+  <h1>How Argo <em>works</em></h1>
+  <p class="lede">A classic launchpad with one difference: the platform is run by an AI agent that puts everything it earns back into projects.</p>
+</section>
+
+<section class="wrap" style="padding-bottom:clamp(48px,6vw,88px)">
+  <ol class="tl">
+    <li><span class="n">1</span><div><h3>Review</h3><p>When a project is submitted, the agent checks public criteria: liquidity, holder distribution, verified links, real activity and risk signals.</p></div></li>
+    <li><span class="n">2</span><div><h3>Launch</h3><p>The token and its liquidity pool are created in a single transaction. Starting liquidity is locked, and the creator's first buy goes in before any bot.</p></div></li>
+    <li><span class="n">3</span><div><h3>Collect</h3><p>On every trade, a share of the fees goes to the agent's treasury. It is its only source of income.</p></div></li>
+    <li><span class="n">4</span><div><h3>Reinvest</h3><p>The agent pays its running costs, then puts everything else into new projects. Every decision is published with its reason and the transaction link.</p></div></li>
+  </ol>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Guardrails <em>in the code</em></h2>
+  <p class="lede">An AI that handles money must be bounded by the contracts themselves, not by its good intentions.</p>
+  <div class="guards">
+    <div><b>On-chain limits</b><p>Maximum amount per transaction and per day, and a closed list of contracts the agent may call.</p></div>
+    <div><b>Emergency stop</b><p>A multisig held by several people can pause the agent at any time.</p></div>
+    <div><b>No exposed keys</b><p>The agent acts from a dedicated wallet with spending limits, never with a private key in the code.</p></div>
+    <div><b>Public log</b><p>Every decision and its reason are published with the transaction link.</p></div>
+    <div><b>Anti-rug</b><p>Locked liquidity, no hidden minting, no way to pull everything out.</p></div>
+    <div><b>Testnet and audit first</b><p>Full testing on a test network and an external audit before any real money.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where the <em>project stands</em></h2>
+  <div class="road">
+    <div class="done"><small>Live</small><b>Website and launch sheet</b><p>Prepare your project and connect your wallet.</p></div>
+    <div><small>Next</small><b>Contracts on testnet</b><p>Launches and the agent tested without real money.</p></div>
+    <div><small>Next</small><b>External audit</b><p>Security review of the contracts by a third party.</p></div>
+    <div><small>Next</small><b>Opening</b><p>First real launches and first reinvestments.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <a class="logo" href="index.html">argo</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="lancer.html">Launch a project</a></li><li><a href="fonctionnement.html">How it works</a></li><li><a href="faq.html">FAQ</a></li><li><a href="https://github.com/hlmdrk-bot/argo1">GitHub</a></li></ul>
+  </div>
+  <div class="legal">© <span id="yr">2026</span> Argo · Crypto-assets are volatile and you can lose everything. Not financial advice.</div>
+</div></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><button class="btn gold" type="button" id="mClose">Got it</button></div></div>
+<script src="wallet.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -19,15 +19,15 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.hidden = true; });
 
   const short = a => a.slice(0, 6) + '…' + a.slice(-4);
-  const chainName = id => CHAINS[id] || ('réseau ' + id);
+  const chainName = id => CHAINS[id] || ('network ' + id);
 
   function render() {
     if (state.address) {
       btn.textContent = short(state.address);
       btn.classList.add('ok');
-      btn.title = 'Connecté sur ' + chainName(state.chainId);
+      btn.title = 'Connected on ' + chainName(state.chainId);
     } else {
-      btn.textContent = 'Connecter le wallet';
+      btn.textContent = 'Connect wallet';
       btn.classList.remove('ok');
       btn.removeAttribute('title');
     }
@@ -46,18 +46,18 @@
   btn.addEventListener('click', async () => {
     const eth = window.ethereum;
     if (!eth) {
-      openModal('Aucun wallet détecté', "Installez une extension de wallet (MetaMask, Rabby, Coinbase Wallet…) ou ouvrez ce site dans le navigateur de votre wallet mobile, puis réessayez.");
+      openModal('No wallet found', "Install a wallet extension (MetaMask, Rabby, Coinbase Wallet…) or open this site in your mobile wallet's browser, then try again.");
       return;
     }
     if (state.address) {
-      openModal('Wallet connecté', short(state.address) + ' sur ' + chainName(state.chainId) + '. Pour vous déconnecter, utilisez votre extension de wallet.');
+      openModal('Wallet connected', short(state.address) + ' on ' + chainName(state.chainId) + '. To disconnect, use your wallet extension.');
       return;
     }
     try {
       await eth.request({ method: 'eth_requestAccounts' });
       await refresh(eth);
     } catch (e) {
-      openModal('Connexion annulée', e && e.code === 4001 ? 'Vous avez refusé la connexion dans votre wallet.' : 'Le wallet n\'a pas pu se connecter. Réessayez.');
+      openModal('Connection cancelled', e && e.code === 4001 ? 'You declined the connection in your wallet.' : 'The wallet could not connect. Please try again.');
     }
   });
 
