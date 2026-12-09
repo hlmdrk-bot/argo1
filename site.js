@@ -84,7 +84,7 @@
   for (let i = 0; i < n; i++) {
     const w = document.createElement('span');
     w.className = 'dw';
-    const d = document.createElement('i'); d.className = 'drop';
+    const d = document.createElement('i'); d.className = 'rdrop';
     const r = document.createElement('b'); r.className = 'ripple';
     const s = 0.7 + Math.random() * 0.7;
     const dur = (7 + Math.random() * 6).toFixed(1) + 's', del = (-Math.random() * 13).toFixed(1) + 's';
@@ -104,16 +104,14 @@
   place(); addEventListener('resize', place);
 })();
 
-// --- Animations au défilement : barre de progression, parallaxe, compteurs
+// --- Animations au défilement : parallaxe, compteurs, retour en haut
 (function () {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bar = document.createElement('div'); bar.className = 'progress'; document.body.appendChild(bar);
   const hero = document.querySelector('.hero');
   const heroText = hero && hero.querySelector('.wrap'), scene = hero && hero.querySelector('.scene');
   let ticking = false;
   function onScroll() {
-    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    const y = scrollY;
     if (!calm && hero && y < hero.offsetHeight * 1.2) {
       if (heroText) { heroText.style.transform = 'translateY(' + (y * 0.28).toFixed(1) + 'px)'; heroText.style.opacity = Math.max(0, 1 - y / (hero.offsetHeight * 0.75)).toFixed(3); }
       if (scene) scene.style.transform = 'translateY(' + (y * 0.12).toFixed(1) + 'px)';
@@ -122,6 +120,7 @@
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+  document.querySelectorAll('.totop').forEach(b => b.addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' })));
   // Compteurs (ex. 100%) qui montent quand ils apparaissent
   if (calm || !('IntersectionObserver' in window)) return;
   const nums = [...document.querySelectorAll('.facts b, .ledger .big b')].filter(b => /\d/.test(b.textContent));

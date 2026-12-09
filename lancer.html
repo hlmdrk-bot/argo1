@@ -23,7 +23,7 @@ input[type=text],input[type=url],input[type=number],textarea{width:100%;min-heig
 input:focus,textarea:focus{border-color:var(--fg2)}textarea{min-height:90px;resize:vertical}
 input.bad{border-color:var(--down)}
 .hint{font-size:13px;color:var(--fg2);margin:6px 0 0}.err{font-size:13px;color:var(--down);margin:6px 0 0}
-.drop{display:flex;align-items:center;gap:14px;border:1px dashed var(--line2);padding:12px;cursor:pointer;width:100%;background:none;text-align:left}
+.drop{display:flex;align-items:center;gap:14px;border:1px dashed var(--line2);padding:12px;cursor:pointer;width:100%;max-width:100%;background:none;text-align:left;overflow:hidden}.drop>span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
 .drop.over{border-color:var(--gold)}
 .drop .ph{width:56px;height:56px;flex:none;background:var(--bg3);display:grid;place-items:center;color:var(--fg2);font-size:12px;overflow:hidden}.drop img{width:100%;height:100%;object-fit:cover}
 .links4{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.links4{grid-template-columns:1fr}}
@@ -117,7 +117,7 @@ input.bad{border-color:var(--down)}
     <label class="f"><span>Amount <em class="mono dim">ETH</em></span><input type="number" id="buy" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label>
     <p class="hint">Bought at the opening price, in the same transaction as the launch.</p>
   </fieldset>
-  <button type="button" class="btn" id="reset">Clear the sheet</button>
+  <button type="button" class="btn" id="clearSheet">Clear the sheet</button>
 </form>
 
 <aside class="prev" aria-label="Token preview">
@@ -141,12 +141,25 @@ input.bad{border-color:var(--down)}
 </div>
 </main>
 
-<footer><div class="wrap">
-  <div class="fg">
-    <a class="logo" href="index.html">argo</a>
-    <ul><li><a href="index.html">Home</a></li><li><a href="lancer.html">Launch a project</a></li><li><a href="fonctionnement.html">How it works</a></li><li><a href="docs.html">Docs</a></li><li><a href="https://github.com/hlmdrk-bot/argo1">GitHub</a></li></ul>
+<footer class="ft"><div class="wrap">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a class="logo" href="index.html" aria-label="Argo, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>argo</a>
+      <p>The launchpad where an AI agent puts 100% of its profits back into new projects.</p>
+      <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+    </div>
+    <nav class="ft-cols" aria-label="Footer">
+      <div><h4>Product</h4><a href="index.html">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a></div>
+      <div><h4>Docs</h4><a href="docs.html#launch">Launching a token</a><a href="docs.html#agent">The AI agent</a><a href="docs.html#fees">Fees and treasury</a><a href="docs.html#security">Security</a></div>
+      <div><h4>Project</h4><a href="docs.html#status">Status</a><a href="docs.html#risks">Risks</a><a href="https://github.com/hlmdrk-bot/argo1" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </nav>
   </div>
-  <div class="legal">© <span id="yr">2026</span> Argo · Crypto-assets are volatile and you can lose everything. Not financial advice.</div>
+  <div class="ft-word" aria-hidden="true">argo</div>
+  <div class="ft-bot">
+    <span>© <span id="yr">2026</span> Argo</span>
+    <span>Crypto-assets are volatile and you can lose everything. Not financial advice.</span>
+    <button class="totop" type="button">Back to top ↑</button>
+  </div>
 </div></footer>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div><h3 id="mT"></h3><p id="mB"></p><button class="btn gold" type="button" id="mClose">Got it</button></div></div>
@@ -213,7 +226,7 @@ $('#dl').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify(fiche,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='argo-'+d.sym.toLowerCase()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 });
-$('#reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#form').reset();img=null;$('#ph').textContent='Image';update()});
+$('#clearSheet').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#form').reset();img=null;$('#ph').textContent='Image';update()});
 
 load();update();
 }
