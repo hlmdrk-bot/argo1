@@ -73,3 +73,5 @@ body.leaving main,body.leaving footer{opacity:0;transform:translateY(-8px)}
 .r.rl{transform:translateX(-32px)}.r.rr{transform:translateX(32px)}.r.rs{transform:translateY(26px) scale(.94)}
 .r.in.rl,.r.in.rr,.r.in.rs{transform:none}
 @media (prefers-reduced-motion:reduce){.glass{display:none}.r.rl,.r.rr,.r.rs{transform:none}}
+
+.go #mine{margin-top:12px;text-align:left}.go #mineL{list-style:none;padding:0;margin:6px 0 0;font:500 12px var(--mono)}.go #mineL li{padding:4px 0;border-top:1px solid var(--line)}.go #mineL a{color:var(--gold)}

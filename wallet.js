@@ -8,6 +8,7 @@
   const mList = document.getElementById('mL');
   const state = { address: null, chainId: null, name: null };
   window.argoWallet = state;
+  window.argoProvider = () => provider;
   let provider = null, restoring = false;
   const providers = new Map(); // rdns -> { info, provider }
 
