@@ -115,7 +115,7 @@ input.bad{border-color:var(--down)}
 
   <fieldset class="step">
     <legend><i>3</i>First buy <small>optional</small></legend>
-    <label class="f"><span>Amount <em class="mono dim">ETH</em></span><input type="number" id="buy" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label>
+    <label class="f"><span>Amount <em class="mono dim">HYPE</em></span><input type="number" id="buy" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label>
     <p class="hint">Bought at the opening price, in the same transaction as the launch.</p>
   </fieldset>
   <button type="button" class="btn" id="clearSheet">Clear the sheet</button>
@@ -158,7 +158,7 @@ input.bad{border-color:var(--down)}
   <div class="ft-bot">
     <span>© <span id="yr">2026</span> Cyclon</span>
     <button class="ca ca-txt" type="button" aria-label="Contract address"><b>$CYC CA</b> <span class="v">soon</span></button>
-    <span>Chain · EVM, announced soon &nbsp;·&nbsp; Agent profit · 100% reinvested</span>
+    <span>Chain · Elysium &nbsp;·&nbsp; Agent profit · 100% reinvested</span>
   </div>
 </div></footer>
 
@@ -195,7 +195,7 @@ function update(){
   $('#pName').textContent=d.name||'Votre token';$('#pSym').textContent=d.sym||'SYMBOLE';
   const av=$('#pAv');av.textContent='';if(img){const i=new Image();i.alt='';i.src=img;av.appendChild(i)}else av.textContent=(d.sym||'?').slice(0,2);
   $('#pSup').textContent=d.sup;$('#pFee').textContent=d.fee+'%';$('#pEarn').textContent=d.earn;
-  const b=parseFloat(d.buy);$('#pBuy').textContent=b>0?b.toLocaleString('en-US')+' ETH':'None';
+  const b=parseFloat(d.buy);$('#pBuy').textContent=b>0?b.toLocaleString('en-US')+' HYPE':'None';
   $('#pWal').textContent=wal?wal.address.slice(0,6)+'…'+wal.address.slice(-4):'Wallet not connected';
   const list=[['Name',d.name.length>=2],['Valid symbol',d.sym.length>=2&&symOk],['Description',d.desc.length>=20],['Image',!!img],['At least one link',['lWeb','lX','lTg','lDc'].some(f=>isUrl(d[f]))]];
   $('#checks').innerHTML='';list.forEach(([t,ok])=>{const li=document.createElement('li');li.textContent=t;if(ok)li.className='ok';$('#checks').appendChild(li)});

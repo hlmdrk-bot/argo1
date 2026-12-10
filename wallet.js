@@ -1,7 +1,7 @@
 // Cyclon — wallet connection (EIP-6963 multi-wallet discovery + EIP-1193 fallback).
 // The site never asks for a private key or recovery phrase: the wallet signs by itself.
 (function () {
-  const CHAINS = { 1: 'Ethereum', 10: 'Optimism', 56: 'BNB Chain', 137: 'Polygon', 8453: 'Base', 42161: 'Arbitrum', 43114: 'Avalanche', 11155111: 'Sepolia (testnet)', 84532: 'Base Sepolia (testnet)' };
+  const CHAINS = { 1: 'Ethereum', 10: 'Optimism', 56: 'BNB Chain', 137: 'Polygon', 8453: 'Base', 42161: 'Arbitrum', 43114: 'Avalanche', 11155111: 'Sepolia (testnet)', 84532: 'Base Sepolia (testnet)', 99901: 'Elysium' };
   const KEY = 'argo-wallet';
   const btn = document.getElementById('wallet');
   const modal = document.getElementById('modal');

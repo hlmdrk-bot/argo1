@@ -11,15 +11,16 @@ body::before{background:
   repeating-conic-gradient(from 200deg at 50% -20%,rgba(160,210,255,.032) 0 4deg,transparent 4deg 11deg);
   mask-image:linear-gradient(180deg,#000 0%,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 70%);
   animation:oc-rays 18s ease-in-out infinite alternate;transform-origin:50% -20%}
-body::after{opacity:.35;mix-blend-mode:screen;background:
-  radial-gradient(circle at 20% 30%,rgba(127,242,255,.10) 0 2px,transparent 3px) 0 0/46px 46px,
-  radial-gradient(circle at 60% 70%,rgba(122,167,255,.10) 0 1.5px,transparent 2.5px) 0 0/31px 31px;
-  animation:oc-caus 40s linear infinite}
+body::after{inset:-12%;opacity:.55;mix-blend-mode:screen;background:
+  radial-gradient(40vmax 26vmax at 30% 12%,rgba(110,180,255,.10),transparent 70%),
+  radial-gradient(34vmax 22vmax at 72% 30%,rgba(127,242,255,.07),transparent 70%),
+  radial-gradient(50vmax 30vmax at 50% 110%,rgba(10,40,90,.35),transparent 70%);
+  animation:oc-caus 26s ease-in-out infinite alternate}
 @keyframes oc-rays{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-@keyframes oc-caus{to{background-position:460px 920px,-310px 620px}}
+@keyframes oc-caus{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-3vw,2vh,0) scale(1.08)}}
 /* bubbles */
 .oc-bub{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-.oc-bub i{position:absolute;bottom:-20px;border-radius:50%;border:1px solid rgba(170,220,255,.35);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(127,242,255,.05) 60%,transparent);animation:oc-rise linear infinite}
+.oc-bub i{position:absolute;bottom:-20px;border-radius:50%;border:1px solid rgba(170,220,255,.22);filter:blur(.3px);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(127,242,255,.05) 60%,transparent);animation:oc-rise linear infinite}
 @keyframes oc-rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.8}50%{transform:translate(14px,-55vh)}100%{transform:translate(-10px,-115vh);opacity:0}}
 /* header: glass */
 header{background:linear-gradient(180deg,rgba(4,20,44,.82),rgba(3,16,36,.7));backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line);transition:box-shadow .3s}
@@ -43,18 +44,8 @@ h1 em,h2 em{background:linear-gradient(90deg,#7aa7ff,#7ff2ff,#7aa7ff);background
 @keyframes oc-shine{0%,60%{left:-60%}100%{left:130%}}
 #wallet{transition:box-shadow .2s,transform .2s}
 #wallet:hover{box-shadow:0 0 0 1px var(--gold),0 8px 24px -10px rgba(122,167,255,.7);transform:translateY(-1px)}
-/* sections: animated wave on top border */
 .band{position:relative;border-top:0}
-.band::before{content:"";position:absolute;left:0;right:0;top:-1px;height:14px;pointer-events:none;opacity:.55;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='14' viewBox='0 0 240 14'%3E%3Cpath d='M0 7 Q30 0 60 7 T120 7 T180 7 T240 7' fill='none' stroke='%237aa7ff' stroke-opacity='.55' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x 0 0/240px 14px;
-  animation:oc-wave 12s linear infinite}
-@keyframes oc-wave{to{background-position:-240px 0}}
-.ft{position:relative;background:linear-gradient(180deg,rgba(5,22,46,.6),#020b1a);border-top:0}
-.ft::before{content:"";position:absolute;left:0;right:0;top:-28px;height:30px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='30' viewBox='0 0 600 30'%3E%3Cpath d='M0 18 Q75 4 150 18 T300 18 T450 18 T600 18 V30 H0Z' fill='%2305162e' fill-opacity='.85'/%3E%3C/svg%3E") repeat-x 0 0/600px 30px;animation:oc-wave2 16s linear infinite}
-.ft::after{content:"";position:absolute;left:0;right:0;top:-22px;height:24px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='24' viewBox='0 0 420 24'%3E%3Cpath d='M0 14 Q52 2 105 14 T210 14 T315 14 T420 14 V24 H0Z' fill='%2304132a'/%3E%3C/svg%3E") repeat-x 0 0/420px 24px;animation:oc-wave 10s linear infinite reverse}
-@keyframes oc-wave2{to{background-position:-600px 0}}
+.ft{position:relative;background:linear-gradient(180deg,rgba(2,11,26,0),rgba(2,9,22,.85) 160px,#020914);border-top:0}
 /* glass cards */
 .ledger,.facts>div,.card,.sim,.step,.opt,.chartbox,.kp,.call,.tbl,.side,.modal>div{background:linear-gradient(180deg,rgba(14,42,80,.55),rgba(8,26,52,.55));border-color:var(--line2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ledger,.facts>div,.card,.step,.opt,.kp,.call{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
@@ -63,7 +54,12 @@ h1 em,h2 em{background:linear-gradient(90deg,#7aa7ff,#7ff2ff,#7aa7ff);background
 .oc-glow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(127,242,255,.12),transparent 60%)}
 .oc-glow:hover::after{opacity:1}
 .facts b,.ledger .big b{background:linear-gradient(180deg,#eef5ff,#7aa7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-input[type=range]{accent-color:var(--gold)}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;accent-color:var(--gold)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#7aa7ff,#7ff2ff var(--p,50%),rgba(122,167,255,.16) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(122,167,255,.16)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:linear-gradient(90deg,#7aa7ff,#7ff2ff)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#eaf3ff;border:3px solid #7aa7ff;box-shadow:0 0 0 4px rgba(122,167,255,.18),0 0 14px rgba(127,242,255,.45)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#eaf3ff;border:3px solid #7aa7ff;box-shadow:0 0 14px rgba(127,242,255,.45)}
 input,textarea,select{background-color:rgba(5,22,46,.7)}
 /* scroll reveal */
 .oc-rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
@@ -81,4 +77,7 @@ body .sea::after{background:linear-gradient(90deg,rgba(3,14,32,.86) 0%,rgba(3,14
 /* iceberg layers */
 .deep{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 .hero .sea .bergtip{z-index:1}
+/* no hard section edges: everything flows into one ocean */
+body .final{background:radial-gradient(70% 90% at 50% 40%,rgba(30,70,140,.22),transparent 70%);border-top:0}
+.status{border-bottom-color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.oc-rv{opacity:1;transform:none}.oc-bub{display:none}}
