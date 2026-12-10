@@ -115,9 +115,9 @@
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sprites = {};
-    target = Math.round(W * H / (W < 600 ? 2400 : 1700));
+    target = Math.round(W * H / (W < 600 ? 9000 : 7000));
     beads = Array.from({ length: target }, () => newBead(false));
-    runs = Array.from({ length: W < 600 ? 3 : 6 }, () => newRun(false));
+    runs = Array.from({ length: W < 600 ? 1 : 2 }, () => newRun(false));
   }
 
   let last = performance.now(), on = true;
