@@ -77,13 +77,13 @@
     var a=document.createElement('canvas');a.width=W;a.height=H;var x=a.getContext('2d');x.scale(k,k);x.translate(pad-mnx,pad-G.Yw);
     fillTris(x,T,function(f){var v=(f.cy-G.Yw)/G.Hb,l=Math.max(0,Math.min(1,(.3+.5*f.s)*(.45+.55*Math.exp(-v*2.4))+.04));
       return 'rgb('+((12+118*l)|0)+','+((36+170*l)|0)+','+((78+170*l)|0)+')'});
+    // soft vertical melt texture (blurred with the ice, no hard lines)
+    x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';var R=rng(11);for(var i=0;i<W/10;i++){var sx=R()*W,len=H*(.05+R()*.25),sy=R()*H;x.fillStyle='rgba(200,235,255,'+(.03+R()*.04)+')';x.fillRect(sx,sy,2+R()*3,len)}x.globalCompositeOperation='source-over';
     var b=soft(a,5),y=b.getContext('2d');
     y.globalAlpha=.22;y.drawImage(a,0,0);y.globalAlpha=1;           // faint crystalline structure, no outlines
     y.globalCompositeOperation='source-atop';
     // volume: darker toward both sides, light from above-left
     var gx=y.createLinearGradient(0,0,W,0);gx.addColorStop(0,'rgba(2,12,30,.55)');gx.addColorStop(.35,'rgba(170,225,255,.10)');gx.addColorStop(.7,'rgba(2,12,30,0)');gx.addColorStop(1,'rgba(2,12,30,.6)');y.fillStyle=gx;y.fillRect(0,0,W,H);
-    // vertical melt streaks
-    var R=rng(11);for(var i=0;i<W/3;i++){var sx=R()*W,len=H*(.05+R()*.3),sy=R()*H;y.fillStyle='rgba(200,235,255,'+(.03+R()*.05)+')';y.fillRect(sx,sy,1+R()*1.5,len)}
     // depth: deeper = darker and more transparent
     var gy=y.createLinearGradient(0,0,0,H);gy.addColorStop(0,'rgba(150,215,255,.12)');gy.addColorStop(.25,'rgba(0,0,0,0)');gy.addColorStop(1,'rgba(1,8,22,.55)');y.fillStyle=gy;y.fillRect(0,0,W,H);
     y.globalCompositeOperation='destination-in';var ga=y.createLinearGradient(0,0,0,H);ga.addColorStop(0,'rgba(0,0,0,.95)');ga.addColorStop(1,'rgba(0,0,0,.5)');y.fillStyle=ga;y.fillRect(0,0,W,H);
