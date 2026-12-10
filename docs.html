@@ -43,7 +43,7 @@
     <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
     <button id="wallet" type="button">Connect wallet</button>
   </div>
-  <div class="status"><div class="wrap"><b>In development</b> · launch a real token on the Base Sepolia testnet now. Mainnet contracts are not deployed yet.</div></div>
+  <div class="status"><div class="wrap"><b>In development</b> · launch a real token on Elysium now. The agent and fee contracts are not deployed yet.</div></div>
 </header>
 
 <main>
@@ -117,7 +117,7 @@
       <li><strong>Emergency stop</strong>: a multisig held by several people can pause the agent at any time.</li>
       <li><strong>No exposed keys</strong>: the agent uses a dedicated wallet with spending limits, never a private key stored in code.</li>
       <li><strong>Anti-rug</strong>: locked liquidity, no hidden minting, no way to pull everything out.</li>
-      <li><strong>Testnet and audit first</strong>: full testing on a test network and an external audit before any real money.</li>
+      <li><strong>Audit before the agent touches funds</strong>: the token contract is a minimal fixed-supply ERC-20 (no owner, no mint). The agent and fee contracts get full testnet testing and an external audit before they handle any money.</li>
     </ul>
   </section>
 
@@ -136,7 +136,7 @@
     <h2>Project status</h2>
     <table class="tbl"><thead><tr><th>Stage</th><th>Status</th></tr></thead><tbody>
       <tr><td>Website and launch sheet</td><td>Live</td></tr>
-      <tr><td>Contracts on testnet</td><td>Next</td></tr>
+      <tr><td>Token launches on Elysium</td><td>Live</td></tr><tr><td>Agent and fee contracts on testnet</td><td>Next</td></tr>
       <tr><td>External audit</td><td>Next</td></tr>
       <tr><td>Opening</td><td>Next</td></tr>
     </tbody></table>
