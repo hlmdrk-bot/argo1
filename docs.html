@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ocean.css">
 <style>
 .docs{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(56px,7vw,96px)}
 @media(max-width:860px){.docs{grid-template-columns:1fr}}
@@ -180,5 +181,6 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.
 document.querySelectorAll('.doc section').forEach(s=>io.observe(s));
 }
 </script>
+<script src="ocean.js" defer></script>
 </body>
 </html>
