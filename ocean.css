@@ -80,4 +80,20 @@ body .sea::after{background:linear-gradient(90deg,rgba(3,14,32,.86) 0%,rgba(3,14
 /* no hard section edges: everything flows into one ocean */
 body .final{background:radial-gradient(70% 90% at 50% 40%,rgba(30,70,140,.22),transparent 70%);border-top:0}
 .status{border-bottom-color:transparent}
+/* page transitions: the sea floods in, then drains away */
+@view-transition{navigation:none}
+.oc-tx{position:fixed;inset:0;width:100vw;height:100vh;z-index:100000;pointer-events:none;opacity:0}
+html.oc-arrive::after{content:"";position:fixed;inset:0;z-index:100001;background:#041530;animation:oc-fs .3s 2.6s forwards}
+html.oc-cv::after{display:none}
+@keyframes oc-fs{to{opacity:0;visibility:hidden}}
+html.oc-arrive .hero h1,html.oc-arrive .hero .lede,html.oc-arrive .hero .cta,html.oc-arrive .top h1,html.oc-arrive .top .lede{animation-play-state:paused}
+/* depth gauge while diving (home page) */
+.oc-gauge{position:fixed;left:26px;top:50%;transform:translate(-14px,-50%);height:44vh;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:5;pointer-events:none;opacity:0;transition:opacity .5s,transform .5s;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.2em;color:rgba(169,191,220,.75)}
+.oc-gauge.on{opacity:1;transform:translate(0,-50%)}
+.oc-gauge .g-bar{position:relative;flex:1;width:2px;background:repeating-linear-gradient(180deg,rgba(122,167,255,.35) 0 1px,transparent 1px 9%);border-radius:2px}
+.oc-gauge .g-fill{position:absolute;inset:0;background:linear-gradient(180deg,#7ff2ff,#7aa7ff 60%,#3a5fd6);transform-origin:top;transform:scaleY(0);border-radius:2px}
+.oc-gauge .g-dot{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4px 0 0 -4.5px;border-radius:50%;background:#eaf6ff;box-shadow:0 0 0 3px rgba(127,242,255,.18),0 0 14px rgba(127,242,255,.8)}
+.oc-gauge .g-val{color:#7ff2ff;letter-spacing:.08em;font-size:12px;writing-mode:horizontal-tb;white-space:nowrap}
+.oc-gauge .g-lab{writing-mode:vertical-rl;transform:rotate(180deg)}
+@media (max-width:1180px){.oc-gauge{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.oc-rv{opacity:1;transform:none}.oc-bub{display:none}}

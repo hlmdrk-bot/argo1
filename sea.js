@@ -18,43 +18,78 @@ function shipPts(t){const roll=Math.sin(t*1.1)*.035,pitch=Math.sin(t*.8+1)*.02,h
 function W2(px,py,b,m){ // ship-local to world -> screen
   const c=Math.cos(m.roll),s=Math.sin(m.roll);const lx=px,ly=py*c,lz=py*s;return proj([SHIP[0]+lx,SHIP[1]+ly+m.heave,SHIP[2]+lz])}
 function drawShip(t,ai,lantern,alpha){
+  // Ancient galley (bow and ram on the left, curled stern on the right), crewless.
   const m=shipPts(t);const P=(a,b)=>W2(a,b,0,m);
   const base=P(0,0);if(!base)return null;const s=base[2];
-  x.save();x.globalAlpha=alpha;
-  // hull silhouette
-  const hull=[[-9,1.6],[-7.5,.2],[-5,-.7],[5,-.7],[8,.3],[10.5,1.9],[9.8,2.1],[-9,2.0]];
-  x.beginPath();hull.forEach((q,i)=>{const p=P(q[0],q[1]);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();
-  const hb=P(0,2),hl=P(0,-.7);const hg=x.createLinearGradient(0,hb[1],0,hl[1]);hg.addColorStop(0,'#141b2a');hg.addColorStop(.25,'#070a12');hg.addColorStop(1,'#020306');x.fillStyle=hg;x.fill();
-  // moonlit gunwale
-  x.beginPath();[[-9,2.0],[9.8,2.1],[10.5,1.95]].forEach((q,i)=>{const p=P(q[0],q[1]);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.strokeStyle='rgba(150,175,220,.55)';x.lineWidth=Math.max(1,.12*s);x.stroke();
-  // portholes warm
-  for(let i=0;i<5;i++){const p=P(-5+i*2.4,1.05);x.fillStyle=`rgba(255,190,120,${(.25+.15*Math.sin(t*2+i))*lantern})`;x.beginPath();x.arc(p[0],p[1],.16*s,0,7);x.fill();glow(p[0],p[1],.9*s,.18*lantern)}
-  // bowsprit
-  const b1=P(10.2,2.0),b2=P(14,3.1);x.strokeStyle='#0a0e18';x.lineWidth=.22*s;x.beginPath();x.moveTo(b1[0],b1[1]);x.lineTo(b2[0],b2[1]);x.stroke();
-  // mast
-  const m0=P(0,2),m1=P(0,17.5);x.strokeStyle='#0c111d';x.lineWidth=.35*s;x.beginPath();x.moveTo(m0[0],m0[1]);x.lineTo(m1[0],m1[1]);x.stroke();
+  const path=(cmds)=>{x.beginPath();cmds.forEach(c=>{const p=P(c[1],c[2]);if(c[0]==='M')x.moveTo(p[0],p[1]);else if(c[0]==='L')x.lineTo(p[0],p[1]);else{const q=P(c[3],c[4]);x.quadraticCurveTo(p[0],p[1],q[0],q[1])}})};
+  const line=(a,b,c,d,w,col)=>{const p=P(a,b),q=P(c,d);x.strokeStyle=col;x.lineWidth=Math.max(.6,w*s);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()};
+  x.save();x.globalAlpha=alpha;x.lineCap='round';x.lineJoin='round';
+  // ---- hull
+  path([['M',-12.6,.1],['L',-10.6,.55],['Q',-10.4,.8,-10.1,1.2],['Q',-10.2,2.8,-11.2,4.15],['L',-10.65,4.25],['Q',-9.85,3.0,-9.6,2.0],
+        ['Q',0,1.7,8.6,2.2],['Q',9.6,2.6,10.0,4.6],['L',10.6,4.8],['Q',11.5,2.6,10.6,1.2],['Q',2,-.85,-8.5,-.45],['Q',-11,-.2,-12.6,.1]]);
+  const hb=P(0,2),hl=P(0,-.6);const hg=x.createLinearGradient(0,hb[1],0,hl[1]);hg.addColorStop(0,'#1a2236');hg.addColorStop(.3,'#0a0e18');hg.addColorStop(1,'#030409');x.fillStyle=hg;x.fill();
+  x.strokeStyle='rgba(120,145,195,.35)';x.lineWidth=Math.max(.7,.05*s);x.stroke();
+  // painted bands along the hull (meander hint)
+  x.save();x.clip();
+  for(const [y0,col] of [[1.55,'rgba(122,167,255,.16)'],[.95,'rgba(122,167,255,.10)']]){path([['M',-10.5,y0],['Q',0,y0-.35,9.8,y0+.25],['L',9.8,y0+.55],['Q',0,y0-.05,-10.5,y0+.3]]);x.fillStyle=col;x.fill()}
+  x.strokeStyle='rgba(160,190,240,.22)';x.lineWidth=Math.max(.6,.04*s);x.beginPath();
+  for(let k=0;k<40;k++){const u=-9.6+k*.48,yb=1.62-.35*(1-Math.pow((u+.4)/10.2,2))*.6;const a=P(u,yb),b=P(u+.24,yb+.18),c=P(u+.48,yb);k?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(c[0],c[1])}x.stroke();
+  x.restore();
+  // the eye on the bow — glows: the agent watches the sea
+  const e=P(-9.35,.95),er=.42*s;x.fillStyle='rgba(225,235,250,.85)';x.beginPath();x.ellipse(e[0],e[1],er*1.25,er*.72,0,0,7);x.fill();
+  x.fillStyle='#0a1430';x.beginPath();x.arc(e[0],e[1],er*.5,0,7);x.fill();x.fillStyle='#7ff2ff';x.beginPath();x.arc(e[0],e[1],er*.24,0,7);x.fill();glow(e[0],e[1],er*3.2,.45+.15*Math.sin(t*2));
+  // ---- oars over the hull side: a slow rowing stroke, blades dipping at the waterline
+  const ph=t*1.35,dip=Math.max(0,Math.cos(ph));
+  for(let i=0;i<7;i++){const ox=-6.4+i*1.85,oy=1.25,bx=ox+2.4+Math.sin(ph)*1.1,by=.05+(1-dip)*.55;
+    line(ox,oy,bx,by,.17,'#1a2133');line(ox,oy+.07,bx,by+.07,.06,'rgba(170,195,240,.55)');const op=P(ox,oy);x.fillStyle='#04060c';x.beginPath();x.arc(op[0],op[1],.16*s,0,7);x.fill();
+    const b0=P(bx-.15,by+.25),b1=P(bx+.5,by-.05);x.strokeStyle='#1d2538';x.lineWidth=Math.max(1,.36*s);x.beginPath();x.moveTo(b0[0],b0[1]);x.lineTo(b1[0],b1[1]);x.stroke();
+    if(dip>.6){const w=P(bx+.2,0);x.fillStyle=`rgba(200,220,250,${.22*dip})`;x.beginPath();x.ellipse(w[0],w[1],.7*s,.12*s,0,0,7);x.fill()}}
+  // ram highlight
+  line(-12.5,.15,-10.6,.6,.06,'rgba(170,195,235,.5)');
+  // stern scroll (curls forward over the deck) with dotted ornament
+  x.strokeStyle='#0b101c';x.lineWidth=Math.max(1.2,.42*s);x.beginPath();
+  for(let k=0;k<=24;k++){const a=-.2+k/24*3.6,r=.8*(1-k/24*.55),p=P(10.0-Math.sin(a)*r,4.75+(1-Math.cos(a))*r*.8);k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.stroke();
+  x.strokeStyle='rgba(150,175,225,.45)';x.lineWidth=Math.max(.6,.06*s);x.stroke();
+  for(let k=0;k<9;k++){const p=P(10.25+(k%3)*.28-.1,2.3+Math.floor(k/3)*.65);x.fillStyle='rgba(200,215,245,.35)';x.beginPath();x.arc(p[0],p[1],.07*s,0,7);x.fill()}
+  // bow post top ornament
+  const bp=P(-10.95,4.25);x.fillStyle='#0b101c';x.beginPath();x.arc(bp[0],bp[1],.22*s,0,7);x.fill();
+  // deck lattice rail
+  line(-8.6,3.05,3.4,2.85,.07,'rgba(140,165,210,.45)');
+  for(let k=0;k<=12;k++){const u=-8.6+k*1.0;line(u,2.0-.0015*u*u,u,3.05-.017*(u+8.6),.05,'rgba(120,145,195,.4)')}
+  for(let k=0;k<12;k++){const u=-8.6+k*1.0;line(u,2.05,u+1,2.98-.017*(u+9.6),.035,'rgba(120,145,195,.22)')}
+  // steering oar
+  line(8.2,2.7,9.9,-.05,.2,'#0b1020');const so=P(9.55,.4),so2=P(10.1,-.1);x.strokeStyle='#0d1324';x.lineWidth=Math.max(1,.45*s);x.beginPath();x.moveTo(so[0],so[1]);x.lineTo(so2[0],so2[1]);x.stroke();
+  // ---- mast, yard and square sail
+  const m0=P(0,2),m1=P(0,17.5);x.strokeStyle='#0c111d';x.lineWidth=.38*s;x.beginPath();x.moveTo(m0[0],m0[1]);x.lineTo(m1[0],m1[1]);x.stroke();
   x.strokeStyle='rgba(140,165,210,.35)';x.lineWidth=Math.max(.8,.06*s);x.beginPath();x.moveTo(m0[0]+.12*s,m0[1]);x.lineTo(m1[0]+.12*s,m1[1]);x.stroke();
-  // rigging
-  x.strokeStyle='rgba(120,140,180,.28)';x.lineWidth=Math.max(.6,.04*s);[[14,3.1],[-8.5,2.2]].forEach(q=>{const p=P(q[0],q[1]);x.beginPath();x.moveTo(m1[0],m1[1]);x.lineTo(p[0],p[1]);x.stroke()});
-  // sails: mainsail + jib, lit by moon from right
-  const bill=Math.sin(t*1.3)*.25;
-  const ms=[P(.2,16.8),P(7.6+bill,3.4),P(.2,3.0)],cp=P(4.6+bill*2,10.5);
-  x.beginPath();x.moveTo(ms[0][0],ms[0][1]);x.quadraticCurveTo(cp[0],cp[1],ms[1][0],ms[1][1]);x.lineTo(ms[2][0],ms[2][1]);x.closePath();
-  let sg=x.createLinearGradient(ms[2][0],ms[0][1],ms[1][0],ms[1][1]);sg.addColorStop(0,'#1c2438');sg.addColorStop(.55,'#4d5a7a');sg.addColorStop(1,'#8a98bb');x.fillStyle=sg;x.fill();
-  x.strokeStyle='rgba(20,28,45,.35)';x.lineWidth=Math.max(.7,.05*s);for(let k=1;k<6;k++){const a=P(.2,3+k*2.3),b=P(.2+(7.4+bill)*(1-(3+k*2.3-3)/13.8)*.95,3+k*2.3-0.6);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
-  const js=[P(-.3,15.5),P(-.3,3.4),P(-7.6-bill,3.3)],jc=P(-4.5-bill*2,9);
-  x.beginPath();x.moveTo(js[0][0],js[0][1]);x.lineTo(js[1][0],js[1][1]);x.lineTo(js[2][0],js[2][1]);x.quadraticCurveTo(jc[0],jc[1],js[0][0],js[0][1]);
-  sg=x.createLinearGradient(js[2][0],0,js[1][0],0);sg.addColorStop(0,'#0f1526');sg.addColorStop(1,'#36415f');x.fillStyle=sg;x.fill();
+  const tb=P(0,17.2);x.fillStyle='#0c111d';x.fillRect(tb[0]-.32*s,tb[1]-.5*s,.64*s,.9*s);
+  // stays
+  x.strokeStyle='rgba(120,140,180,.3)';x.lineWidth=Math.max(.6,.04*s);[[-10.9,4.2],[9.8,4.4]].forEach(q=>{const p=P(q[0],q[1]);x.beginPath();x.moveTo(m1[0],m1[1]);x.lineTo(p[0],p[1]);x.stroke()});
+  const bil=Math.sin(t*1.2)*.3,yl=-6.6,yr=6.8,yy=15.6;
+  // sail body (billows toward the camera, moonlit from the right)
+  path([['M',yl,yy-.35],['Q',0,yy+.25,yr,yy],['Q',yr+1.2+bil,10,6.2+bil,4.4],['Q',0,3.4+bil*.5,-5.6,4.6],['Q',yl-.6-bil*.5,10,yl,yy-.35]]);
+  let sg=x.createLinearGradient(P(yl,10)[0],0,P(yr,10)[0],0);sg.addColorStop(0,'#232c44');sg.addColorStop(.5,'#56648a');sg.addColorStop(1,'#a4b2d2');x.fillStyle=sg;x.fill();
+  x.save();x.clip();
+  const vg=x.createLinearGradient(0,P(0,yy)[1],0,P(0,4)[1]);vg.addColorStop(0,'rgba(5,8,18,.35)');vg.addColorStop(.4,'rgba(5,8,18,0)');vg.addColorStop(1,'rgba(5,8,18,.3)');x.fillStyle=vg;x.fillRect(0,P(0,yy+1)[1],W,P(0,3)[1]-P(0,yy+1)[1]);
+  // vertical brails converging toward the lower stern corner
+  x.lineWidth=Math.max(.7,.07*s);
+  for(let k=0;k<11;k++){const u=k/10,top=lerp(yl+.4,yr-.3,u),bot=lerp(-5.2,6.0+bil,.25+.75*u),mid=lerp(top,bot,.5)+(.6+bil)*Math.sin(u*Math.PI);
+    const a=P(top,yy+(u<.5?-.2:0)),c=P(mid,10),b=P(bot,4.3+(1-u)*.4);x.strokeStyle=k%2?'rgba(15,22,40,.45)':'rgba(220,230,250,.16)';x.beginPath();x.moveTo(a[0],a[1]);x.quadraticCurveTo(c[0],c[1],b[0],b[1]);x.stroke()}
+  x.restore();
+  // yard with scalloped fringe
+  x.strokeStyle='#0c111d';x.lineWidth=.3*s;path([['M',yl-.4,yy-.45],['Q',0,yy+.3,yr+.4,yy]]);x.stroke();
+  x.strokeStyle='rgba(190,205,235,.45)';x.lineWidth=Math.max(.7,.07*s);x.beginPath();
+  for(let k=0;k<9;k++){const u0=lerp(yl,yr,k/9),u1=lerp(yl,yr,(k+1)/9),yA=yy-.35+.35*(k/9),yB=yy-.35+.35*((k+1)/9);const a=P(u0,yA),c=P((u0+u1)/2,yA-.75),b=P(u1,yB);x.moveTo(a[0],a[1]);x.quadraticCurveTo(c[0],c[1],b[0],b[1])}x.stroke();
   // stern lantern
-  const sl=P(-8.6,3.2);x.fillStyle=`rgba(255,200,140,${.9*lantern})`;x.beginPath();x.arc(sl[0],sl[1],.18*s,0,7);x.fill();glow(sl[0],sl[1],2.2*s,.5*lantern);
+  const sl=P(9.4,3.6);x.fillStyle=`rgba(255,200,140,${.9*lantern})`;x.beginPath();x.arc(sl[0],sl[1],.18*s,0,7);x.fill();glow(sl[0],sl[1],2.2*s,.5*lantern);
   // AI masthead light
   const top=P(0,18.3);
   if(ai>0){const pl=1+.06*Math.sin(t*5);glow(top[0],top[1],7*s*ai*pl,.9*ai);glow(top[0],top[1],1.5*s,ai);x.fillStyle=`rgba(255,255,255,${ai})`;x.beginPath();x.arc(top[0],top[1],.28*s,0,7);x.fill();
-    // star flare
     x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.55*ai;const fl=x.createLinearGradient(top[0]-30*s,0,top[0]+30*s,0);fl.addColorStop(0,'rgba(120,160,255,0)');fl.addColorStop(.5,'rgba(210,225,255,.9)');fl.addColorStop(1,'rgba(120,160,255,0)');x.fillStyle=fl;x.fillRect(top[0]-30*s,top[1]-.08*s,60*s,.16*s);x.restore()}
   x.restore();
-  // waterline foam + contact shadow
-  x.save();x.globalAlpha=alpha*.55;const w1=P(-8.8,-.1),w2=P(10,0);for(let i=0;i<30;i++){const u=i/29;const px=lerp(w1[0],w2[0],u),py=lerp(w1[1],w2[1],u)+Math.sin(t*3+i)*.12*s;x.fillStyle='rgba(190,210,240,.25)';x.fillRect(px,py,.5*s,.08*s)}x.restore();
+  // waterline foam + bow wave at the ram
+  x.save();x.globalAlpha=alpha*.55;const w1=P(-12.4,-.05),w2=P(10.8,0);for(let i=0;i<36;i++){const u=i/35;const px=lerp(w1[0],w2[0],u),py=lerp(w1[1],w2[1],u)+Math.sin(t*3+i)*.12*s;x.fillStyle='rgba(190,210,240,.25)';x.fillRect(px,py,.5*s,.08*s)}
+  const rw=P(-12.6,.05);x.globalAlpha=alpha*(.35+.15*Math.sin(t*2.4));x.fillStyle='rgba(220,235,255,.5)';x.beginPath();x.ellipse(rw[0]+.3*s,rw[1],1.1*s,.16*s,0,0,7);x.fill();x.restore();
   return{top,s,base,sl,m};
 }
 
@@ -83,7 +118,7 @@ function drawShip(t,ai,lantern,alpha){
     x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
     const S=drawShip(t,1,1,1);
     if(S){const rp=proj([topW[0],-topW[1],topW[2]]),wl=proj([topW[0],0,topW[2]]);if(rp&&wl)reflGlow(rp[0],wl[1],S.s*4,.5,t);
-      const sr=proj([SHIP[0]-8.6,-3.2,SHIP[2]]),sw=proj([SHIP[0]-8.6,0,SHIP[2]]);if(sr&&sw)reflGlow(sr[0],sw[1]+4,S.s*1.4,.3,t)}
+      const sr=proj([SHIP[0]+9.4,-3.6,SHIP[2]]),sw=proj([SHIP[0]+9.4,0,SHIP[2]]);if(sr&&sw)reflGlow(sr[0],sw[1]+4,S.s*1.4,.3,t)}
   }
   size();addEventListener('resize',size);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
