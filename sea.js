@@ -99,6 +99,180 @@ function drawShip(t,ai,lantern,alpha){
     if(v&&f){prog=gl.createProgram();gl.attachShader(prog,v);gl.attachShader(prog,f);gl.linkProgram(prog);
       if(gl.getProgramParameter(prog,gl.LINK_STATUS)){gl.useProgram(prog);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const al=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);U=n=>gl.getUniformLocation(prog,n)}else prog=null}
   }
+  // ================= 3D galley (WebGL2 on its own transparent canvas) =================
+  const SHIP3D=(()=>{
+    const cs=document.createElement('canvas');cs.className='seaship';cg.after(cs);
+    const g=cs.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true,depth:true});
+    if(!g){cs.remove();return null}
+    const PI=Math.PI,sm=(a,b,v)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
+    // ---- hull lines (ship-local: x along the hull, bow at -x; y up; z across, camera side is -z)
+    const XB=-10.6,XS=10.6;
+    const hu=x=>cl((x-XB)/(XS-XB));
+    const BEAM=u=>Math.max(.04,1.32*Math.pow(Math.max(Math.sin(PI*Math.pow(u,.92)),0),.55));
+    const SHEER=u=>1.95+.55*Math.pow(sm(.18,0,u),2)+2.6*Math.pow(sm(.78,1,u),2.2);
+    const KEEL=u=>-.55+.45*sm(.12,0,u)+.9*Math.pow(sm(.7,1,u),1.5);
+    const V=[];// x y z  nx ny nz  mat  u v
+    const push=(p,n,m,uv)=>V.push(p[0],p[1],p[2],n[0],n[1],n[2],m,uv[0],uv[1]);
+    const sb=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]};
+    function grid(P,UV,m){const R=P.length,Cn=P[0].length;const N=P.map((row,i)=>row.map((p,j)=>{const a=sb(P[Math.min(R-1,i+1)][j],P[Math.max(0,i-1)][j]),b=sb(row[Math.min(Cn-1,j+1)],row[Math.max(0,j-1)]);return nz(cr(a,b))}));
+      for(let i=0;i<R-1;i++)for(let j=0;j<Cn-1;j++){const q=[[i,j],[i+1,j],[i+1,j+1],[i,j],[i+1,j+1],[i,j+1]];q.forEach(([a,b])=>push(P[a][b],N[a][b],m,UV[a][b]))}}
+    function tube(pts,r0,r1,sides,m){const n=pts.length,P=[],UV=[];let up=[0,1,0];
+      for(let i=0;i<n;i++){const t=nz(sb(pts[Math.min(n-1,i+1)],pts[Math.max(0,i-1)]));if(Math.abs(t[1])>.9)up=[1,0,0];else up=[0,1,0];const a=nz(cr(t,up)),b=cr(a,t),r=r0+(r1-r0)*i/(n-1),row=[],uvr=[];
+        for(let k=0;k<=sides;k++){const an=k/sides*2*PI;row.push([pts[i][0]+(a[0]*Math.cos(an)+b[0]*Math.sin(an))*r,pts[i][1]+(a[1]*Math.cos(an)+b[1]*Math.sin(an))*r,pts[i][2]+(a[2]*Math.cos(an)+b[2]*Math.sin(an))*r]);uvr.push([i/(n-1),k/sides])}
+        P.push(row);UV.push(uvr)}
+      grid(P,UV,m)}
+    const qb=(a,c,b,n)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return[u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1],u*u*a[2]+2*u*t*c[2]+t*t*b[2]]});
+    // hull shell
+    {const NS=72,NM=22,P=[],UV=[];
+      for(let i=0;i<=NS;i++){const x=XB+(XS-XB)*i/NS,u=hu(x),B=BEAM(u),S=SHEER(u),K=KEEL(u),row=[],uvr=[];
+        for(let j=0;j<=NM;j++){const s=j/NM,th=-PI/2*(1-Math.abs(2*s-1)),sg=s<.5?1:-1;row.push([x,K+(S-K)*(1-Math.pow(-Math.sin(th),1.8)),sg*B*Math.pow(Math.max(Math.cos(th),0),.5)]);uvr.push([u,s])}
+        P.push(row);UV.push(uvr)}
+      grid(P,UV,0)}
+    // deck
+    {const P=[],UV=[];for(let i=0;i<=40;i++){const x=-9.4+18.6*i/40,u=hu(x),B=BEAM(u)*.94,y=SHEER(u)-.32;P.push([[x,y,B],[x,y,-B]]);UV.push([[x,0],[x,1]])}grid(P,UV,1)}
+    // bronze ram, stem post, stern volute
+    tube([[-10.1,.32,0],[-11.3,.26,0],[-12.65,.17,0]],.36,.08,4,5);
+    tube(qb([-10.42,.7,0],[-10.22,2.9,0],[-11.15,4.15,0],14),.24,.11,8,3);
+    {const pts=[[10.55,3.9,0],[10.62,4.55,0]];for(let k=0;k<=26;k++){const a=-.2+k/26*3.9,r=.8*(1-k/26*.6);pts.push([10.0-Math.sin(a)*r+.45,4.75+(1-Math.cos(a))*r*.8,0])}tube(pts,.22,.06,8,3)}
+    // lattice rails on both sides
+    for(const sd of [-1,1]){const tops=[];for(let k=0;k<=12;k++){const x=-8.6+k,u=hu(x),z=sd*BEAM(u)*.97,y=SHEER(u);tops.push([x,y+.85,z]);tube([[x,y-.05,z],[x,y+.85,z]],.045,.045,4,3);if(k<12){const x2=x+1,u2=hu(x2);tube([[x,y+.05,z],[x2,SHEER(u2)+.8,sd*BEAM(u2)*.97]],.025,.025,4,3)}}tube(tops,.055,.055,5,3)}
+    // mast, masthead block and yard
+    tube([[0,1.6,0],[0,17.65,0]],.21,.14,10,3);tube([[0,16.95,0],[0,17.85,0]],.3,.26,4,3);
+    const YZ=-.34,yard=qb([-7.0,15.25,YZ],[0,15.95,YZ],[7.25,15.6,YZ],24);tube(yard,.15,.08,8,3);
+    // square sail: billows toward the camera; uv = (across, down)
+    {const NU=30,NV=22,P=[],UV=[];const yt=u=>{const t=u,w=1-t;return w*w*15.25+2*w*t*15.95+t*t*15.6};
+      for(let i=0;i<=NU;i++){const u=i/NU,row=[],uvr=[];
+        for(let j=0;j<=NV;j++){const v=j/NV,top=yt(u)-.32,bot=4.45+.55*Math.sin(PI*u),y=top+(bot-top)*v,xl=-6.6+1.0*v,xr=6.85-.6*v,
+          belly=Math.pow(Math.sin(PI*u),.8)*Math.pow(Math.sin(PI*Math.min(1,v*1.08+.04)),.75);
+          row.push([xl+(xr-xl)*u+.5*v*belly,y,YZ-.08-1.9*belly]);uvr.push([u,v])}
+        P.push(row);UV.push(uvr)}
+      grid(P,UV,2)}
+    // dyed fringe hanging from the yard
+    {const P=[],UV=[];for(let i=0;i<=40;i++){const u=i/40,p=yard[Math.round(1+u*22)];P.push([[p[0],p[1]-.1,YZ-.16],[p[0],p[1]-.85,YZ-.2]]);UV.push([[u,0],[u,1]])}grid(P,UV,6)}
+    // steering oars at the stern
+    for(const sd of [-1,1]){tube([[8.5,3.25,sd*1.05],[10.15,-.35,sd*1.55]],.09,.08,6,4);tube([[9.7,.55,sd*1.42],[10.25,-.45,sd*1.58]],.26,.2,4,4)}
+    const STATIC=V.length/9;
+    // ---- GL setup
+    const vs=`#version 300 es
+layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in float m;layout(location=3) in vec2 uv;
+uniform vec3 C,F,RT,UP,SP;uniform float FOC,ASP,T,MIR,ROLL,PITCH,HEAVE;
+out vec3 wp,wn,lp;out vec2 vuv;flat out int mat;
+vec3 rot(vec3 v){float cp=cos(PITCH),sp=sin(PITCH);v=vec3(v.x*cp-v.y*sp,v.x*sp+v.y*cp,v.z);float c=cos(ROLL),s=sin(ROLL);return vec3(v.x,v.y*c-v.z*s,v.y*s+v.z*c);}
+void main(){vec3 q=p;int mm=int(m+.5);
+  if(mm==2){float b=sin(3.14159*uv.x);q.z-=b*b*uv.y*(.18+.16*sin(T*.9+uv.x*2.5));q.x+=sin(T*1.3+uv.y*4.)*.05*uv.y;}
+  if(mm==6){q.z+=sin(T*2.2+uv.x*18.)*.05*uv.y;}
+  vec3 w=SP+rot(q)+vec3(0.,HEAVE,0.),nn=rot(n);
+  if(MIR>.5){w.y=-w.y;nn.y=-nn.y;w.x+=sin(w.y*3.1+T*2.4+w.x*.6)*.05*(-w.y)+sin(T*1.7+w.y*9.)*.04*(-w.y);}
+  wp=w;wn=nn;lp=p;mat=mm;vuv=uv;
+  vec3 d=w-C;float z=dot(d,F);
+  gl_Position=vec4(dot(d,RT)*FOC*2./ASP,dot(d,UP)*FOC*2.,(2.*(z-2.)/600.-1.)*z,z);}`;
+    const fs=`#version 300 es
+precision highp float;
+in vec3 wp,wn,lp;in vec2 vuv;flat in int mat;
+uniform vec3 C,AIP,LNP;uniform float T,MIR,FL,FADE;
+out vec4 o;
+const vec3 MD=normalize(vec3(.42,.20,1.));
+float h1(float x){return fract(sin(x*127.1)*43758.5453);}
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+void main(){
+  float wave=.06*sin(wp.x*.8+T*1.5)+.04*sin(wp.z*1.3-T*1.1);
+  if(MIR<.5&&wp.y<wave-.02)discard;
+  if(MIR>.5&&wp.y>0.)discard;
+  vec3 Vd=normalize(C-wp),N=normalize(wn);if(dot(N,Vd)<0.)N=-N;
+  vec3 base=vec3(.05);float rough=.8,spec=.03,trans=0.;vec3 em=vec3(0.);
+  if(mat==0){ // tarred planks, painted bands, the eye, oar ports
+    float pl=floor(lp.y*3.3),f=fract(lp.y*3.3);
+    base=vec3(.050,.036,.026)*(.7+.6*h1(pl))*(.8+.4*n2(vec2(lp.x*1.3,pl*7.)));
+    base*=mix(.45,1.,smoothstep(0.,.07,f)*smoothstep(1.,.93,f));
+    if(lp.y>1.33&&lp.y<1.64){base=vec3(.035,.075,.18)*(.85+.3*n2(lp.xy*6.));float mz=abs(fract(lp.x*1.1)-.5)*2.;if(abs(lp.y-(1.39+mz*.19))<.024)base=vec3(.16,.17,.18);}
+    if(lp.y>.78&&lp.y<.99)base=vec3(.2,.07,.03)*(.8+.4*n2(lp.xy*5.));
+    if(lp.y<.45){base*=.6;rough=.25;spec=.12;}else{rough=.55;spec=.05;}
+    vec2 e=lp.xy-vec2(-9.3,.95);float ee=(e.x*e.x)/(.56*.56)+(e.y*e.y)/(.33*.33);
+    if(ee<1.){base=vec3(.5,.5,.46);float ir=length(e);if(ir<.2)base=vec3(.015,.03,.08);if(ir<.1){base=vec3(.1,.3,.35);em=vec3(.25,.85,1.)*.9;}if(ee>.82)base=vec3(.03);}
+    for(int i=0;i<7;i++){float ox=-6.4+float(i)*1.85;if(length(lp.xy-vec2(ox,1.25))<.13){base*=.12;}}
+  }else if(mat==1){float pl=floor(lp.z*6.);base=vec3(.075,.055,.04)*(.75+.5*h1(pl));rough=.7;}
+  else if(mat==2){ // linen sail: panels, brails, weave, backlight
+    float u=vuv.x,v=vuv.y;base=vec3(.40,.375,.32)*(.9+.2*n2(vec2(u*60.,v*90.)));
+    float seam=abs(fract(u*11.)-.5);base*=mix(.72,1.,smoothstep(0.,.06,seam));
+    float br=abs(fract(u*7.+.5)-.5);base=mix(vec3(.05,.04,.03),base,smoothstep(.012,.03,br));
+    if(v>.085&&v<.12)base=vec3(.05,.10,.24);
+    base*=mix(1.,.75,smoothstep(.7,1.,v));base*=.82+.18*smoothstep(0.,.08,u)*smoothstep(1.,.92,u);trans=.6;rough=1.;spec=0.;
+    N=normalize(N+vec3(.32*sin(u*46.+v*4.)+.12*sin(u*130.),.12*sin(v*28.+u*6.),0.));
+  }else if(mat==3){base=vec3(.045,.034,.026)*(.8+.4*n2(vec2(vuv.x*30.,vuv.y*3.)));rough=.6;spec=.05;}
+  else if(mat==4){base=vec3(.15,.115,.08)*(.85+.3*n2(vec2(vuv.x*20.,1.)));if(wp.y<.25){base*=.55;rough=.2;spec=.15;}}
+  else if(mat==5){base=vec3(.24,.14,.055);rough=.3;spec=.45;}
+  else if(mat==6){float cx=fract(vuv.x*16.)-.5;if(vuv.y>.5+.5*sqrt(max(0.,1.-4.*cx*cx)))discard;base=vec3(.07,.13,.32)*(.9+.2*n2(vec2(vuv.x*80.,vuv.y*9.)));trans=.6;rough=1.;spec=0.;}
+  vec3 moon=vec3(.5,.58,.86)*1.3;
+  vec3 amb=mix(vec3(.014,.018,.03),vec3(.05,.066,.11),N.y*.5+.5);
+  vec3 LF=normalize(vec3(-.3,.32,-1.));vec3 fill=vec3(.11,.14,.24)*max(dot(N,LF),0.)+vec3(.05,.065,.1)*max(-N.y,0.);
+  float nd=max(dot(N,MD),0.);
+  vec3 col=base*(amb+fill+moon*nd);
+  if(trans>0.)col+=base*moon*max(dot(-N,MD),0.)*trans*.9;
+  vec3 ad=AIP-wp;float al=length(ad);ad/=al;float ai=22./(al*al+6.);
+  col+=base*vec3(.45,.65,1.)*(max(dot(N,ad),0.)+trans*max(dot(-N,ad),0.)*.8)*ai;
+  vec3 ld=LNP-wp;float ll=length(ld);ld/=ll;col+=base*vec3(1.,.6,.3)*max(dot(N,ld),0.)*4./(ll*ll+.8);
+  vec3 Hh=normalize(MD+Vd);float sp=pow(max(dot(N,Hh),0.),mix(10.,120.,1.-rough))*spec*6.;
+  vec3 sc=mat==5?base*4.:vec3(1.);
+  col+=moon*sp*sc+vec3(.05,.07,.13)*pow(1.-max(dot(N,Vd),0.),4.)*(1.-rough*.6)*.8;
+  col+=base*vec3(.6,.7,1.)*FL;
+  col+=em;
+  float dist=length(wp-C);col=mix(col,vec3(.02,.034,.07),1.-exp(-dist*.0018));
+  col*=FADE;
+  col=col/(1.+col*.25);col=pow(max(col,0.),vec3(.5));col=mix(col,col*col*(3.-2.*col),.35);col*=vec3(.88,.95,1.08);
+  float a=1.;
+  if(MIR>.5){float rip=n2(vec2(wp.x*1.6,wp.y*9.-T*1.4))*.6+n2(vec2(wp.x*4.,wp.y*22.+T))*.4;a=.42*smoothstep(.25,.75,rip)*exp(wp.y*.09);col*=.6;}
+  o=vec4(col*a,a);}`;
+    const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)){console.warn(g.getShaderInfoLog(o));return null}return o};
+    const a=sh(g.VERTEX_SHADER,vs),b=sh(g.FRAGMENT_SHADER,fs);if(!a||!b){cs.remove();return null}
+    const pr=g.createProgram();g.attachShader(pr,a);g.attachShader(pr,b);g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS)){cs.remove();return null}
+    const u={};['C','F','RT','UP','SP','FOC','ASP','T','MIR','ROLL','PITCH','HEAVE','AIP','LNP','FL','FADE'].forEach(k=>u[k]=g.getUniformLocation(pr,k));
+    const OARMAX=40000;const data=new Float32Array(V.length+OARMAX);data.set(V);
+    const buf=g.createBuffer(),vao=g.createVertexArray();g.bindVertexArray(vao);g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferData(g.ARRAY_BUFFER,data.byteLength,g.DYNAMIC_DRAW);g.bufferSubData(g.ARRAY_BUFFER,0,new Float32Array(V));
+    [[0,3,0],[1,3,12],[2,1,24],[3,2,28]].forEach(([l,s,o])=>{g.enableVertexAttribArray(l);g.vertexAttribPointer(l,s,g.FLOAT,false,36,o)});
+    // ---- rowing oars, rebuilt every frame
+    function oars(t){V.length=STATIC*9;const ph=t*1.35,dip=Math.max(0,Math.cos(ph)),tips=[];
+      for(const sd of [-1,1])for(let i=0;i<7;i++){const ox=-6.4+i*1.85,uu=hu(ox),z0=sd*BEAM(uu)*1.02,L=6.2;
+        let dx=.55+.45*Math.sin(ph),dy=-(.16+.36*dip),dz=sd*.6;const dl=Math.hypot(dx,dy,dz);dx/=dl;dy/=dl;dz/=dl;
+        const p0=[ox,1.25,z0],pin=[ox-dx*1.1,1.25-dy*1.1,z0-dz*1.1],p2=[ox+dx*L,1.25+dy*L,z0+dz*L];
+        tube([pin,p0,p2],.07,.055,6,4);const bl=[p2[0]+dx*.1,p2[1]+dy*.1,p2[2]+dz*.1],bb=[p2[0]-dx*1.3,p2[1]-dy*1.3,p2[2]-dz*1.3];tube([bb,bl],.2,.16,4,4);
+        if(sd<0){const k=1.25/Math.max(.05,-dy);tips.push(k<L?[ox+dx*k,0,z0+dz*k]:[bl[0],bl[1],bl[2]])}}
+      g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferSubData(g.ARRAY_BUFFER,STATIC*36,new Float32Array(V.slice(STATIC*9)));return tips}
+    let CW=0,CH=0;
+    function size(){const r=host.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,1.5);CW=Math.max(1,Math.round(r.width*d));CH=Math.max(1,Math.round(r.height*d));if(cs.width!==CW||cs.height!==CH){cs.width=CW;cs.height=CH}}
+    return{draw(t,m,fl){size();const tips=oars(t);const n=V.length/9;
+      g.viewport(0,0,CW,CH);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+      g.useProgram(pr);g.bindVertexArray(vao);g.enable(g.DEPTH_TEST);g.disable(g.CULL_FACE);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
+      g.uniform3fv(u.C,CAM);g.uniform3fv(u.F,FW);g.uniform3fv(u.RT,RTv);g.uniform3fv(u.UP,UPv);g.uniform3fv(u.SP,SHIP);g.uniform1f(u.FOC,FOC);g.uniform1f(u.ASP,CW/CH);g.uniform1f(u.T,t);
+      g.uniform1f(u.ROLL,m.roll);g.uniform1f(u.PITCH,m.pitch);g.uniform1f(u.HEAVE,m.heave);g.uniform3fv(u.AIP,[SHIP[0],18.3+m.heave,SHIP[2]]);g.uniform3fv(u.LNP,[SHIP[0]+9.4,3.6+m.heave,SHIP[2]-.4]);g.uniform1f(u.FL,fl);g.uniform1f(u.FADE,1);
+      g.uniform1f(u.MIR,1);g.depthMask(false);g.drawArrays(g.TRIANGLES,0,n);
+      g.depthMask(true);g.clear(g.DEPTH_BUFFER_BIT);g.uniform1f(u.MIR,0);g.drawArrays(g.TRIANGLES,0,n);
+      return tips},beam:BEAM,hu}
+  })();
+  // ship-local point -> screen, same pose as the 3D mesh (pitch then roll, plus heave)
+  function P3(px,py,pz,m){const cp=Math.cos(m.pitch),sp=Math.sin(m.pitch);let X=px*cp-py*sp,Y=px*sp+py*cp,Z=pz;const c=Math.cos(m.roll),s=Math.sin(m.roll);return proj([SHIP[0]+X,SHIP[1]+Y*c-Z*s+m.heave,SHIP[2]+Y*s+Z*c])}
+  // overlay for the 3D ship: rigging, lights, splashes and foam
+  function drawShipFX(t,tips,fl){
+    const m=shipPts(t),P=(a,b,c)=>P3(a,b,c||0,m);const base=P(0,0);if(!base)return null;const s=base[2];
+    x.save();x.lineCap='round';
+    const rope=(a,b,al)=>{const p=P(...a),q=P(...b);if(!p||!q)return;x.strokeStyle=`rgba(150,170,210,${al})`;x.lineWidth=Math.max(.6,.035*s);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()};
+    const top=[0,17.6,0];rope(top,[-11.1,4.1,0],.32);rope(top,[10.5,4.4,0],.32);
+    for(const sd of [-1,1]){const z=sd*1.2;rope([0,17.2,0],[-1.2,2.1,z],.22);rope([0,17.2,0],[1.4,2.1,z],.22)}
+    rope([-5.6,4.5,-.4],[-7.4,2.3,-1.0],.28);rope([6.25,4.5,-.4],[7.8,2.6,-1.0],.28);
+    for(let k=0;k<6;k++){const xx=-5+k*2.1;rope([xx*1.05,15.7,-.4],[xx,4.9,-2.1],.12)}
+    // oar splashes where blades meet the water
+    (tips||[]).forEach((b,i)=>{if(b[1]>.05)return;const w=P(b[0],0,b[2]);if(!w)return;const k=.5+.5*Math.sin(t*6+i*1.7);x.fillStyle=`rgba(205,225,255,${.1+.1*k})`;x.beginPath();x.ellipse(w[0]+Math.sin(i*2.3)*.2*s,w[1],(.4+.25*k)*s,.09*s,0,0,7);x.fill();
+      for(let d=0;d<3;d++){x.fillStyle='rgba(230,240,255,.35)';x.beginPath();x.arc(w[0]+(d-1)*.35*s,w[1]-(.2+.25*k)*s*(d%2?1:.6),.06*s,0,7);x.fill()}});
+    // the eye glows, the stern lantern and the AI masthead light
+    const e=P(-9.3,.95,-SHIP3D.beam(SHIP3D.hu(-9.3))-.02);if(e)glow(e[0],e[1],1.4*s,.4+.15*Math.sin(t*2));
+    const sl=P(9.4,3.6,-.4);glow(sl[0],sl[1],2.2*s,.5);x.fillStyle='rgba(255,205,150,.95)';x.beginPath();x.arc(sl[0],sl[1],.16*s,0,7);x.fill();
+    const tp=P(0,18.3,0),ai=1,pl=1+.06*Math.sin(t*5);glow(tp[0],tp[1],7*s*pl,.9);glow(tp[0],tp[1],1.5*s,1);x.fillStyle='#fff';x.beginPath();x.arc(tp[0],tp[1],.28*s,0,7);x.fill();
+    x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.55;const fg=x.createLinearGradient(tp[0]-30*s,0,tp[0]+30*s,0);fg.addColorStop(0,'rgba(120,160,255,0)');fg.addColorStop(.5,'rgba(210,225,255,.9)');fg.addColorStop(1,'rgba(120,160,255,0)');x.fillStyle=fg;x.fillRect(tp[0]-30*s,tp[1]-.08*s,60*s,.16*s);x.restore();
+    // waterline foam and bow wave
+    x.globalAlpha=.5;for(let i=0;i<44;i++){const u=i/43,xx=-12.4+u*23,w=P(xx,.02,-SHIP3D.beam(SHIP3D.hu(xx))-.05);if(!w)continue;x.fillStyle='rgba(195,215,245,.28)';x.fillRect(w[0],w[1]+Math.sin(t*3+i)*.1*s,.55*s,.07*s)}
+    const rw=P(-12.6,.05,0);x.globalAlpha=.35+.15*Math.sin(t*2.4);x.fillStyle='rgba(220,235,255,.55)';x.beginPath();x.ellipse(rw[0]+.3*s,rw[1],1.3*s,.17*s,0,0,7);x.fill();
+    x.restore();
+    return{top:tp,s,base,sl,m}}
   if (!prog) host.classList.add('nogl');
   let scale = 1;
   function size(){const r=host.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);W=Math.max(1,Math.round(r.width*dpr));H=Math.max(1,Math.round(r.height*dpr));co.width=W;co.height=H;
@@ -116,7 +290,7 @@ function drawShip(t,ai,lantern,alpha){
     if(prog){gl.viewport(0,0,cg.width,cg.height);gl.uniform2f(U('R'),cg.width,cg.height);gl.uniform1f(U('T'),t);gl.uniform3fv(U('C'),CAM);gl.uniform3fv(U('F'),FW);gl.uniform3fv(U('RT'),RTv);gl.uniform3fv(U('UP'),UPv);gl.uniform1f(U('FOC'),FOC);
       gl.uniform4f(U('L1'),flashX,.05,fv,0);gl.uniform4f(U('L2'),0,.1,0,0);gl.uniform1f(U('GLOW'),1);gl.uniform3fv(U('GP'),topW);gl.uniform1f(U('BIO'),0);gl.uniform1f(U('FADE'),1);gl.drawArrays(gl.TRIANGLES,0,3)}
     x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
-    const S=drawShip(t,1,1,1);
+    let S;if(SHIP3D){const tips=SHIP3D.draw(t,m,fv);S=drawShipFX(t,tips,fv)}else S=drawShip(t,1,1,1);
     if(S){const rp=proj([topW[0],-topW[1],topW[2]]),wl=proj([topW[0],0,topW[2]]);if(rp&&wl)reflGlow(rp[0],wl[1],S.s*4,.5,t);
       const sr=proj([SHIP[0]+9.4,-3.6,SHIP[2]]),sw=proj([SHIP[0]+9.4,0,SHIP[2]]);if(sr&&sw)reflGlow(sr[0],sw[1]+4,S.s*1.4,.3,t)}
   }
