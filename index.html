@@ -83,6 +83,9 @@
 .dot{fill:var(--gold);stroke:var(--bg);stroke-width:2}
 .pulse{fill:none;stroke:var(--gold);animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(3.2)}}
+.filmbox{margin:36px 0 0;border:1px solid var(--line2);background:#000}
+.filmbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.filmbox figcaption{padding:12px 16px;font:13px var(--mono);color:var(--fg2);border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -113,7 +116,16 @@
   <div><b>0%</b><span>kept by the team</span></div>
 </div></section>
 
-<section class="band" style="border-top:0"><div class="wrap money">
+<section class="band" id="film" style="border-top:0"><div class="wrap">
+  <h2>Every profit, back in <em>the cycle.</em></h2>
+  <p class="lede">One minute on how Cyclon works: the agent launches projects, then puts 100% of its profit into the next ones.</p>
+  <figure class="filmbox">
+    <video controls preload="none" playsinline poster="media/cyclon-film-poster.jpg" aria-label="Cyclon film, 60 seconds"><source src="media/cyclon-film.mp4" type="video/mp4"></video>
+    <figcaption>Cyclon film · 60 s · The agent and fee contracts are still in development.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band"><div class="wrap money">
   <div>
     <h2>Nothing <em>stays in port.</em></h2>
     <p>On most launchpads, fees end up in the platform's pocket. On Cyclon, they are fuel: the agent pays its running costs, then everything else goes to fund new projects launched here.</p>
@@ -178,7 +190,7 @@
       <p>An AI launchpad. Launch a token in one transaction, and the agent puts 100% of its profit back into new projects.</p>
       <span class="pill"><i></i>Agent · in development</span>
     </div>
-    <nav class="ft-col" aria-label="Product"><h4>Product</h4><a href="lancer.html">Launch a project</a><a href="claim.html">Claim fees</a><a href="index.html#sim">Growth simulator</a><a href="fonctionnement.html">How it works</a></nav>
+    <nav class="ft-col" aria-label="Product"><h4>Product</h4><a href="lancer.html">Launch a project</a><a href="claim.html">Claim fees</a><a href="index.html#sim">Growth simulator</a><a href="index.html#film">The film</a><a href="fonctionnement.html">How it works</a></nav>
     <nav class="ft-col" aria-label="Trust"><h4>Trust</h4><a href="docs.html#security">Security</a><a href="docs.html#risks">Risks</a><a href="docs.html#wallet-data">Wallet and data</a><a href="docs.html#status">Project status</a></nav>
     <nav class="ft-col" aria-label="Developers"><h4>Developers</h4><a href="docs.html">Docs</a><a href="https://github.com/hlmdrk-bot/argo1" target="_blank" rel="noopener">GitHub</a><a href="docs.html#status">Contracts (soon)</a></nav>
     <nav class="ft-col" aria-label="Agent"><h4>Agent</h4><a href="docs.html#agent">The AI agent</a><a href="docs.html#fees">Fees and treasury</a><a href="docs.html#launch">Launching a token</a></nav>
