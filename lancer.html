@@ -7,7 +7,7 @@
 <title>Launch a project · Cyclon</title>
 <meta name="description" content="Prepare your token launch on Cyclon: identity, fees and first buy, with a live preview.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ocean.css">
 <style>
@@ -33,7 +33,7 @@ input.bad{border-color:var(--down)}
 .opt{position:relative;display:block;cursor:pointer}.opt input{position:absolute;opacity:0}
 .opt div{border:1px solid var(--line2);padding:12px;height:100%;transition:border-color .15s,background .15s}
 .opt b{font-weight:500}.opt p{margin:4px 0 0;font-size:13px;color:var(--fg2)}
-.opt input:checked+div{border-color:var(--gold);background:rgba(122,167,255,.08)}.opt input:focus-visible+div{outline:2px solid var(--gold)}
+.opt input:checked+div{border-color:var(--gold);background:rgba(122,255,208,.08)}.opt input:focus-visible+div{outline:2px solid var(--gold)}
 .seg{display:flex;flex-wrap:wrap;border:1px solid var(--line2);width:max-content;max-width:100%}
 .seg label{cursor:pointer;position:relative}.seg input{position:absolute;opacity:0}.seg span{display:grid;place-items:center;min-width:56px;min-height:42px;padding:0 14px;font:500 14px var(--mono);color:var(--fg1);border-left:1px solid var(--line2)}
 .seg label:first-child span{border-left:0}.seg input:checked+span{background:var(--fg);color:var(--bg)}.seg input:focus-visible+span{outline:2px solid var(--gold)}
@@ -54,12 +54,12 @@ input.bad{border-color:var(--down)}
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="Cyclon, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>cyclon</a>
+    <a class="logo" href="index.html" aria-label="Cyclon, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#3dfab4"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>cyclon</a>
     <nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="lancer.html" class="on" aria-current="page">Launch a project</a><a href="fonctionnement.html">How it works</a><a href="claim.html">Claim fees</a><a href="docs.html">Docs</a></nav>
     <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
     <button id="wallet" type="button">Connect wallet</button>
   </div>
-  <div class="status"><div class="wrap"><b>In development</b> · launch a real token on Elysium now. The agent and fee contracts are not deployed yet.</div></div>
+  <div class="status"><div class="wrap"><b>In development</b> · launch a real token on Robinhood Chain now. The agent and fee contracts are not deployed yet.</div></div>
 </header>
 
 <main>
@@ -116,7 +116,7 @@ input.bad{border-color:var(--down)}
 
   <fieldset class="step">
     <legend><i>3</i>First buy <small>optional</small></legend>
-    <label class="f"><span>Amount <em class="mono dim">HYPE</em></span><input type="number" id="buy" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label>
+    <label class="f"><span>Amount <em class="mono dim">ETH</em></span><input type="number" id="buy" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label>
     <p class="hint">Bought at the opening price, in the same transaction as the launch.</p>
   </fieldset>
   <button type="button" class="btn" id="clearSheet">Clear the sheet</button>
@@ -136,8 +136,8 @@ input.bad{border-color:var(--down)}
   </div>
   <div class="go">
     <button class="btn gold" type="button" id="dl">Download the sheet</button>
-    <button class="btn" type="button" id="launch">Launch on Elysium</button>
-    <p id="lStat">Deploys a real ERC-20 on Elysium mainnet from your wallet. You pay the gas in HYPE (a fraction of a cent today). Fixed supply sent to your wallet; no owner, no mint, no trade fee. Contract tested, not audited by a third party.</p>
+    <button class="btn" type="button" id="launch">Launch on Robinhood Chain</button>
+    <p id="lStat">Deploys a real ERC-20 on Robinhood Chain mainnet from your wallet. You pay the gas in ETH (a few cents at most today). Fixed supply sent to your wallet; no owner, no mint, no trade fee. Contract tested, not audited by a third party.</p>
     <div id="mine" hidden><b class="dim" style="font-size:12px">Your launches</b><ul id="mineL"></ul></div>
   </div>
 </aside>
@@ -147,7 +147,7 @@ input.bad{border-color:var(--down)}
 <footer class="ft"><div class="wrap">
   <div class="ft-top">
     <div class="ft-brand">
-      <a class="ft-logo" href="index.html" aria-label="Cyclon, home"><span class="ft-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg></span>Cyclon</a>
+      <a class="ft-logo" href="index.html" aria-label="Cyclon, home"><span class="ft-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#3dfab4"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg></span>Cyclon</a>
       <p>An AI launchpad. Launch a token in one transaction, and the agent puts 100% of its profit back into new projects.</p>
       <span class="pill"><i></i>Agent · in development</span>
     </div>
@@ -159,7 +159,7 @@ input.bad{border-color:var(--down)}
   <div class="ft-bot">
     <span>© <span id="yr">2026</span> Cyclon</span>
     <button class="ca ca-txt" type="button" aria-label="Contract address"><b>$CYC CA</b> <span class="v">soon</span></button>
-    <span>Chain · Elysium &nbsp;·&nbsp; Agent profit · 100% reinvested</span>
+    <span>Chain · Robinhood Chain &nbsp;·&nbsp; Agent profit · 100% reinvested &nbsp;·&nbsp; Independent project, not affiliated with Robinhood</span>
   </div>
 </div></footer>
 
@@ -196,7 +196,7 @@ function update(){
   $('#pName').textContent=d.name||'Votre token';$('#pSym').textContent=d.sym||'SYMBOLE';
   const av=$('#pAv');av.textContent='';if(img){const i=new Image();i.alt='';i.src=img;av.appendChild(i)}else av.textContent=(d.sym||'?').slice(0,2);
   $('#pSup').textContent=d.sup;$('#pFee').textContent=d.fee+'%';$('#pEarn').textContent=d.earn;
-  const b=parseFloat(d.buy);$('#pBuy').textContent=b>0?b.toLocaleString('en-US')+' HYPE':'None';
+  const b=parseFloat(d.buy);$('#pBuy').textContent=b>0?b.toLocaleString('en-US')+' ETH':'None';
   $('#pWal').textContent=wal?wal.address.slice(0,6)+'…'+wal.address.slice(-4):'Wallet not connected';
   const list=[['Name',d.name.length>=2],['Valid symbol',d.sym.length>=2&&symOk],['Description',d.desc.length>=20],['Image',!!img],['At least one link',['lWeb','lX','lTg','lDc'].some(f=>isUrl(d[f]))]];
   $('#checks').innerHTML='';list.forEach(([t,ok])=>{const li=document.createElement('li');li.textContent=t;if(ok)li.className='ok';$('#checks').appendChild(li)});
@@ -230,9 +230,9 @@ $('#dl').addEventListener('click',()=>{
 $('#clearSheet').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#form').reset();img=null;$('#ph').textContent='Image';update()});
 
 
-/* ---- real launch on Elysium mainnet (chain 99901) ---- */
-const CH='0x1863d',SCAN='https://elysium.kinetiq.xyz',BRIDGE='https://elysium.kinetiq.xyz/bridge';
-const scanOf=t=>t.chain===84532?'https://sepolia.basescan.org':SCAN;
+/* ---- real launch on Robinhood Chain mainnet (chain 4663) ---- */
+const CH='0x1237',SCAN='https://robinhoodchain.blockscout.com',BRIDGE='https://portal.arbitrum.io/bridge?destinationChain=robinhood-chain&sourceChain=ethereum';
+const scanOf=t=>t.chain===84532?'https://sepolia.basescan.org':t.chain===99901?'https://elysium.kinetiq.xyz':SCAN;
 const CODE='3461004c5760206102396000396000518033556000523360007fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef60206000a36102e8806100516000396000f35b600080fd3461007657600436106100765760003560e01c806306fdde031461007b57806395d89b4114610089578063313ce5671461009757806318160ddd146100a257806370a08231146100b0578063a9059cbb14610142578063dd62ed3e146100c5578063095ea7b3146100f057806323b872dd14610156575b600080fd5b608061020860003960806000f35b606061028860003960606000f35b601260005260206000f35b60206101e860003960206000f35b6004358060a01c610076575460005260206000f35b6004358060a01c610076576000526024358060a01c6100765760205260406000205460005260206000f35b6004358060a01c61007657806020523360005260243580604060002055600052337f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b92560206000a3600160005260206000f35b336004358060a01c61007657602435610199565b6004358060a01c610076576024358060a01c6100765760443582600052336020526040600020805480191561019657828110610076578290039055610199565b50505b8115610076578254818110610076578190038355815481018255600052907fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef60206000a3600160005260206000f3';
 const SUPN={'1B':1000000000n,'10B':10000000000n,'100B':100000000000n,'1T':1000000000000n};
 const LKEY='cyclon-launches';
@@ -245,7 +245,7 @@ const stat=t=>{$('#lStat').textContent=t};
 async function onChain(p){
   const id=await p.request({method:'eth_chainId'});if(id.toLowerCase()===CH)return;
   try{await p.request({method:'wallet_switchEthereumChain',params:[{chainId:CH}]})}
-  catch(e){if(e.code===4902||(e.data&&e.data.originalError&&e.data.originalError.code===4902)){await p.request({method:'wallet_addEthereumChain',params:[{chainId:CH,chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:['https://rpc.elysium.kinetiq.xyz'],blockExplorerUrls:[SCAN]}]})}else throw e}
+  catch(e){if(e.code===4902||(e.data&&e.data.originalError&&e.data.originalError.code===4902)){await p.request({method:'wallet_addEthereumChain',params:[{chainId:CH,chainName:'Robinhood Chain',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:['https://rpc.mainnet.chain.robinhood.com'],blockExplorerUrls:[SCAN]}]})}else throw e}
 }
 async function receipt(p,hash){for(let i=0;i<120;i++){const r=await p.request({method:'eth_getTransactionReceipt',params:[hash]}).catch(()=>null);if(r)return r;await new Promise(x=>setTimeout(x,2000))}return null}
 async function deploy(d){
@@ -253,25 +253,25 @@ async function deploy(d){
   if(!p){$('#wallet').click();return}
   btn.disabled=true;
   try{
-    stat('Switching your wallet to Elysium…');await onChain(p);
+    stat('Switching your wallet to Robinhood Chain…');await onChain(p);
     const data='0x'+CODE+h32(SUPN[d.sup]*10n**18n)+blk(d.name,64)+blk(d.sym,32);
     stat('Confirm the transaction in your wallet…');
     const hash=await p.request({method:'eth_sendTransaction',params:[{from:wal.address,data}]});
     stat('Deploying… waiting for the block (a few seconds).');
     const r=await receipt(p,hash);
-    if(!r){stat('Still pending. Follow it on the Elysium explorer.');argoModal('Transaction pending','It was sent but is not confirmed yet.',[{label:'View transaction on the Elysium explorer',href:SCAN+'/tx/'+hash}]);return}
-    if(r.status!=='0x1'||!r.contractAddress){stat('The transaction failed.');argoModal('Launch failed','The network rejected the deployment. No token was created.',[{label:'View transaction on the Elysium explorer',href:SCAN+'/tx/'+hash}]);return}
-    const t={name:d.name,sym:d.sym,sup:d.sup,address:r.contractAddress,tx:hash,chain:99901,creator:wal.address,at:new Date().toISOString()};
+    if(!r){stat('Still pending. Follow it on the Robinhood Chain explorer.');argoModal('Transaction pending','It was sent but is not confirmed yet.',[{label:'View transaction on the Robinhood Chain explorer',href:SCAN+'/tx/'+hash}]);return}
+    if(r.status!=='0x1'||!r.contractAddress){stat('The transaction failed.');argoModal('Launch failed','The network rejected the deployment. No token was created.',[{label:'View transaction on the Robinhood Chain explorer',href:SCAN+'/tx/'+hash}]);return}
+    const t={name:d.name,sym:d.sym,sup:d.sup,address:r.contractAddress,tx:hash,chain:4663,creator:wal.address,at:new Date().toISOString()};
     const l=mine();l.push(t);try{localStorage.setItem(LKEY,JSON.stringify(l))}catch(e){}showMine();
     stat('Launched: '+d.sym+' at '+t.address);
-    argoModal(d.sym+' is live on Elysium','Contract '+t.address+'. The full supply ('+d.sup+') is in your wallet.',[
-      {label:'View token on the Elysium explorer',href:SCAN+'/token/'+t.address},
+    argoModal(d.sym+' is live on Robinhood Chain','Contract '+t.address+'. The full supply ('+d.sup+') is in your wallet.',[
+      {label:'View token on the Robinhood Chain explorer',href:SCAN+'/token/'+t.address},
       {label:'Add '+d.sym+' to my wallet',onClick:()=>p.request({method:'wallet_watchAsset',params:{type:'ERC20',options:{address:t.address,symbol:d.sym.slice(0,11),decimals:18}}}).catch(()=>{})},
       {label:'Copy contract address',onClick:e=>{navigator.clipboard&&navigator.clipboard.writeText(t.address);e.currentTarget.querySelector('span').textContent='Copied'}}]);
   }catch(e){
     const m=(e&&(e.message||''))+'';
     if(e&&e.code===4001){stat('Cancelled in the wallet. Nothing was sent.')}
-    else if(/insufficient funds|exceeds balance/i.test(m)){stat('Not enough HYPE on Elysium for gas.');argoModal('You need HYPE on Elysium','Deploying costs a small amount of HYPE on Elysium. Bridge HYPE from HyperEVM with the official Kinetiq bridge.',[{label:'Open the Elysium bridge',href:BRIDGE}])}
+    else if(/insufficient funds|exceeds balance/i.test(m)){stat('Not enough ETH on Robinhood Chain for gas.');argoModal('You need ETH on Robinhood Chain','Deploying costs a small amount of ETH on Robinhood Chain. Bridge ETH from Ethereum with the official Arbitrum bridge.',[{label:'Open the Arbitrum bridge',href:BRIDGE}])}
     else{stat('Launch failed: '+(m||'unknown error').slice(0,140));}
   }finally{btn.disabled=false}
 }
@@ -279,7 +279,7 @@ $('#launch').addEventListener('click',()=>{
   const d=data();
   if(d.name.length<2||d.sym.length<2||!/^[A-Z0-9]+$/.test(d.sym)){argoModal('Missing details','Enter a name and a valid symbol (letters and numbers) first.');($('#name').value.trim().length<2?$('#name'):$('#sym')).focus();return}
   if(!wal){$('#wallet').click();return}
-  argoModal('Launch '+d.sym+' on Elysium?','Mainnet: this is a real, permanent transaction. You pay the gas in HYPE. Name '+d.name+', symbol '+d.sym+', supply '+d.sup+' (18 decimals) sent to '+wal.address.slice(0,6)+'…'+wal.address.slice(-4)+'. No trade fee, no owner, no mint. It cannot be undone.',[{label:'Launch now',onClick:()=>{$('#mClose').click();deploy(d)}}]);
+  argoModal('Launch '+d.sym+' on Robinhood Chain?','Mainnet: this is a real, permanent transaction. You pay the gas in ETH. Name '+d.name+', symbol '+d.sym+', supply '+d.sup+' (18 decimals) sent to '+wal.address.slice(0,6)+'…'+wal.address.slice(-4)+'. No trade fee, no owner, no mint. It cannot be undone.',[{label:'Launch now',onClick:()=>{$('#mClose').click();deploy(d)}}]);
 });
 showMine();
 load();update();

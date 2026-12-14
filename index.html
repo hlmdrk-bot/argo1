@@ -7,11 +7,11 @@
 <title>Cyclon · AI Launchpad</title>
 <meta name="description" content="Cyclon is a crypto launchpad where an AI agent launches projects and reinvests 100% of its profits into new ones.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ocean.css">
 <style>
-.hero{position:relative;text-align:left;padding-top:clamp(40px,5vw,72px);overflow:hidden;background:radial-gradient(90% 70% at 80% 10%,#0c1730 0%,var(--bg) 60%)}
+.hero{position:relative;text-align:left;padding-top:clamp(40px,5vw,72px);overflow:hidden;background:radial-gradient(90% 70% at 80% 10%,#182420 0%,var(--bg) 60%)}
 .hero h1{font-size:clamp(42px,5.4vw,74px);max-width:15ch;margin:0}
 .hero .wrap{position:relative;z-index:1}
 @media(min-width:861px){.hero{min-height:clamp(600px,82vh,800px);padding-bottom:clamp(150px,16vw,230px)}.hero .scene{position:absolute;left:0;right:0;bottom:0;height:100%;margin:0;z-index:0}}
@@ -27,10 +27,10 @@
 @keyframes flag{50%{transform:skewY(-12deg) scaleX(.85)}}
 .wv{animation:drift linear infinite}.w1{animation-duration:26s}.w2{animation-duration:38s}.w3{animation-duration:54s}.w4{animation-duration:80s}
 @keyframes drift{to{transform:translateX(-1200px)}}
-.wake path{fill:none;stroke:#a9c4ff;stroke-width:1.2;stroke-dasharray:6 10;animation:wake 2.4s linear infinite;opacity:.45}
+.wake path{fill:none;stroke:#a9ffe1;stroke-width:1.2;stroke-dasharray:6 10;animation:wake 2.4s linear infinite;opacity:.45}
 .wake path+path{opacity:.25;animation-duration:3.2s}
 @keyframes wake{to{stroke-dashoffset:-32}}
-.st{fill:#dce7ff;opacity:var(--o);animation:tw var(--t) ease-in-out infinite}
+.st{fill:#dcfff3;opacity:var(--o);animation:tw var(--t) ease-in-out infinite}
 @keyframes tw{50%{opacity:calc(var(--o) * .25)}}
 .hero .ca{margin-bottom:26px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -46,7 +46,7 @@
 .ledger div{display:flex;justify-content:space-between;gap:16px;padding:15px 20px;border-bottom:1px solid var(--line)}
 .ledger span{color:var(--fg1);font-family:var(--sans)}.ledger b{font-weight:500;white-space:nowrap}
 .ledger .tot span{color:var(--fg)}
-.ledger .big{padding:24px 20px;align-items:baseline;background:rgba(122,167,255,.06)}.ledger .big b{font:400 48px/1 var(--serif);color:var(--gold)}
+.ledger .big{padding:24px 20px;align-items:baseline;background:rgba(122,255,208,.06)}.ledger .big b{font:400 48px/1 var(--serif);color:var(--gold)}
 .ledger .zero{border:0}.ledger .zero b{color:var(--fg2)}
 .go3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
 .go3 a{display:flex;flex-direction:column;gap:10px;padding:26px;border:1px solid var(--line2);background:var(--bg1);text-decoration:none;min-height:210px;transition:border-color .2s,transform .2s}
@@ -54,8 +54,8 @@
 .go3 small{font:500 13px var(--mono);color:var(--gold)}.go3 b{font:400 30px/1.1 var(--serif)}.go3 p{margin:0;color:var(--fg1);font-size:15px}
 .go3 i{margin-top:auto;font-style:normal;color:var(--fg);font-weight:500}
 @media(max-width:860px){.go3{grid-template-columns:1fr}.go3 a{min-height:0}}
-.final{background:#0c1a33;border-top:1px solid #1d3360;text-align:center;padding:clamp(56px,7vw,96px) 0}
-.final h2{font-size:clamp(36px,5vw,60px)}.final .lede{margin:16px auto 0;color:#b9c8e6}
+.final{background:#192621;border-top:1px solid #1d6048;text-align:center;padding:clamp(56px,7vw,96px) 0}
+.final h2{font-size:clamp(36px,5vw,60px)}.final .lede{margin:16px auto 0;color:#b9e6d6}
 
 .sim{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:36px;align-items:start}
 @media(max-width:900px){.sim{grid-template-columns:1fr}}
@@ -88,18 +88,18 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="Cyclon, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>cyclon</a>
+    <a class="logo" href="index.html" aria-label="Cyclon, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#3dfab4"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg>cyclon</a>
     <nav class="links" aria-label="Main navigation"><a href="index.html" class="on" aria-current="page">Home</a><a href="lancer.html">Launch a project</a><a href="fonctionnement.html">How it works</a><a href="claim.html">Claim fees</a><a href="docs.html">Docs</a></nav>
     <button class="ca" type="button" aria-label="Contract address"><b>CA:</b><span class="v">soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
     <button id="wallet" type="button">Connect wallet</button>
   </div>
-  <div class="status"><div class="wrap"><b>In development</b> · launch a real token on Elysium now. The agent and fee contracts are not deployed yet.</div></div>
+  <div class="status"><div class="wrap"><b>In development</b> · launch a real token on Robinhood Chain now. The agent and fee contracts are not deployed yet.</div></div>
 </header>
 
 <main>
 <section class="hero">
   <div class="wrap">
-    <h1>The AI launchpad launching on <em>Elysium</em>.</h1>
+    <h1>The AI launchpad launching on <span class="chain">Robinhood Chain</span>.</h1>
     <p class="lede">Launch your token in one transaction. An AI agent takes the helm: it reviews projects, launches them and puts 100% of what it earns into the next ones.</p>
     <div class="cta"><a class="btn gold" href="lancer.html">Prepare a launch</a><a class="btn" href="fonctionnement.html">See how it works</a></div>
   </div>
@@ -174,7 +174,7 @@
 <footer class="ft"><div class="wrap">
   <div class="ft-top">
     <div class="ft-brand">
-      <a class="ft-logo" href="index.html" aria-label="Cyclon, home"><span class="ft-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#7aa7ff"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg></span>Cyclon</a>
+      <a class="ft-logo" href="index.html" aria-label="Cyclon, home"><span class="ft-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26l-4 6H7z" fill="#3dfab4"/><path d="M16 3v16M16 4l9 13H16" fill="none" stroke="#f2f2f2" stroke-width="2"/><path d="M15 7l-8 10h8" fill="#f2f2f2" opacity=".35"/></svg></span>Cyclon</a>
       <p>An AI launchpad. Launch a token in one transaction, and the agent puts 100% of its profit back into new projects.</p>
       <span class="pill"><i></i>Agent · in development</span>
     </div>
@@ -186,7 +186,7 @@
   <div class="ft-bot">
     <span>© <span id="yr">2026</span> Cyclon</span>
     <button class="ca ca-txt" type="button" aria-label="Contract address"><b>$CYC CA</b> <span class="v">soon</span></button>
-    <span>Chain · Elysium &nbsp;·&nbsp; Agent profit · 100% reinvested</span>
+    <span>Chain · Robinhood Chain &nbsp;·&nbsp; Agent profit · 100% reinvested &nbsp;·&nbsp; Independent project, not affiliated with Robinhood</span>
   </div>
 </div></footer>
 
@@ -222,7 +222,7 @@ function draw(anim){
   let grid='';for(let i=0;i<=4;i++){const v=maxY/4*i,yy=y(v);grid+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#1f1f1f"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#6b6b6b" font-size="11" font-family="JetBrains Mono,monospace">${fmt(v)}</text>`}
   const step=months<=3?1:months<=6?1:2;let xl='';for(let m=0;m<=months;m+=step){xl+=`<text x="${x(m*30.4)}" y="${H-6}" text-anchor="middle" fill="#6b6b6b" font-size="11" font-family="JetBrains Mono,monospace">${m?m+'m':'0'}</text>`}
   const last=pts[pts.length-1];
-  svg.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa7ff" stop-opacity=".35"/><stop offset="1" stop-color="#7aa7ff" stop-opacity="0"/></linearGradient></defs>${grid}${xl}
+  svg.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3dfab4" stop-opacity=".35"/><stop offset="1" stop-color="#3dfab4" stop-opacity="0"/></linearGradient></defs>${grid}${xl}
   <path class="${anim?'ar':''}" d="${area}" fill="url(#ga)"/>
   <path class="ln2" d="${line('fees')}"/>
   <path id="lnRe" class="ln" d="${line('re')}"/>

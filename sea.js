@@ -5,12 +5,12 @@
   const cg = host.querySelector('.seagl'), co = host.querySelector('.seaov');
   const gl = cg.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
   const x = co.getContext('2d');
-  const FS = "#version 300 es\nprecision highp float;\nuniform vec2 R;uniform float T;uniform vec3 C;uniform vec3 F;uniform vec3 RT;uniform vec3 UP;uniform float FOC;\nuniform vec4 L1;uniform vec4 L2;uniform float GLOW;uniform vec3 GP;uniform float BIO;uniform float FADE;\nout vec4 o;\nconst vec3 MD=normalize(vec3(.42,.20,1.));\nfloat h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}\nfloat fbm(vec2 p,int oc){float s=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<6;i++){if(i>=oc)break;s+=a*n2(p);p=m*p;a*=.5;}return s;}\nvec3 flashL(vec3 rd,vec4 L){ // distant lightning lighting clouds around direction L.xy (azimuth x, elev y), L.z intensity\n  vec3 ld=normalize(vec3(L.x,L.y,1.));float a=max(dot(rd,ld),0.);return vec3(.75,.82,1.)*L.z*(pow(a,40.)*4.+pow(a,6.)*.6);}\nvec3 sky(vec3 rd,int oc){\n  float y=max(rd.y,0.);\n  vec3 col=mix(vec3(.022,.036,.075),vec3(.003,.006,.016),pow(y,.45));\n  col+=vec3(.03,.045,.08)*exp(-y*9.);\n  float md=max(dot(rd,MD),0.);\n  col+=vec3(.35,.42,.6)*pow(md,22.)*.45+vec3(.2,.26,.4)*pow(md,4.)*.06;\n  vec3 fl=flashL(rd,L1)+flashL(rd,L2);\n  if(rd.y>0.003){\n    vec2 cp=rd.xz/(rd.y+.06)*1.6+vec2(T*.035,T*.012);\n    float d=fbm(cp,oc);float d2=fbm(cp*2.1+3.,max(oc-2,2));\n    float cov=smoothstep(.42,.78,d*.85+d2*.3);\n    float edge=smoothstep(.2,.0,abs(d-.6))*.4;\n    vec3 cc=mix(vec3(.008,.012,.024),vec3(.07,.09,.15),clamp((d2-.3)*1.4,0.,1.))*(.6+1.1*pow(md,3.));\n    cc+=vec3(.45,.52,.7)*pow(md,10.)*edge;\n    cc+=fl*1.2*(.4+d);\n    float horizonFade=smoothstep(0.,.25,rd.y);\n    col=mix(col,cc,cov*mix(.6,.95,horizonFade));\n    // moon disc through thin cloud\n    float disc=smoothstep(.99955,.9997,md);col+=vec3(.92,.95,1.)*disc*(1.-cov*.85);\n    // stars\n    vec2 sp=rd.xz/(rd.y+.2)*180.;vec2 cid=floor(sp),cf=fract(sp)-.5;float st=step(.9975,h21(cid))*smoothstep(.22,.0,length(cf))*(1.-cov)*smoothstep(.05,.3,rd.y);col+=vec3(.8,.85,1.)*st*(.5+.5*sin(T*2.+h21(cid)*40.));\n  }\n  col+=fl*.25;\n  return col;\n}\nvec2 wv(vec2 p,float dist,out float h){ // returns gradient\n  vec2 g=vec2(0);h=0.;float a=.22,w=.55,s=1.;\n  for(int i=0;i<7;i++){\n    float an=float(i)*1.7+.4;vec2 d=vec2(cos(an),sin(an)*.6+.4);d=normalize(d);\n    float k=w;float ph=dot(d,p)*k+T*sqrt(9.8*k)*.55+float(i)*2.1;\n    float fade=exp(-dist*k*.004);\n    h+=a*sin(ph)*fade;g+=a*k*cos(ph)*d*fade;\n    a*=.72;w*=1.42;\n  }\n  float nn=n2(p*1.3+T*.25)-.5,nn2=n2(p*1.3+vec2(.07,0)+T*.25)-.5,nn3=n2(p*1.3+vec2(0,.07)+T*.25)-.5;\n  g+=vec2(nn2-nn,nn3-nn)/.07*.05*exp(-dist*.02);\n  return g;\n}\nvoid main(){\n  vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;\n  vec3 rd=normalize(F*FOC+RT*uv.x+UP*uv.y);\n  vec3 col;\n  if(rd.y>-.0008){col=sky(rd,5);}\n  else{\n    float t=-C.y/rd.y;vec3 p=C+rd*t;float h;\n    vec2 g=wv(p.xz,t,h);\n    vec3 n=normalize(vec3(-g.x,1.,-g.y));\n    vec3 r=reflect(rd,n);r.y=abs(r.y)+.002;\n    float fr=.02+.98*pow(1.-max(dot(n,-rd),0.),5.);\n    vec3 refl=sky(r,3);\n    vec3 deep=vec3(.001,.004,.01)+vec3(.004,.014,.028)*max(h+.15,0.);\n    col=mix(deep,refl,fr);\n    // moon glitter\n    float sp=pow(max(dot(r,MD),0.),900.)*7.+pow(max(dot(r,MD),0.),90.)*.25;col+=vec3(.85,.9,1.)*sp;\n    // AI light glitter + column\n    vec3 gd=GP-p;float gl=length(gd);gd/=gl;float gs=pow(max(dot(r,gd),0.),300.)*14.+pow(max(dot(r,gd),0.),25.)*.25;\n    col+=vec3(.55,.72,1.)*gs*GLOW*min(60./gl,1.);\n    col+=(flashL(r,L1)+flashL(r,L2))*.5*fr;\n    // bioluminescence\n    if(BIO>0.){float b=n2(p.xz*2.5-T*.6);float b2=n2(p.xz*7.+T);float lines=smoothstep(.62,.8,b)*smoothstep(.3,.9,b2);\n      float toward=exp(-length(p.xz-GP.xz)*.02);col+=vec3(.15,.55,1.)*lines*BIO*(.9+2.*toward)*exp(-t*.006);}\n    float fog=1.-exp(-t*.0018);col=mix(col,sky(normalize(vec3(rd.x,.002,rd.z)),3)*.9,fog);\n  }\n  col*=FADE;\n  col=col/(1.+col*.25);col=pow(col,vec3(.5));col=mix(col,col*col*(3.-2.*col),.35);col*=vec3(.88,.95,1.08);\n  o=vec4(col,1.);\n}";
+  const FS = "#version 300 es\nprecision highp float;\nuniform vec2 R;uniform float T;uniform vec3 C;uniform vec3 F;uniform vec3 RT;uniform vec3 UP;uniform float FOC;\nuniform vec4 L1;uniform vec4 L2;uniform float GLOW;uniform vec3 GP;uniform float BIO;uniform float FADE;\nout vec4 o;\nconst vec3 MD=normalize(vec3(.42,.20,1.));\nfloat h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}\nfloat fbm(vec2 p,int oc){float s=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<6;i++){if(i>=oc)break;s+=a*n2(p);p=m*p;a*=.5;}return s;}\nvec3 flashL(vec3 rd,vec4 L){ // distant lightning lighting clouds around direction L.xy (azimuth x, elev y), L.z intensity\n  vec3 ld=normalize(vec3(L.x,L.y,1.));float a=max(dot(rd,ld),0.);return vec3(.78,.9,.88)*L.z*(pow(a,40.)*4.+pow(a,6.)*.6);}\nvec3 sky(vec3 rd,int oc){\n  float y=max(rd.y,0.);\n  vec3 col=mix(vec3(.016,.034,.03),vec3(.002,.006,.005),pow(y,.45));\n  col+=vec3(.022,.045,.038)*exp(-y*9.);\n  float md=max(dot(rd,MD),0.);\n  col+=vec3(.38,.46,.44)*pow(md,22.)*.45+vec3(.2,.28,.26)*pow(md,4.)*.06;\n  vec3 fl=flashL(rd,L1)+flashL(rd,L2);\n  if(rd.y>0.003){\n    vec2 cp=rd.xz/(rd.y+.06)*1.6+vec2(T*.035,T*.012);\n    float d=fbm(cp,oc);float d2=fbm(cp*2.1+3.,max(oc-2,2));\n    float cov=smoothstep(.42,.78,d*.85+d2*.3);\n    float edge=smoothstep(.2,.0,abs(d-.6))*.4;\n    vec3 cc=mix(vec3(.007,.012,.011),vec3(.06,.09,.085),clamp((d2-.3)*1.4,0.,1.))*(.6+1.1*pow(md,3.));\n    cc+=vec3(.45,.55,.52)*pow(md,10.)*edge;\n    cc+=fl*1.2*(.4+d);\n    float horizonFade=smoothstep(0.,.25,rd.y);\n    col=mix(col,cc,cov*mix(.6,.95,horizonFade));\n    // moon disc through thin cloud\n    float disc=smoothstep(.99955,.9997,md);col+=vec3(.92,.97,.95)*disc*(1.-cov*.85);\n    // stars\n    vec2 sp=rd.xz/(rd.y+.2)*180.;vec2 cid=floor(sp),cf=fract(sp)-.5;float st=step(.9975,h21(cid))*smoothstep(.22,.0,length(cf))*(1.-cov)*smoothstep(.05,.3,rd.y);col+=vec3(.82,.9,.88)*st*(.5+.5*sin(T*2.+h21(cid)*40.));\n  }\n  col+=fl*.25;\n  return col;\n}\nvec2 wv(vec2 p,float dist,out float h){ // returns gradient\n  vec2 g=vec2(0);h=0.;float a=.22,w=.55,s=1.;\n  for(int i=0;i<7;i++){\n    float an=float(i)*1.7+.4;vec2 d=vec2(cos(an),sin(an)*.6+.4);d=normalize(d);\n    float k=w;float ph=dot(d,p)*k+T*sqrt(9.8*k)*.55+float(i)*2.1;\n    float fade=exp(-dist*k*.004);\n    h+=a*sin(ph)*fade;g+=a*k*cos(ph)*d*fade;\n    a*=.72;w*=1.42;\n  }\n  float nn=n2(p*1.3+T*.25)-.5,nn2=n2(p*1.3+vec2(.07,0)+T*.25)-.5,nn3=n2(p*1.3+vec2(0,.07)+T*.25)-.5;\n  g+=vec2(nn2-nn,nn3-nn)/.07*.05*exp(-dist*.02);\n  return g;\n}\nvoid main(){\n  vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;\n  vec3 rd=normalize(F*FOC+RT*uv.x+UP*uv.y);\n  vec3 col;\n  if(rd.y>-.0008){col=sky(rd,5);}\n  else{\n    float t=-C.y/rd.y;vec3 p=C+rd*t;float h;\n    vec2 g=wv(p.xz,t,h);\n    vec3 n=normalize(vec3(-g.x,1.,-g.y));\n    vec3 r=reflect(rd,n);r.y=abs(r.y)+.002;\n    float fr=.02+.98*pow(1.-max(dot(n,-rd),0.),5.);\n    vec3 refl=sky(r,3);\n    vec3 deep=vec3(.001,.005,.004)+vec3(.003,.016,.013)*max(h+.15,0.);\n    col=mix(deep,refl,fr);\n    // moon glitter\n    float sp=pow(max(dot(r,MD),0.),900.)*7.+pow(max(dot(r,MD),0.),90.)*.25;col+=vec3(.88,.95,.93)*sp;\n    // AI light glitter + column\n    vec3 gd=GP-p;float gl=length(gd);gd/=gl;float gs=pow(max(dot(r,gd),0.),300.)*14.+pow(max(dot(r,gd),0.),25.)*.25;\n    col+=vec3(.35,1.,.75)*gs*GLOW*min(60./gl,1.);\n    col+=(flashL(r,L1)+flashL(r,L2))*.5*fr;\n    // bioluminescence\n    if(BIO>0.){float b=n2(p.xz*2.5-T*.6);float b2=n2(p.xz*7.+T);float lines=smoothstep(.62,.8,b)*smoothstep(.3,.9,b2);\n      float toward=exp(-length(p.xz-GP.xz)*.02);col+=vec3(.08,.8,.55)*lines*BIO*(.9+2.*toward)*exp(-t*.006);}\n    float fog=1.-exp(-t*.0018);col=mix(col,sky(normalize(vec3(rd.x,.002,rd.z)),3)*.9,fog);\n  }\n  col*=FADE;\n  col=col/(1.+col*.25);col=pow(col,vec3(.5));col=mix(col,col*col*(3.-2.*col),.35);col*=vec3(.9,1.03,.98);\n  o=vec4(col,1.);\n}";
   const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
   const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a);return[a[0]/l,a[1]/l,a[2]/l]};
   let W=0,H=0,CAM,FW,RTv,UPv,FOC=1.55,SHIP=[0,0,70],prog=null,U=()=>null;
   function proj(P){const d=sub(P,CAM);const z=dot(d,FW);if(z<=.1)return null;return[W/2+dot(d,RTv)/z*FOC*H,H/2-dot(d,UPv)/z*FOC*H,FOC*H/z]}
-  const glowS=(()=>{const g=document.createElement('canvas');g.width=g.height=256;const c=g.getContext('2d');const r=c.createRadialGradient(128,128,0,128,128,128);r.addColorStop(0,'rgba(220,235,255,1)');r.addColorStop(.15,'rgba(150,190,255,.6)');r.addColorStop(.5,'rgba(90,140,255,.12)');r.addColorStop(1,'rgba(90,140,255,0)');c.fillStyle=r;c.fillRect(0,0,256,256);return g})();
+  const glowS=(()=>{const g=document.createElement('canvas');g.width=g.height=256;const c=g.getContext('2d');const r=c.createRadialGradient(128,128,0,128,128,128);r.addColorStop(0,'rgba(220,255,242,1)');r.addColorStop(.15,'rgba(150,255,217,.6)');r.addColorStop(.5,'rgba(90,255,197,.12)');r.addColorStop(1,'rgba(90,255,197,0)');c.fillStyle=r;c.fillRect(0,0,256,256);return g})();
 function glow(px,py,r,a){if(a<=0||r<=0)return;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=cl(a);x.drawImage(glowS,px-r,py-r,r*2,r*2);x.restore()}
 function reflGlow(px,py,r,a,t){ // stretched shimmering reflection
   if(a<=0)return;x.save();x.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const yy=py+i*r*.22;const w=r*(.5+.5*Math.sin(t*6+i*1.9))*(1-i/16);x.globalAlpha=cl(a)*(1-i/14)*.5;x.drawImage(glowS,px-w+Math.sin(t*3+i)*r*.08,yy-r*.08,w*2,r*.16)}x.restore()}
@@ -27,69 +27,69 @@ function drawShip(t,ai,lantern,alpha){
   // ---- hull
   path([['M',-12.6,.1],['L',-10.6,.55],['Q',-10.4,.8,-10.1,1.2],['Q',-10.2,2.8,-11.2,4.15],['L',-10.65,4.25],['Q',-9.85,3.0,-9.6,2.0],
         ['Q',0,1.7,8.6,2.2],['Q',9.6,2.6,10.0,4.6],['L',10.6,4.8],['Q',11.5,2.6,10.6,1.2],['Q',2,-.85,-8.5,-.45],['Q',-11,-.2,-12.6,.1]]);
-  const hb=P(0,2),hl=P(0,-.6);const hg=x.createLinearGradient(0,hb[1],0,hl[1]);hg.addColorStop(0,'#1a2236');hg.addColorStop(.3,'#0a0e18');hg.addColorStop(1,'#030409');x.fillStyle=hg;x.fill();
-  x.strokeStyle='rgba(120,145,195,.35)';x.lineWidth=Math.max(.7,.05*s);x.stroke();
+  const hb=P(0,2),hl=P(0,-.6);const hg=x.createLinearGradient(0,hb[1],0,hl[1]);hg.addColorStop(0,'#20302a');hg.addColorStop(.3,'#0f1312');hg.addColorStop(1,'#050706');x.fillStyle=hg;x.fill();
+  x.strokeStyle='rgba(120,195,168,.35)';x.lineWidth=Math.max(.7,.05*s);x.stroke();
   // painted bands along the hull (meander hint)
   x.save();x.clip();
-  for(const [y0,col] of [[1.55,'rgba(122,167,255,.16)'],[.95,'rgba(122,167,255,.10)']]){path([['M',-10.5,y0],['Q',0,y0-.35,9.8,y0+.25],['L',9.8,y0+.55],['Q',0,y0-.05,-10.5,y0+.3]]);x.fillStyle=col;x.fill()}
-  x.strokeStyle='rgba(160,190,240,.22)';x.lineWidth=Math.max(.6,.04*s);x.beginPath();
+  for(const [y0,col] of [[1.55,'rgba(122,255,208,.16)'],[.95,'rgba(122,255,208,.10)']]){path([['M',-10.5,y0],['Q',0,y0-.35,9.8,y0+.25],['L',9.8,y0+.55],['Q',0,y0-.05,-10.5,y0+.3]]);x.fillStyle=col;x.fill()}
+  x.strokeStyle='rgba(160,240,211,.22)';x.lineWidth=Math.max(.6,.04*s);x.beginPath();
   for(let k=0;k<40;k++){const u=-9.6+k*.48,yb=1.62-.35*(1-Math.pow((u+.4)/10.2,2))*.6;const a=P(u,yb),b=P(u+.24,yb+.18),c=P(u+.48,yb);k?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(c[0],c[1])}x.stroke();
   x.restore();
   // the eye on the bow — glows: the agent watches the sea
-  const e=P(-9.35,.95),er=.42*s;x.fillStyle='rgba(225,235,250,.85)';x.beginPath();x.ellipse(e[0],e[1],er*1.25,er*.72,0,0,7);x.fill();
-  x.fillStyle='#0a1430';x.beginPath();x.arc(e[0],e[1],er*.5,0,7);x.fill();x.fillStyle='#7ff2ff';x.beginPath();x.arc(e[0],e[1],er*.24,0,7);x.fill();glow(e[0],e[1],er*3.2,.45+.15*Math.sin(t*2));
+  const e=P(-9.35,.95),er=.42*s;x.fillStyle='rgba(225,250,241,.85)';x.beginPath();x.ellipse(e[0],e[1],er*1.25,er*.72,0,0,7);x.fill();
+  x.fillStyle='#16241f';x.beginPath();x.arc(e[0],e[1],er*.5,0,7);x.fill();x.fillStyle='#7fffc7';x.beginPath();x.arc(e[0],e[1],er*.24,0,7);x.fill();glow(e[0],e[1],er*3.2,.45+.15*Math.sin(t*2));
   // ---- oars over the hull side: a slow rowing stroke, blades dipping at the waterline
   const ph=t*1.35,dip=Math.max(0,Math.cos(ph));
   for(let i=0;i<7;i++){const ox=-6.4+i*1.85,oy=1.25,bx=ox+2.4+Math.sin(ph)*1.1,by=.05+(1-dip)*.55;
-    line(ox,oy,bx,by,.17,'#1a2133');line(ox,oy+.07,bx,by+.07,.06,'rgba(170,195,240,.55)');const op=P(ox,oy);x.fillStyle='#04060c';x.beginPath();x.arc(op[0],op[1],.16*s,0,7);x.fill();
-    const b0=P(bx-.15,by+.25),b1=P(bx+.5,by-.05);x.strokeStyle='#1d2538';x.lineWidth=Math.max(1,.36*s);x.beginPath();x.moveTo(b0[0],b0[1]);x.lineTo(b1[0],b1[1]);x.stroke();
-    if(dip>.6){const w=P(bx+.2,0);x.fillStyle=`rgba(200,220,250,${.22*dip})`;x.beginPath();x.ellipse(w[0],w[1],.7*s,.12*s,0,0,7);x.fill()}}
+    line(ox,oy,bx,by,.17,'#202d29');line(ox,oy+.07,bx,by+.07,.06,'rgba(170,240,215,.55)');const op=P(ox,oy);x.fillStyle='#070908';x.beginPath();x.arc(op[0],op[1],.16*s,0,7);x.fill();
+    const b0=P(bx-.15,by+.25),b1=P(bx+.5,by-.05);x.strokeStyle='#23322d';x.lineWidth=Math.max(1,.36*s);x.beginPath();x.moveTo(b0[0],b0[1]);x.lineTo(b1[0],b1[1]);x.stroke();
+    if(dip>.6){const w=P(bx+.2,0);x.fillStyle=`rgba(200,250,232,${.22*dip})`;x.beginPath();x.ellipse(w[0],w[1],.7*s,.12*s,0,0,7);x.fill()}}
   // ram highlight
-  line(-12.5,.15,-10.6,.6,.06,'rgba(170,195,235,.5)');
+  line(-12.5,.15,-10.6,.6,.06,'rgba(170,235,211,.5)');
   // stern scroll (curls forward over the deck) with dotted ornament
-  x.strokeStyle='#0b101c';x.lineWidth=Math.max(1.2,.42*s);x.beginPath();
+  x.strokeStyle='#111614';x.lineWidth=Math.max(1.2,.42*s);x.beginPath();
   for(let k=0;k<=24;k++){const a=-.2+k/24*3.6,r=.8*(1-k/24*.55),p=P(10.0-Math.sin(a)*r,4.75+(1-Math.cos(a))*r*.8);k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.stroke();
-  x.strokeStyle='rgba(150,175,225,.45)';x.lineWidth=Math.max(.6,.06*s);x.stroke();
-  for(let k=0;k<9;k++){const p=P(10.25+(k%3)*.28-.1,2.3+Math.floor(k/3)*.65);x.fillStyle='rgba(200,215,245,.35)';x.beginPath();x.arc(p[0],p[1],.07*s,0,7);x.fill()}
+  x.strokeStyle='rgba(150,225,198,.45)';x.lineWidth=Math.max(.6,.06*s);x.stroke();
+  for(let k=0;k<9;k++){const p=P(10.25+(k%3)*.28-.1,2.3+Math.floor(k/3)*.65);x.fillStyle='rgba(200,245,229,.35)';x.beginPath();x.arc(p[0],p[1],.07*s,0,7);x.fill()}
   // bow post top ornament
-  const bp=P(-10.95,4.25);x.fillStyle='#0b101c';x.beginPath();x.arc(bp[0],bp[1],.22*s,0,7);x.fill();
+  const bp=P(-10.95,4.25);x.fillStyle='#111614';x.beginPath();x.arc(bp[0],bp[1],.22*s,0,7);x.fill();
   // deck lattice rail
-  line(-8.6,3.05,3.4,2.85,.07,'rgba(140,165,210,.45)');
-  for(let k=0;k<=12;k++){const u=-8.6+k*1.0;line(u,2.0-.0015*u*u,u,3.05-.017*(u+8.6),.05,'rgba(120,145,195,.4)')}
-  for(let k=0;k<12;k++){const u=-8.6+k*1.0;line(u,2.05,u+1,2.98-.017*(u+9.6),.035,'rgba(120,145,195,.22)')}
+  line(-8.6,3.05,3.4,2.85,.07,'rgba(140,210,185,.45)');
+  for(let k=0;k<=12;k++){const u=-8.6+k*1.0;line(u,2.0-.0015*u*u,u,3.05-.017*(u+8.6),.05,'rgba(120,195,168,.4)')}
+  for(let k=0;k<12;k++){const u=-8.6+k*1.0;line(u,2.05,u+1,2.98-.017*(u+9.6),.035,'rgba(120,195,168,.22)')}
   // steering oar
-  line(8.2,2.7,9.9,-.05,.2,'#0b1020');const so=P(9.55,.4),so2=P(10.1,-.1);x.strokeStyle='#0d1324';x.lineWidth=Math.max(1,.45*s);x.beginPath();x.moveTo(so[0],so[1]);x.lineTo(so2[0],so2[1]);x.stroke();
+  line(8.2,2.7,9.9,-.05,.2,'#121917');const so=P(9.55,.4),so2=P(10.1,-.1);x.strokeStyle='#141d1a';x.lineWidth=Math.max(1,.45*s);x.beginPath();x.moveTo(so[0],so[1]);x.lineTo(so2[0],so2[1]);x.stroke();
   // ---- mast, yard and square sail
-  const m0=P(0,2),m1=P(0,17.5);x.strokeStyle='#0c111d';x.lineWidth=.38*s;x.beginPath();x.moveTo(m0[0],m0[1]);x.lineTo(m1[0],m1[1]);x.stroke();
-  x.strokeStyle='rgba(140,165,210,.35)';x.lineWidth=Math.max(.8,.06*s);x.beginPath();x.moveTo(m0[0]+.12*s,m0[1]);x.lineTo(m1[0]+.12*s,m1[1]);x.stroke();
-  const tb=P(0,17.2);x.fillStyle='#0c111d';x.fillRect(tb[0]-.32*s,tb[1]-.5*s,.64*s,.9*s);
+  const m0=P(0,2),m1=P(0,17.5);x.strokeStyle='#121715';x.lineWidth=.38*s;x.beginPath();x.moveTo(m0[0],m0[1]);x.lineTo(m1[0],m1[1]);x.stroke();
+  x.strokeStyle='rgba(140,210,185,.35)';x.lineWidth=Math.max(.8,.06*s);x.beginPath();x.moveTo(m0[0]+.12*s,m0[1]);x.lineTo(m1[0]+.12*s,m1[1]);x.stroke();
+  const tb=P(0,17.2);x.fillStyle='#121715';x.fillRect(tb[0]-.32*s,tb[1]-.5*s,.64*s,.9*s);
   // stays
-  x.strokeStyle='rgba(120,140,180,.3)';x.lineWidth=Math.max(.6,.04*s);[[-10.9,4.2],[9.8,4.4]].forEach(q=>{const p=P(q[0],q[1]);x.beginPath();x.moveTo(m1[0],m1[1]);x.lineTo(p[0],p[1]);x.stroke()});
+  x.strokeStyle='rgba(120,180,159,.3)';x.lineWidth=Math.max(.6,.04*s);[[-10.9,4.2],[9.8,4.4]].forEach(q=>{const p=P(q[0],q[1]);x.beginPath();x.moveTo(m1[0],m1[1]);x.lineTo(p[0],p[1]);x.stroke()});
   const bil=Math.sin(t*1.2)*.3,yl=-6.6,yr=6.8,yy=15.6;
   // sail body (billows toward the camera, moonlit from the right)
   path([['M',yl,yy-.35],['Q',0,yy+.25,yr,yy],['Q',yr+1.2+bil,10,6.2+bil,4.4],['Q',0,3.4+bil*.5,-5.6,4.6],['Q',yl-.6-bil*.5,10,yl,yy-.35]]);
-  let sg=x.createLinearGradient(P(yl,10)[0],0,P(yr,10)[0],0);sg.addColorStop(0,'#232c44');sg.addColorStop(.5,'#56648a');sg.addColorStop(1,'#a4b2d2');x.fillStyle=sg;x.fill();
+  let sg=x.createLinearGradient(P(yl,10)[0],0,P(yr,10)[0],0);sg.addColorStop(0,'#2a3d36');sg.addColorStop(.5,'#568a78');sg.addColorStop(1,'#a4d2c2');x.fillStyle=sg;x.fill();
   x.save();x.clip();
-  const vg=x.createLinearGradient(0,P(0,yy)[1],0,P(0,4)[1]);vg.addColorStop(0,'rgba(5,8,18,.35)');vg.addColorStop(.4,'rgba(5,8,18,0)');vg.addColorStop(1,'rgba(5,8,18,.3)');x.fillStyle=vg;x.fillRect(0,P(0,yy+1)[1],W,P(0,3)[1]-P(0,yy+1)[1]);
+  const vg=x.createLinearGradient(0,P(0,yy)[1],0,P(0,4)[1]);vg.addColorStop(0,'rgba(9,14,12,.35)');vg.addColorStop(.4,'rgba(9,14,12,0)');vg.addColorStop(1,'rgba(9,14,12,.3)');x.fillStyle=vg;x.fillRect(0,P(0,yy+1)[1],W,P(0,3)[1]-P(0,yy+1)[1]);
   // vertical brails converging toward the lower stern corner
   x.lineWidth=Math.max(.7,.07*s);
   for(let k=0;k<11;k++){const u=k/10,top=lerp(yl+.4,yr-.3,u),bot=lerp(-5.2,6.0+bil,.25+.75*u),mid=lerp(top,bot,.5)+(.6+bil)*Math.sin(u*Math.PI);
-    const a=P(top,yy+(u<.5?-.2:0)),c=P(mid,10),b=P(bot,4.3+(1-u)*.4);x.strokeStyle=k%2?'rgba(15,22,40,.45)':'rgba(220,230,250,.16)';x.beginPath();x.moveTo(a[0],a[1]);x.quadraticCurveTo(c[0],c[1],b[0],b[1]);x.stroke()}
+    const a=P(top,yy+(u<.5?-.2:0)),c=P(mid,10),b=P(bot,4.3+(1-u)*.4);x.strokeStyle=k%2?'rgba(23,32,29,.45)':'rgba(220,250,239,.16)';x.beginPath();x.moveTo(a[0],a[1]);x.quadraticCurveTo(c[0],c[1],b[0],b[1]);x.stroke()}
   x.restore();
   // yard with scalloped fringe
-  x.strokeStyle='#0c111d';x.lineWidth=.3*s;path([['M',yl-.4,yy-.45],['Q',0,yy+.3,yr+.4,yy]]);x.stroke();
-  x.strokeStyle='rgba(190,205,235,.45)';x.lineWidth=Math.max(.7,.07*s);x.beginPath();
+  x.strokeStyle='#121715';x.lineWidth=.3*s;path([['M',yl-.4,yy-.45],['Q',0,yy+.3,yr+.4,yy]]);x.stroke();
+  x.strokeStyle='rgba(190,235,219,.45)';x.lineWidth=Math.max(.7,.07*s);x.beginPath();
   for(let k=0;k<9;k++){const u0=lerp(yl,yr,k/9),u1=lerp(yl,yr,(k+1)/9),yA=yy-.35+.35*(k/9),yB=yy-.35+.35*((k+1)/9);const a=P(u0,yA),c=P((u0+u1)/2,yA-.75),b=P(u1,yB);x.moveTo(a[0],a[1]);x.quadraticCurveTo(c[0],c[1],b[0],b[1])}x.stroke();
   // stern lantern
   const sl=P(9.4,3.6);x.fillStyle=`rgba(255,200,140,${.9*lantern})`;x.beginPath();x.arc(sl[0],sl[1],.18*s,0,7);x.fill();glow(sl[0],sl[1],2.2*s,.5*lantern);
   // AI masthead light
   const top=P(0,18.3);
   if(ai>0){const pl=1+.06*Math.sin(t*5);glow(top[0],top[1],7*s*ai*pl,.9*ai);glow(top[0],top[1],1.5*s,ai);x.fillStyle=`rgba(255,255,255,${ai})`;x.beginPath();x.arc(top[0],top[1],.28*s,0,7);x.fill();
-    x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.55*ai;const fl=x.createLinearGradient(top[0]-30*s,0,top[0]+30*s,0);fl.addColorStop(0,'rgba(120,160,255,0)');fl.addColorStop(.5,'rgba(210,225,255,.9)');fl.addColorStop(1,'rgba(120,160,255,0)');x.fillStyle=fl;x.fillRect(top[0]-30*s,top[1]-.08*s,60*s,.16*s);x.restore()}
+    x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.55*ai;const fl=x.createLinearGradient(top[0]-30*s,0,top[0]+30*s,0);fl.addColorStop(0,'rgba(120,255,208,0)');fl.addColorStop(.5,'rgba(210,255,239,.9)');fl.addColorStop(1,'rgba(120,255,208,0)');x.fillStyle=fl;x.fillRect(top[0]-30*s,top[1]-.08*s,60*s,.16*s);x.restore()}
   x.restore();
   // waterline foam + bow wave at the ram
-  x.save();x.globalAlpha=alpha*.55;const w1=P(-12.4,-.05),w2=P(10.8,0);for(let i=0;i<36;i++){const u=i/35;const px=lerp(w1[0],w2[0],u),py=lerp(w1[1],w2[1],u)+Math.sin(t*3+i)*.12*s;x.fillStyle='rgba(190,210,240,.25)';x.fillRect(px,py,.5*s,.08*s)}
-  const rw=P(-12.6,.05);x.globalAlpha=alpha*(.35+.15*Math.sin(t*2.4));x.fillStyle='rgba(220,235,255,.5)';x.beginPath();x.ellipse(rw[0]+.3*s,rw[1],1.1*s,.16*s,0,0,7);x.fill();x.restore();
+  x.save();x.globalAlpha=alpha*.55;const w1=P(-12.4,-.05),w2=P(10.8,0);for(let i=0;i<36;i++){const u=i/35;const px=lerp(w1[0],w2[0],u),py=lerp(w1[1],w2[1],u)+Math.sin(t*3+i)*.12*s;x.fillStyle='rgba(190,240,222,.25)';x.fillRect(px,py,.5*s,.08*s)}
+  const rw=P(-12.6,.05);x.globalAlpha=alpha*(.35+.15*Math.sin(t*2.4));x.fillStyle='rgba(220,255,242,.5)';x.beginPath();x.ellipse(rw[0]+.3*s,rw[1],1.1*s,.16*s,0,0,7);x.fill();x.restore();
   return{top,s,base,sl,m};
 }
 
@@ -185,41 +185,41 @@ void main(){
     float pl=floor(lp.y*3.3),f=fract(lp.y*3.3);
     base=vec3(.050,.036,.026)*(.7+.6*h1(pl))*(.8+.4*n2(vec2(lp.x*1.3,pl*7.)));
     base*=mix(.45,1.,smoothstep(0.,.07,f)*smoothstep(1.,.93,f));
-    if(lp.y>1.33&&lp.y<1.64){base=vec3(.035,.075,.18)*(.85+.3*n2(lp.xy*6.));float mz=abs(fract(lp.x*1.1)-.5)*2.;if(abs(lp.y-(1.39+mz*.19))<.024)base=vec3(.16,.17,.18);}
+    if(lp.y>1.33&&lp.y<1.64){base=vec3(.03,.13,.1)*(.85+.3*n2(lp.xy*6.));float mz=abs(fract(lp.x*1.1)-.5)*2.;if(abs(lp.y-(1.39+mz*.19))<.024)base=vec3(.16,.17,.18);}
     if(lp.y>.78&&lp.y<.99)base=vec3(.2,.07,.03)*(.8+.4*n2(lp.xy*5.));
     if(lp.y<.45){base*=.6;rough=.25;spec=.12;}else{rough=.55;spec=.05;}
     vec2 e=lp.xy-vec2(-9.3,.95);float ee=(e.x*e.x)/(.56*.56)+(e.y*e.y)/(.33*.33);
-    if(ee<1.){base=vec3(.5,.5,.46);float ir=length(e);if(ir<.2)base=vec3(.015,.03,.08);if(ir<.1){base=vec3(.1,.3,.35);em=vec3(.25,.85,1.)*.9;}if(ee>.82)base=vec3(.03);}
+    if(ee<1.){base=vec3(.5,.5,.46);float ir=length(e);if(ir<.2)base=vec3(.015,.03,.08);if(ir<.1){base=vec3(.08,.35,.25);em=vec3(.2,1.,.7)*.9;}if(ee>.82)base=vec3(.03);}
     for(int i=0;i<7;i++){float ox=-6.4+float(i)*1.85;if(length(lp.xy-vec2(ox,1.25))<.13){base*=.12;}}
   }else if(mat==1){float pl=floor(lp.z*6.);base=vec3(.075,.055,.04)*(.75+.5*h1(pl));rough=.7;}
   else if(mat==2){ // linen sail: panels, brails, weave, backlight
     float u=vuv.x,v=vuv.y;base=vec3(.40,.375,.32)*(.9+.2*n2(vec2(u*60.,v*90.)));
     float seam=abs(fract(u*11.)-.5);base*=mix(.72,1.,smoothstep(0.,.06,seam));
     float br=abs(fract(u*7.+.5)-.5);base=mix(vec3(.05,.04,.03),base,smoothstep(.012,.03,br));
-    if(v>.085&&v<.12)base=vec3(.05,.10,.24);
+    if(v>.085&&v<.12)base=vec3(.04,.22,.15);
     base*=mix(1.,.75,smoothstep(.7,1.,v));base*=.82+.18*smoothstep(0.,.08,u)*smoothstep(1.,.92,u);trans=.6;rough=1.;spec=0.;
     N=normalize(N+vec3(.32*sin(u*46.+v*4.)+.12*sin(u*130.),.12*sin(v*28.+u*6.),0.));
   }else if(mat==3){base=vec3(.045,.034,.026)*(.8+.4*n2(vec2(vuv.x*30.,vuv.y*3.)));rough=.6;spec=.05;}
   else if(mat==4){base=vec3(.15,.115,.08)*(.85+.3*n2(vec2(vuv.x*20.,1.)));if(wp.y<.25){base*=.55;rough=.2;spec=.15;}}
   else if(mat==5){base=vec3(.24,.14,.055);rough=.3;spec=.45;}
-  else if(mat==6){float cx=fract(vuv.x*16.)-.5;if(vuv.y>.5+.5*sqrt(max(0.,1.-4.*cx*cx)))discard;base=vec3(.07,.13,.32)*(.9+.2*n2(vec2(vuv.x*80.,vuv.y*9.)));trans=.6;rough=1.;spec=0.;}
-  vec3 moon=vec3(.5,.58,.86)*1.3;
-  vec3 amb=mix(vec3(.014,.018,.03),vec3(.05,.066,.11),N.y*.5+.5);
-  vec3 LF=normalize(vec3(-.3,.32,-1.));vec3 fill=vec3(.11,.14,.24)*max(dot(N,LF),0.)+vec3(.05,.065,.1)*max(-N.y,0.);
+  else if(mat==6){float cx=fract(vuv.x*16.)-.5;if(vuv.y>.5+.5*sqrt(max(0.,1.-4.*cx*cx)))discard;base=vec3(.04,.2,.14)*(.9+.2*n2(vec2(vuv.x*80.,vuv.y*9.)));trans=.6;rough=1.;spec=0.;}
+  vec3 moon=vec3(.55,.62,.6)*1.3;
+  vec3 amb=mix(vec3(.012,.018,.016),vec3(.045,.07,.065),N.y*.5+.5);
+  vec3 LF=normalize(vec3(-.3,.32,-1.));vec3 fill=vec3(.12,.17,.16)*max(dot(N,LF),0.)+vec3(.05,.07,.065)*max(-N.y,0.);
   float nd=max(dot(N,MD),0.);
   vec3 col=base*(amb+fill+moon*nd);
   if(trans>0.)col+=base*moon*max(dot(-N,MD),0.)*trans*.9;
   vec3 ad=AIP-wp;float al=length(ad);ad/=al;float ai=22./(al*al+6.);
-  col+=base*vec3(.45,.65,1.)*(max(dot(N,ad),0.)+trans*max(dot(-N,ad),0.)*.8)*ai;
+  col+=base*vec3(.3,1.,.7)*(max(dot(N,ad),0.)+trans*max(dot(-N,ad),0.)*.8)*ai;
   vec3 ld=LNP-wp;float ll=length(ld);ld/=ll;col+=base*vec3(1.,.6,.3)*max(dot(N,ld),0.)*4./(ll*ll+.8);
   vec3 Hh=normalize(MD+Vd);float sp=pow(max(dot(N,Hh),0.),mix(10.,120.,1.-rough))*spec*6.;
   vec3 sc=mat==5?base*4.:vec3(1.);
-  col+=moon*sp*sc+vec3(.05,.07,.13)*pow(1.-max(dot(N,Vd),0.),4.)*(1.-rough*.6)*.8;
-  col+=base*vec3(.6,.7,1.)*FL;
+  col+=moon*sp*sc+vec3(.05,.09,.08)*pow(1.-max(dot(N,Vd),0.),4.)*(1.-rough*.6)*.8;
+  col+=base*vec3(.62,.8,.75)*FL;
   col+=em;
-  float dist=length(wp-C);col=mix(col,vec3(.02,.034,.07),1.-exp(-dist*.0018));
+  float dist=length(wp-C);col=mix(col,vec3(.016,.034,.03),1.-exp(-dist*.0018));
   col*=FADE;
-  col=col/(1.+col*.25);col=pow(max(col,0.),vec3(.5));col=mix(col,col*col*(3.-2.*col),.35);col*=vec3(.88,.95,1.08);
+  col=col/(1.+col*.25);col=pow(max(col,0.),vec3(.5));col=mix(col,col*col*(3.-2.*col),.35);col*=vec3(.9,1.03,.98);
   float a=1.;
   if(MIR>.5){float rip=n2(vec2(wp.x*1.6,wp.y*9.-T*1.4))*.6+n2(vec2(wp.x*4.,wp.y*22.+T))*.4;a=.42*smoothstep(.25,.75,rip)*exp(wp.y*.09);col*=.6;}
   o=vec4(col*a,a);}`;
@@ -255,22 +255,22 @@ void main(){
   function drawShipFX(t,tips,fl){
     const m=shipPts(t),P=(a,b,c)=>P3(a,b,c||0,m);const base=P(0,0);if(!base)return null;const s=base[2];
     x.save();x.lineCap='round';
-    const rope=(a,b,al)=>{const p=P(...a),q=P(...b);if(!p||!q)return;x.strokeStyle=`rgba(150,170,210,${al})`;x.lineWidth=Math.max(.6,.035*s);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()};
+    const rope=(a,b,al)=>{const p=P(...a),q=P(...b);if(!p||!q)return;x.strokeStyle=`rgba(150,210,189,${al})`;x.lineWidth=Math.max(.6,.035*s);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()};
     const top=[0,17.6,0];rope(top,[-11.1,4.1,0],.32);rope(top,[10.5,4.4,0],.32);
     for(const sd of [-1,1]){const z=sd*1.2;rope([0,17.2,0],[-1.2,2.1,z],.22);rope([0,17.2,0],[1.4,2.1,z],.22)}
     rope([-5.6,4.5,-.4],[-7.4,2.3,-1.0],.28);rope([6.25,4.5,-.4],[7.8,2.6,-1.0],.28);
     for(let k=0;k<6;k++){const xx=-5+k*2.1;rope([xx*1.05,15.7,-.4],[xx,4.9,-2.1],.12)}
     // oar splashes where blades meet the water
-    (tips||[]).forEach((b,i)=>{if(b[1]>.05)return;const w=P(b[0],0,b[2]);if(!w)return;const k=.5+.5*Math.sin(t*6+i*1.7);x.fillStyle=`rgba(205,225,255,${.1+.1*k})`;x.beginPath();x.ellipse(w[0]+Math.sin(i*2.3)*.2*s,w[1],(.4+.25*k)*s,.09*s,0,0,7);x.fill();
-      for(let d=0;d<3;d++){x.fillStyle='rgba(230,240,255,.35)';x.beginPath();x.arc(w[0]+(d-1)*.35*s,w[1]-(.2+.25*k)*s*(d%2?1:.6),.06*s,0,7);x.fill()}});
+    (tips||[]).forEach((b,i)=>{if(b[1]>.05)return;const w=P(b[0],0,b[2]);if(!w)return;const k=.5+.5*Math.sin(t*6+i*1.7);x.fillStyle=`rgba(205,255,237,${.1+.1*k})`;x.beginPath();x.ellipse(w[0]+Math.sin(i*2.3)*.2*s,w[1],(.4+.25*k)*s,.09*s,0,0,7);x.fill();
+      for(let d=0;d<3;d++){x.fillStyle='rgba(230,255,246,.35)';x.beginPath();x.arc(w[0]+(d-1)*.35*s,w[1]-(.2+.25*k)*s*(d%2?1:.6),.06*s,0,7);x.fill()}});
     // the eye glows, the stern lantern and the AI masthead light
     const e=P(-9.3,.95,-SHIP3D.beam(SHIP3D.hu(-9.3))-.02);if(e)glow(e[0],e[1],1.4*s,.4+.15*Math.sin(t*2));
     const sl=P(9.4,3.6,-.4);glow(sl[0],sl[1],2.2*s,.5);x.fillStyle='rgba(255,205,150,.95)';x.beginPath();x.arc(sl[0],sl[1],.16*s,0,7);x.fill();
     const tp=P(0,18.3,0),ai=1,pl=1+.06*Math.sin(t*5);glow(tp[0],tp[1],7*s*pl,.9);glow(tp[0],tp[1],1.5*s,1);x.fillStyle='#fff';x.beginPath();x.arc(tp[0],tp[1],.28*s,0,7);x.fill();
-    x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.55;const fg=x.createLinearGradient(tp[0]-30*s,0,tp[0]+30*s,0);fg.addColorStop(0,'rgba(120,160,255,0)');fg.addColorStop(.5,'rgba(210,225,255,.9)');fg.addColorStop(1,'rgba(120,160,255,0)');x.fillStyle=fg;x.fillRect(tp[0]-30*s,tp[1]-.08*s,60*s,.16*s);x.restore();
+    x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.55;const fg=x.createLinearGradient(tp[0]-30*s,0,tp[0]+30*s,0);fg.addColorStop(0,'rgba(120,255,208,0)');fg.addColorStop(.5,'rgba(210,255,239,.9)');fg.addColorStop(1,'rgba(120,255,208,0)');x.fillStyle=fg;x.fillRect(tp[0]-30*s,tp[1]-.08*s,60*s,.16*s);x.restore();
     // waterline foam and bow wave
-    x.globalAlpha=.5;for(let i=0;i<44;i++){const u=i/43,xx=-12.4+u*23,w=P(xx,.02,-SHIP3D.beam(SHIP3D.hu(xx))-.05);if(!w)continue;x.fillStyle='rgba(195,215,245,.28)';x.fillRect(w[0],w[1]+Math.sin(t*3+i)*.1*s,.55*s,.07*s)}
-    const rw=P(-12.6,.05,0);x.globalAlpha=.35+.15*Math.sin(t*2.4);x.fillStyle='rgba(220,235,255,.55)';x.beginPath();x.ellipse(rw[0]+.3*s,rw[1],1.3*s,.17*s,0,0,7);x.fill();
+    x.globalAlpha=.5;for(let i=0;i<44;i++){const u=i/43,xx=-12.4+u*23,w=P(xx,.02,-SHIP3D.beam(SHIP3D.hu(xx))-.05);if(!w)continue;x.fillStyle='rgba(195,245,227,.28)';x.fillRect(w[0],w[1]+Math.sin(t*3+i)*.1*s,.55*s,.07*s)}
+    const rw=P(-12.6,.05,0);x.globalAlpha=.35+.15*Math.sin(t*2.4);x.fillStyle='rgba(220,255,242,.55)';x.beginPath();x.ellipse(rw[0]+.3*s,rw[1],1.3*s,.17*s,0,0,7);x.fill();
     x.restore();
     return{top:tp,s,base,sl,m}}
   if (!prog) host.classList.add('nogl');

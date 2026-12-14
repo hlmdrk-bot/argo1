@@ -94,12 +94,12 @@
     g.beginPath(); g.ellipse(cx + k * 0.12, cy + k * 0.3, rx * 1.02, ry, 0, 0, 7);
     g.fillStyle = 'rgba(0,0,0,0.38)'; g.fill();
     const body = g.createLinearGradient(0, cy - ry, 0, cy + ry);
-    body.addColorStop(0, 'rgba(6,12,26,0.75)');
-    body.addColorStop(0.45, 'rgba(40,64,112,0.45)');
-    body.addColorStop(0.85, 'rgba(170,196,245,0.55)');
-    body.addColorStop(1, 'rgba(225,236,255,0.85)');
+    body.addColorStop(0, 'rgba(12,20,17,0.75)');
+    body.addColorStop(0.45, 'rgba(40,112,86,0.45)');
+    body.addColorStop(0.85, 'rgba(170,245,218,0.55)');
+    body.addColorStop(1, 'rgba(225,255,244,0.85)');
     g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.fillStyle = body; g.fill();
-    g.lineWidth = Math.max(0.5, k * 0.13); g.strokeStyle = 'rgba(190,210,250,0.28)'; g.stroke();
+    g.lineWidth = Math.max(0.5, k * 0.13); g.strokeStyle = 'rgba(190,250,229,0.28)'; g.stroke();
     g.beginPath(); g.ellipse(cx - rx * 0.3, cy - ry * 0.42, rx * 0.3, ry * 0.2, -0.45, 0, 7);
     g.fillStyle = 'rgba(255,255,255,0.92)'; g.fill();
     if (k > 2) { g.beginPath(); g.arc(cx + rx * 0.35, cy + ry * 0.45, k * 0.09, 0, 7); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fill(); }
