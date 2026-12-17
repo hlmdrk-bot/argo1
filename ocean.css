@@ -1,27 +1,23 @@
-/* Cyclon — ocean theme (blue, animated) */
+/* Cyclon — deep forest theme (black and mint, animated) */
 :root{--bg:#0e1915;--bg1:#12211b;--bg2:#1c2e27;--bg3:#1d4134;--bg4:#136346;--line:rgba(122,255,208,.14);--line2:rgba(122,255,208,.28);--fg:#eefff9;--fg1:#a9dcc9;--fg2:#6faa94;--gold:#3dfab4;--gold2:#a9ffe1;--cyan:#7fffc7;--gink:#0e1915}
 html{background:
   radial-gradient(1200px 600px at 80% -10%,rgba(122,255,208,.16),transparent 60%),
   radial-gradient(900px 700px at -10% 30%,rgba(60,255,175,.08),transparent 60%),
   linear-gradient(180deg,#12221c 0%,#0e1915 35%,#0a120f 100%) fixed #0e1915}
 body{background:transparent}
-/* light rays + caustics, fixed behind everything */
+/* light rays, fixed behind everything (fallback when the forest scene cannot run) */
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
 body::before{background:
   repeating-conic-gradient(from 200deg at 50% -20%,rgba(160,255,219,.032) 0 4deg,transparent 4deg 11deg);
   mask-image:linear-gradient(180deg,#000 0%,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 70%);
   animation:oc-rays 18s ease-in-out infinite alternate;transform-origin:50% -20%}
-body::after{inset:-12%;opacity:.55;mix-blend-mode:screen;background:
+body::after{display:none;inset:-12%;opacity:.55;mix-blend-mode:screen;background:
   radial-gradient(40vmax 26vmax at 30% 12%,rgba(110,255,200,.10),transparent 70%),
   radial-gradient(34vmax 22vmax at 72% 30%,rgba(127,255,199,.07),transparent 70%),
   radial-gradient(50vmax 30vmax at 50% 110%,rgba(28,72,56,.35),transparent 70%);
   animation:oc-caus 26s ease-in-out infinite alternate}
 @keyframes oc-rays{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes oc-caus{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-3vw,2vh,0) scale(1.08)}}
-/* bubbles */
-.oc-bub{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-.oc-bub i{position:absolute;bottom:-20px;border-radius:50%;border:1px solid rgba(170,255,222,.22);filter:blur(.3px);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(127,255,199,.05) 60%,transparent);animation:oc-rise linear infinite}
-@keyframes oc-rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.8}50%{transform:translate(14px,-55vh)}100%{transform:translate(-10px,-115vh);opacity:0}}
 /* header: glass */
 header{background:linear-gradient(180deg,rgba(17,31,26,.82),rgba(14,25,21,.7));backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line);transition:box-shadow .3s}
 header.oc-sc{box-shadow:0 10px 40px -12px rgba(18,62,46,.8)}
@@ -70,24 +66,26 @@ input,textarea,select{background-color:rgba(18,33,27,.7)}
 @keyframes oc-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 ::selection{background:rgba(122,255,208,.35)}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0e1915}::-webkit-scrollbar-thumb{background:linear-gradient(#1d4134,#1b7454);border-radius:10px}
-/* hero: soft fade into the ocean (no hard edge) */
+/* hero: soft fade into the forest (no hard edge) */
 body .hero{background:transparent;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
 @media(max-width:860px){body .hero{-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent);mask-image:linear-gradient(180deg,#000 84%,transparent)}}
-body .sea::after{background:linear-gradient(90deg,rgba(12,23,19,.86) 0%,rgba(12,23,19,.5) 34%,rgba(12,23,19,0) 62%),linear-gradient(180deg,rgba(12,23,19,.3) 0%,rgba(12,23,19,0) 25%)}
-/* iceberg layers */
-.deep{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-.hero .sea .bergtip{z-index:1}
-/* no hard section edges: everything flows into one ocean */
+body .woods::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,23,19,.86) 0%,rgba(12,23,19,.5) 34%,rgba(12,23,19,0) 62%),linear-gradient(180deg,rgba(12,23,19,.3) 0%,rgba(12,23,19,0) 25%)}
+/* the forest scene, fixed behind the page */
+.forest,.forest-ov{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:block}
+.forest{background:#050a08}
+html:not(.no-forest) body::before{display:none}
+.hero .woods{background:none}
+/* no hard section edges: everything sits in one forest */
 body .final{background:radial-gradient(70% 90% at 50% 40%,rgba(30,140,101,.22),transparent 70%);border-top:0}
 .status{border-bottom-color:transparent}
-/* page transitions: the sea floods in, then drains away */
+/* page transitions: the trees close in, then part */
 @view-transition{navigation:none}
 .oc-tx{position:fixed;inset:0;width:100vw;height:100vh;z-index:100000;pointer-events:none;opacity:0}
-html.oc-arrive::after{content:"";position:fixed;inset:0;z-index:100001;background:#12221c;animation:oc-fs .3s 2.6s forwards}
+html.oc-arrive::after{content:"";position:fixed;inset:0;z-index:100001;background:#050a08;animation:oc-fs .3s 2.6s forwards}
 html.oc-cv::after{display:none}
 @keyframes oc-fs{to{opacity:0;visibility:hidden}}
 html.oc-arrive .hero h1,html.oc-arrive .hero .lede,html.oc-arrive .hero .cta,html.oc-arrive .top h1,html.oc-arrive .top .lede{animation-play-state:paused}
-/* depth gauge while diving (home page) */
+/* depth gauge while walking into the woods (home page) */
 .oc-gauge{position:fixed;left:26px;top:50%;transform:translate(-14px,-50%);height:44vh;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:5;pointer-events:none;opacity:0;transition:opacity .5s,transform .5s;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.2em;color:rgba(169,220,201,.75)}
 .oc-gauge.on{opacity:1;transform:translate(0,-50%)}
 .oc-gauge .g-bar{position:relative;flex:1;width:2px;background:repeating-linear-gradient(180deg,rgba(122,255,208,.35) 0 1px,transparent 1px 9%);border-radius:2px}
@@ -103,4 +101,4 @@ h1 em,h2 em{font-style:normal}
 .logo{font-weight:800;letter-spacing:-.045em}
 .hero h1{max-width:17ch}
 .hero h1 .chain{color:var(--gold);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.oc-rv{opacity:1;transform:none}.oc-bub{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.oc-rv{opacity:1;transform:none}}

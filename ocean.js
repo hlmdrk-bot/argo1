@@ -1,13 +1,6 @@
-/* Cyclon — ocean theme motion */
+/* Cyclon — theme motion: header, scroll reveal, sliders, card glow */
 (function(){
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // rising bubbles
-  if(!rm){var b=document.createElement('div');b.className='oc-bub';b.setAttribute('aria-hidden','true');
-    var n=window.innerWidth<700?4:8;
-    for(var i=0;i<n;i++){var e=document.createElement('i');var s=3+Math.random()*9;
-      e.style.cssText='left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(14+Math.random()*18)+'s;animation-delay:-'+(Math.random()*30)+'s;opacity:.6';
-      b.appendChild(e)}
-    document.body.insertBefore(b,document.body.firstChild)}
   // header shadow on scroll
   var h=document.querySelector('header');
   function sc(){if(h)h.classList.toggle('oc-sc',window.scrollY>8)}
