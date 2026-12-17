@@ -2,7 +2,7 @@
 (function () {
   // Adresse du contrat du token : à remplir le jour du lancement (ex. '0x1234…').
   // Tant qu'elle est vide, l'encoche affiche « soon ».
-  const CA = '';
+  const CA = 'ggg';
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
