@@ -273,7 +273,7 @@ void main(){
   var N1=['R','T','C','HERO','ARW','LS'],u1=U(P1,N1),u2=U(P2,N1.concat(['S','LSU','DIM','RAYS']));
   var tex=gl.createTexture(),fb=gl.createFramebuffer();
   var small=innerWidth<760;
-  var W=0,H=0,RW=0,RH=0,OD=1,scale=1,budget=home?(small?4.2e5:9e5):(small?2.6e5:4.5e5),lowF=1;
+  var W=0,H=0,RW=0,RH=0,OD=1,scale=1,budget=home?(small?4.2e5:7e5):(small?2.6e5:4e5),lowF=1;
   function size(){
     W=innerWidth;H=innerHeight;scale=Math.min(1.5,Math.sqrt(budget*lowF/(W*H)));RW=Math.max(2,Math.round(W*scale));RH=Math.max(2,Math.round(H*scale));
     cv.width=RW;cv.height=RH;
@@ -413,7 +413,7 @@ void main(){
     particles(rm?3:t,rm?0:dt,dim,LSp);
     if(gauge){var k=Math.min(1,sy/maxS);gauge.classList.toggle('on',sy>innerHeight*.45);gFill.style.transform='scaleY('+k+')';gDot.style.top=(k*100)+'%';gVal.textContent=Math.max(0,Math.round((camZ-hc[2])*4))+' m'}
     // keep it smooth: lower the resolution if frames are slow
-    if(!rm){acc+=dt;nfr++;if(nfr>=40){var ms=acc/nfr*1000;if(ms>26&&scale>.3){lowCount++;if(lowCount>=2){lowF*=.7;size();lowCount=0}}else lowCount=0;acc=0;nfr=0}}
+    if(!rm){acc+=dt;nfr++;if(nfr>=40){var ms=acc/nfr*1000;if(ms>21&&scale>.3){lowCount++;if(lowCount>=2){lowF*=.7;size();lowCount=0}}else lowCount=0;acc=0;nfr=0}}
     if(!rm)requestAnimationFrame(frame);
   }
   function start(){if(!running){running=true;last=performance.now();if(!rm)requestAnimationFrame(frame)}}
